@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>AI Car Tuner</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <b>AI CAR TUNER</b>
+      <span>Garage desk</span>
+    </div>
+    <nav id="nav">
+      <button type="button" data-view="garage">Garage</button>
+      <button type="button" data-view="live">Live</button>
+      <button type="button" data-view="perf">Performance</button>
+      <button type="button" data-view="curves">Curves</button>
+      <button type="button" data-view="mods">Mods</button>
+      <button type="button" data-view="tune">Tune sheet</button>
+      <button type="button" data-view="dream">Dream build</button>
+      <button type="button" data-view="math">Calculators</button>
+      <button type="button" data-view="diag">Diagnostics</button>
+      <button type="button" data-view="log">Data log</button>
+      <button type="button" data-view="builds">Build book</button>
+      <button type="button" data-view="guide">Shop &amp; rules</button>
+    </nav>
+  </aside>
+  <div class="main">
+    <header>
+      <div>
+        <div class="eyebrow">Active vehicle</div>
+        <div id="carname">—</div>
+      </div>
+      <div class="header-actions">
+        <span id="conn" class="pill">Simulator</span>
+        <button type="button" class="ghost" id="connect">Connect adapter</button>
+      </div>
+    </header>
+    <div id="view"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="physics.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
