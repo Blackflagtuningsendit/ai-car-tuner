@@ -1,9 +1,14 @@
-# AI Car Tuner
+# Black Flag Tuning
 
-A browser app for planning a build: garage, live simulator, OBD-II BLE gauges, power curves, parts with diminishing returns, a conservative tune sheet, calculators, diagnostics, and data logs.
+Shop page for [blackflagtuning.com](https://blackflagtuning.com). The garage desk lives in `desk/`.
 
-Open `index.html` in Chrome. The pass model, parts math, and tune sheet work with no hardware. Connect an ELM327 BLE adapter from the header when you want live PIDs.
+Menu on the homepage:
 
-The tune sheet is a starting point to type into licensed software (HP Tuners, EFI Live, MHD, and the like). This app does not flash an ECU and does not program keys.
+- Desk — free
+- Log review — $175
+- Street file — $495
+- Send It — $795
+- Extra revision — $125
+- Shop day — $1,150 plus travel
 
-`*.swift` files are the earlier iOS mockups. They are not an Xcode project.
+The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.

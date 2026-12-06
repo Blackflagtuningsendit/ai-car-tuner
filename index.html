@@ -4,50 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a0c">
-<title>AI Car Tuner</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
+<title>Black Flag Tuning</title>
+<meta name="description" content="Remote calibrations and a free garage desk. Street files, E85, and log reviews.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<div class="app">
-  <aside>
-    <div class="brand">
-      <b>AI CAR TUNER</b>
-      <span>Garage desk</span>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
     </div>
-    <nav id="nav">
-      <button type="button" data-view="garage">Garage</button>
-      <button type="button" data-view="live">Live</button>
-      <button type="button" data-view="perf">Performance</button>
-      <button type="button" data-view="curves">Curves</button>
-      <button type="button" data-view="mods">Mods</button>
-      <button type="button" data-view="tune">Tune sheet</button>
-      <button type="button" data-view="dream">Dream build</button>
-      <button type="button" data-view="math">Calculators</button>
-      <button type="button" data-view="diag">Diagnostics</button>
-      <button type="button" data-view="log">Data log</button>
-      <button type="button" data-view="builds">Build book</button>
-      <button type="button" data-view="guide">Shop &amp; rules</button>
-    </nav>
-  </aside>
-  <div class="main">
-    <header>
-      <div>
-        <div class="eyebrow">Active vehicle</div>
-        <div id="carname">—</div>
-      </div>
-      <div class="header-actions">
-        <span id="conn" class="pill">Simulator</span>
-        <button type="button" class="ghost" id="connect">Connect adapter</button>
-      </div>
-    </header>
-    <div id="view"></div>
-  </div>
-</div>
-<div id="toast" role="status"></div>
-<script src="physics.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+  </a>
+  <nav>
+    <a href="#prices">Prices</a>
+    <a href="#ask">Ask</a>
+    <a class="btn" href="desk/">Open the desk</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Remote calibration</div>
+    <h1>Send it with a log, not a guess.</h1>
+    <p class="lede">Black Flag writes street calibrations for gas and diesel trucks and cars, then checks the result against your pull. The garage desk is free and runs in the browser.</p>
+    <div class="actions">
+      <a class="btn" href="desk/">Open the desk</a>
+      <a class="ghost" href="#prices">See the menu</a>
+    </div>
+  </section>
+  <section class="strip">
+    <div><b>Stock file first</b><span>Saved before anything is changed.</span></div>
+    <div><b>Wideband and knock</b><span>A revision needs both on the same pull.</span></div>
+    <div><b>Emissions stay</b><span>No delete files. Catalysts, DPF, and SCR stay on.</span></div>
+  </section>
+  <section id="prices">
+    <h2>Menu</h2>
+    <p class="sub">Prices are for the calibration work. Parts, a licensed interface, and a wideband are yours.</p>
+    <div class="prices">
+      <article class="card">
+        <div class="eyebrow">Desk</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>Garage, live simulator, and OBD gauges</li>
+          <li>Parts math, curves, and calculators</li>
+          <li>Tune sheet you can copy into HP Tuners, EFI Live, or MHD</li>
+        </ul>
+        <a class="ghost" href="desk/">Open it</a>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Log review</div>
+        <div class="amt">$175</div>
+        <ul>
+          <li>One pull, marked up</li>
+          <li>Knock, trims, IAT, and the next change</li>
+          <li>Written reply, no new file</li>
+        </ul>
+        <a class="ghost" href="#ask">Send a log</a>
+      </article>
+      <article class="card hot">
+        <div class="eyebrow">Street file</div>
+        <div class="amt">$495</div>
+        <ul>
+          <li>Pump-gas calibration on a supported controller</li>
+          <li>Stock file saved and returned</li>
+          <li>Two revisions from your logs</li>
+        </ul>
+        <a class="btn" href="#ask">Start a street file</a>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Send It</div>
+        <div class="amt">$795</div>
+        <ul>
+          <li>E85, flex, or a boosted calibration</li>
+          <li>Fuel system checked before timing goes up</li>
+          <li>Four revisions</li>
+        </ul>
+        <a class="ghost" href="#ask">Start Send It</a>
+      </article>
+    </div>
+    <p class="note">Extra revision after the pack is $125. A shop day with the vehicle is $1,150 plus travel, quoted before anyone turns a wrench. Platform, boost, and a built engine can move the number. You hear that before a file is written.</p>
+  </section>
+  <section id="ask" class="split" style="margin-top:36px">
+    <div>
+      <h2>Tell us the truck</h2>
+      <p class="sub">This opens an email. Include the year, engine, fuel, mods, and which line you want.</p>
+      <form id="quote">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Line
+          <select name="line">
+            <option>Log review — $175</option>
+            <option selected>Street file — $495</option>
+            <option>Send It — $795</option>
+            <option>Shop day — $1,150</option>
+          </select>
+        </label>
+        <label>Vehicle and mods<textarea name="vehicle" placeholder="2016 Ram 1500 5.7, intake, exhaust, 93 octane" required></textarea></label>
+        <button class="btn" type="submit">Email Black Flag</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>How a file gets written</h2>
+      <ol>
+        <li>You already own a license for the controller: HP Tuners, EFI Live, MHD, EZ Lynk, or the tool that box actually takes.</li>
+        <li>Read the stock file and keep two copies.</li>
+        <li>We edit from that file. The desk’s tune sheet is a conversation, not something flashed from the browser.</li>
+        <li>You log a pull. We revise inside the revision count.</li>
+      </ol>
+      <p class="note">Keys and immobilizers are not part of this shop. Adding a fob is a locksmith or dealer job.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>Black Flag Tuning · blackflagtuning.com</div>
+  <div>Calibrations are for the vehicle owner. Street use has to stay legal where the truck is driven.</div>
+</footer>
+<script>
+document.getElementById("quote").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var f = ev.target;
+  var body = [
+    "Name: " + f.name.value,
+    "Email: " + f.email.value,
+    "Line: " + f.line.value,
+    "",
+    f.vehicle.value
+  ].join("\n");
+  window.location.href = "mailto:tune@blackflagtuning.com?subject=" + encodeURIComponent("Black Flag — " + f.line.value) + "&body=" + encodeURIComponent(body);
+});
+</script>
 </body>
 </html>
