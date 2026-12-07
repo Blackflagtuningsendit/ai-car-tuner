@@ -1,0 +1,13 @@
+name,category,plan_target,city,state,email,phone,website,contact_first,status,notes
+Holley,manufacturer,sponsor,,,,,holley.com,,research,Performance EFI / intake — find partnership email
+MagnaFlow,manufacturer,sponsor,,,,,magnaflow.com,,research,Exhaust — emissions-intact angle
+Borla,manufacturer,sponsor,,,,,borla.com,,research,Exhaust sponsor seat
+Flowmaster,manufacturer,sponsor,,,,,flowmaster.com,,research,Exhaust
+HP Tuners,manufacturer,sponsor,,,,,hptuners.com,,research,Interface partner — not a flash sponsor claim
+Mickey Thompson,manufacturer,sponsor,,,,,mickeythompson.com,,research,Tire brand sponsor
+Nitto,manufacturer,sponsor,,,,,nittotire.com,,research,Tire brand sponsor
+Local tire shop example,tire,standard,,,,,,"",,fill,Replace with real shops in your service radius
+Local muffler / bend shop,muffler,premium,,,,,,"",,fill,Custom mandrel / pack shops
+Local installer,installer,standard,,,,,,"",,fill,Intake turbo fuel harness
+Local tuner shop,tuner,premium,,,,,,"",,fill,Flash + log partners
+CDJR dealer parts counter,mopar,account,,,,,,"",,fill,Wholesale / performance account ask

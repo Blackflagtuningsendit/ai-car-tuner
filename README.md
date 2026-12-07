@@ -14,5 +14,10 @@ Menu on the homepage:
 - 100-file pack — $27,500 ($275 each)
 - 250-file pack — $49,500 ($198 each)
 - Unlimited tuner seat — $7,500 / year
+- Partner Standard listing — $295 / year
+- Partner Premium listing — $795 / year
+- Manufacturer sponsor — $4,500 / year
+
+Partner outreach copy, lead sheet, and Mopar notes live in `outreach/`.
 
 The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.

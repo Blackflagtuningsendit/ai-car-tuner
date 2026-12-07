@@ -58,8 +58,18 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .sub { color: var(--muted); margin-top: 0; }
 .prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .pack { margin: 0; color: var(--muted); font-size: 14px; }
-#tuners { margin-top: 40px; }
-#tuners .prices { margin-top: 12px; }
+.prices-3 { grid-template-columns: repeat(3, 1fr); }
+#tuners, #partners { margin-top: 40px; }
+#tuners .prices, #partners .prices { margin-top: 12px; }
+.dir-cats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.dir-cats .card { gap: 6px; }
+.dir-cats b { font-size: 15px; }
+.dir-cats span { color: var(--muted); font-size: 13px; }
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -88,10 +98,10 @@ textarea { min-height: 90px; }
 .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
 footer { color: var(--muted); padding: 28px 0 40px; font-size: 13px; border-top: 1px solid var(--line); margin-top: 36px; }
 @media (max-width: 900px) {
-  .prices, .strip, .split { grid-template-columns: 1fr 1fr; }
+  .prices, .prices-3, .strip, .split, .dir-cats { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .prices, .strip, .split, header { grid-template-columns: 1fr; display: grid; }
+  .prices, .prices-3, .strip, .split, .dir-cats, header { grid-template-columns: 1fr; display: grid; }
   header { gap: 12px; }
   nav { flex-wrap: wrap; }
 }
