@@ -4,7 +4,7 @@ Shop page for [blackflagtuning.com](https://blackflagtuning.com). Calibrations c
 
 Menu on the homepage:
 
-- Desk — free
+- Desk — $50
 - Log review — $175
 - Street file — $495
 - Send It — $795
