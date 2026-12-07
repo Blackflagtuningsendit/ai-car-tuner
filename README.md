@@ -1,6 +1,6 @@
 # Black Flag Tuning
 
-Shop page for [blackflagtuning.com](https://blackflagtuning.com). The garage desk lives in `desk/`.
+Shop page for [blackflagtuning.com](https://blackflagtuning.com). Calibrations cover cars and trucks. The garage desk lives in `desk/`.
 
 Menu on the homepage:
 

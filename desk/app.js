@@ -89,7 +89,7 @@ function active() { return state.vehicles.find((v) => v.id === state.activeId) |
 
 function seedPosts() {
   return [
-    { id: uid(), example: true, title: "Example · weekend Hemi", vehicle: "2016 Ram 1500 5.7", whp: 340, note: "Intake, cat-back, and a pump-gas tune. Example entry, not a logged dyno." },
+    { id: uid(), example: true, title: "Example · weekend GT", vehicle: "2020 Mustang GT", whp: 430, note: "Intake, cat-back, and a pump-gas tune. Example entry, not a logged dyno." },
     { id: uid(), example: true, title: "Example · B58 daily", vehicle: "2021 Supra", whp: 420, note: "Downpipe, intercooler, E50. Example only." }
   ];
 }
@@ -760,7 +760,7 @@ function viewGarage(v, spec) {
   const goals = ["daily", "street", "track", "tow"].map((g) => `<option value="${g}" ${g === v.goal ? "selected" : ""}>${g}</option>`).join("");
   const cars = state.vehicles.map((c) => `<option value="${c.id}" ${c.id === v.id ? "selected" : ""}>${esc(c.name)}</option>`).join("");
   const presets = DATA.presets.map((p) => `<button type="button" class="preset" data-act="addPreset" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><br><span class="muted">${esc(DATA.engines[p.engine].name)} · ${p.weight} lb</span></button>`).join("");
-  return `<h1>Garage</h1><p class="sub">One vehicle drives the power estimate, the pass model, the tune sheet, and the log.</p>
+  return `<h1>Garage</h1><p class="sub">Cars and trucks. One vehicle drives the power estimate, the pass model, the tune sheet, and the log.</p>
   <div class="grid g4">
     <div class="card stat"><span>Wheel horsepower</span><b>${Math.round(spec.whp)}</b><span>from ${Math.round(spec.crank)} crank</span></div>
     <div class="card stat"><span>Model 0-60</span><b>${pass.t60 || "—"}s</b><span>quarter ${pass.et || "—"}s @ ${pass.trap}</span></div>
@@ -1285,7 +1285,7 @@ function viewBuilds(v, spec) {
 function viewGuide(v) {
   const shops = state.shops.map((s) => `<div class="post"><b>${esc(s.name)}</b><br><span class="muted">${esc(s.city)}</span><p>${esc(s.note)}</p><button type="button" class="danger" data-act="deleteShop" data-id="${s.id}">Remove</button></div>`).join("");
   return `<h1>Shop and rules</h1>
-  <div class="card"><h2>How a calibration actually gets on the car</h2>
+  <div class="card"><h2>How a calibration actually gets on the vehicle</h2>
   <ol>
     <li>Buy a license for the platform: HP Tuners, EFI Live, MHD, COBB, EZ Lynk, or the tool your controller actually supports.</li>
     <li>Read the stock file and save it twice.</li>
@@ -1297,7 +1297,7 @@ function viewGuide(v) {
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>
   <ul>
     <li>Ask what they log before they add timing.</li>
-    <li>Ask whether the car leaves with the emissions equipment it arrived with.</li>
+    <li>Ask whether the vehicle leaves with the emissions equipment it arrived with.</li>
     <li>A shop that will not show you a log is guessing.</li>
   </ul>
   <form><div class="grid g2">

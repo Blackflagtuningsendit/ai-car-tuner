@@ -111,9 +111,9 @@ const DATA = {
 };
 
 DATA.presets = [
-  { name: "2016 Ram 1500", engine: "hemi57", year: 2016, trans: "auto", driven: "rwd", weight: 5500, traction: 0.55, cda: 12, tireW: 275, tireA: 60, tireR: 20, final: 3.21, box: "8hp70", fuel: "87", miles: 98400, oilAt: 95000, goal: "street" },
-  { name: "2019 Challenger Hellcat", engine: "hellcat", year: 2019, trans: "auto", driven: "rwd", weight: 4450, traction: 0.85, cda: 8, tireW: 275, tireA: 40, tireR: 20, final: 3.09, box: "8hp70", fuel: "93", miles: 22000, oilAt: 18000, goal: "street" },
   { name: "2020 Mustang GT", engine: "coyote", year: 2020, trans: "auto", driven: "rwd", weight: 3700, traction: 0.75, cda: 7.2, tireW: 255, tireA: 40, tireR: 19, final: 3.55, box: "10r80", fuel: "93", miles: 34000, oilAt: 30000, goal: "street" },
+  { name: "2019 Challenger Hellcat", engine: "hellcat", year: 2019, trans: "auto", driven: "rwd", weight: 4450, traction: 0.85, cda: 8, tireW: 275, tireA: 40, tireR: 20, final: 3.09, box: "8hp70", fuel: "93", miles: 22000, oilAt: 18000, goal: "street" },
+  { name: "2016 Ram 1500", engine: "hemi57", year: 2016, trans: "auto", driven: "rwd", weight: 5500, traction: 0.55, cda: 12, tireW: 275, tireA: 60, tireR: 20, final: 3.21, box: "8hp70", fuel: "87", miles: 98400, oilAt: 95000, goal: "street" },
   { name: "2018 WRX", engine: "fa20", year: 2018, trans: "manual", driven: "awd", weight: 3400, traction: 0.72, cda: 7.5, tireW: 235, tireA: 45, tireR: 17, final: 4.44, box: "wrx6", fuel: "93", miles: 61000, oilAt: 58000, goal: "street" },
   { name: "2021 Supra 3.0", engine: "b58", year: 2021, trans: "auto", driven: "rwd", weight: 3400, traction: 0.82, cda: 6.6, tireW: 275, tireA: 35, tireR: 19, final: 3.15, box: "8hp51", fuel: "93", miles: 18000, oilAt: 15000, goal: "street" },
   { name: "2015 Civic Si", engine: "k24", year: 2015, trans: "manual", driven: "fwd", weight: 3000, traction: 0.68, cda: 6.4, tireW: 215, tireA: 45, tireR: 17, final: 4.76, box: "civic6", fuel: "93", miles: 89000, oilAt: 85000, goal: "daily" },
