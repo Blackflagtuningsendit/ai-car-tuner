@@ -84,6 +84,16 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .card ul { margin: 0; padding-left: 18px; color: var(--muted); flex: 1; }
 .card li { margin: 6px 0; }
 .note { color: var(--muted); font-size: 14px; }
+.note a { color: var(--amber); }
+.paid-banner {
+  background: #152015;
+  border: 1px solid #2f5a35;
+  color: #c8f0cc;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0 8px;
+  font-size: 15px;
+}
 form { display: grid; gap: 10px; }
 label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; }
 input, select, textarea {

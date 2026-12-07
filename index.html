@@ -8,6 +8,7 @@
 <meta name="description" content="Remote calibrations for cars and trucks, plus the garage desk. Street files, E85, and log reviews.">
 <link rel="icon" href="desk/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="shop.css">
+<script src="payments.js" defer></script>
 </head>
 <body>
 <header>
@@ -56,7 +57,7 @@
           <li>Parts math, curves, and calculators</li>
           <li>Tune sheet you can copy into HP Tuners, EFI Live, or MHD</li>
         </ul>
-        <a class="ghost" href="#ask">Get the desk</a>
+        <a class="ghost" href="#" data-pay="desk">Pay $50</a>
       </article>
       <article class="card">
         <div class="eyebrow">Log review</div>
@@ -66,7 +67,7 @@
           <li>Knock, trims, IAT, and the next change</li>
           <li>Written reply, no new file</li>
         </ul>
-        <a class="ghost" href="#ask">Send a log</a>
+        <a class="ghost" href="#" data-pay="log">Pay $175</a>
       </article>
       <article class="card hot">
         <div class="eyebrow">Street file</div>
@@ -76,7 +77,7 @@
           <li>Stock file saved and returned</li>
           <li>Two revisions from your logs</li>
         </ul>
-        <a class="btn" href="#ask">Start a street file</a>
+        <a class="btn" href="#" data-pay="street">Pay $495</a>
       </article>
       <article class="card">
         <div class="eyebrow">Send It</div>
@@ -86,10 +87,10 @@
           <li>Fuel system checked before timing goes up</li>
           <li>Four revisions</li>
         </ul>
-        <a class="ghost" href="#ask">Start Send It</a>
+        <a class="ghost" href="#" data-pay="sendit">Pay $795</a>
       </article>
     </div>
-    <p class="note">Extra revision after the pack is $125. A shop day with the vehicle is $1,150 plus travel, quoted before anyone turns a wrench. Platform, boost, and a built engine can move the number. You hear that before a file is written.</p>
+    <p class="note">Extra revision after the pack is <a href="#" data-pay="revision">$125</a>. A shop day with the vehicle is <a href="#" data-pay="shopday">$1,150</a> plus travel, quoted before anyone turns a wrench. Pay with Stripe (same account as YourNightPages). Platform, boost, and a built engine can move the number.</p>
   </section>
   <section id="tuners">
     <h2>For tuners</h2>
@@ -105,7 +106,7 @@
           <li>Revisions follow the line you pick</li>
           <li>No expire date while the shop is open</li>
         </ul>
-        <a class="ghost" href="#ask">Buy 50 files</a>
+        <a class="ghost" href="#" data-pay="pack50">Pay $17,500</a>
       </article>
       <article class="card">
         <div class="eyebrow">100-file pack</div>
@@ -117,7 +118,7 @@
           <li>Revisions follow the line you pick</li>
           <li>No expire date while the shop is open</li>
         </ul>
-        <a class="ghost" href="#ask">Buy 100 files</a>
+        <a class="ghost" href="#" data-pay="pack100">Pay $27,500</a>
       </article>
       <article class="card">
         <div class="eyebrow">250-file pack</div>
@@ -129,7 +130,7 @@
           <li>Street or Send It mix</li>
           <li>Shared across one shop name</li>
         </ul>
-        <a class="ghost" href="#ask">Buy 250 files</a>
+        <a class="ghost" href="#" data-pay="pack250">Pay $49,500</a>
       </article>
       <article class="card hot">
         <div class="eyebrow">Unlimited seat</div>
@@ -141,7 +142,7 @@
           <li>Fair use: emissions-intact Street and Send It</li>
           <li>Desk access included</li>
         </ul>
-        <a class="btn" href="#ask">Get the seat</a>
+        <a class="btn" href="#" data-pay="unlimited">Pay $7,500</a>
       </article>
     </div>
     <p class="note">Unlimited is for one calibrator writing files at a normal shop pace, not a call center. If volume looks like resale spam, we switch you to a pack. Packs are prepaid file credits; unused files stay on the account.</p>
@@ -160,7 +161,7 @@
           <li>Listed in search order</li>
           <li>Tire, exhaust, installer, or tuner</li>
         </ul>
-        <a class="ghost" href="#ask">Apply Standard</a>
+        <a class="ghost" href="#" data-pay="partner_standard">Pay $295</a>
       </article>
       <article class="card hot">
         <div class="eyebrow">Premium listing</div>
@@ -172,7 +173,7 @@
           <li>Priority when we refer a build</li>
           <li>Optional co-post when we ship a file on that car</li>
         </ul>
-        <a class="btn" href="#ask">Apply Premium</a>
+        <a class="btn" href="#" data-pay="partner_premium">Pay $795</a>
       </article>
       <article class="card">
         <div class="eyebrow">Manufacturer sponsor</div>
@@ -184,7 +185,7 @@
           <li>Preferred parts callouts in the desk lists</li>
           <li>One yearly case write-up with your SKUs</li>
         </ul>
-        <a class="ghost" href="#ask">Sponsor for a year</a>
+        <a class="ghost" href="#" data-pay="manufacturer">Pay $4,500</a>
       </article>
     </div>
     <div class="dir-cats">

@@ -20,4 +20,6 @@ Menu on the homepage:
 
 Partner outreach copy, lead sheet, and Mopar notes live in `outreach/`.
 
+Payments use Stripe Payment Links on the **same Stripe account as yournightpages.com**. Paste live `buy.stripe.com` URLs into `payments.js`. Setup steps: `docs/STRIPE.md`.
+
 The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.
