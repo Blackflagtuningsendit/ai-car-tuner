@@ -2,7 +2,7 @@
 
 **Subject:** Premium partner seat — {{shop_name}} × Black Flag
 
-**From:** tune@blackflagtuning.com
+**From:** scott@blackflagtuning.com
 
 ---
 
@@ -23,5 +23,5 @@ Reply with logo, blurb (under 280 characters), city/phone/links, and we will hol
 
 Scott  
 Black Flag Tuning  
-tune@blackflagtuning.com  
+scott@blackflagtuning.com  
 https://blackflagtuning.com/#partners

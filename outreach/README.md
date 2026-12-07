@@ -15,7 +15,7 @@ Cold email kit for manufacturer sponsors and paid shop listings on blackflagtuni
 1. Fill rows in `leads.csv` (shop or brand, category, email, city).
 2. Copy the matching template from `emails/`.
 3. Replace `{{tokens}}`.
-4. Send from `tune@blackflagtuning.com` (Outlook / Microsoft 365).
+4. Send from `scott@blackflagtuning.com` (Outlook / Microsoft 365).
 5. Log replies in the `status` column: `sent`, `replied`, `yes`, `no`, `follow-up`.
 
 Do not blast purchased lists. Prefer shops you already know, referrals, and brands whose parts you actually recommend in the desk.

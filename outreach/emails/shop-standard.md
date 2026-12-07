@@ -2,7 +2,7 @@
 
 **Subject:** Get listed on Black Flag Tuning — {{shop_name}}
 
-**From:** tune@blackflagtuning.com
+**From:** scott@blackflagtuning.com
 
 ---
 
@@ -26,5 +26,5 @@ We will confirm and invoice. Premium ($795 / year) adds logo, featured placement
 
 Scott  
 Black Flag Tuning  
-tune@blackflagtuning.com  
+scott@blackflagtuning.com  
 https://blackflagtuning.com/#partners

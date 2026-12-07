@@ -3,7 +3,7 @@
 **Subject:** Yearly brand seat on Black Flag Tuning — {{brand}}
 
 **To:** partnership / marketing / wholesale contact  
-**From:** tune@blackflagtuning.com
+**From:** scott@blackflagtuning.com
 
 ---
 
@@ -24,5 +24,5 @@ If {{brand}} wants the seat, reply with the logo file, the URL you want linked, 
 
 Scott  
 Black Flag Tuning  
-tune@blackflagtuning.com  
+scott@blackflagtuning.com  
 https://blackflagtuning.com/#partners
