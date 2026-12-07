@@ -1,22 +1,5 @@
-/* Stripe Payment Links — same Stripe account as yournightpages.com (Thottie & Wolf).
-   Paste each buy.stripe.com / payment link URL after you create it in the Dashboard.
-   Leave blank to fall back to emailing scott@blackflagtuning.com. */
-window.BF_PAY = {
-  desk: "",
-  log: "",
-  street: "",
-  sendit: "",
-  revision: "",
-  shopday: "",
-  pack50: "",
-  pack100: "",
-  pack250: "",
-  unlimited: "",
-  partner_standard: "",
-  partner_premium: "",
-  manufacturer: ""
-};
-
+/* Black Flag checkout — posts to Cloudflare Pages Function /api/checkout
+   (same Stripe account as yournightpages.com via STRIPE_SECRET_KEY). */
 window.BF_PAY_LABELS = {
   desk: "Desk — $50",
   log: "Log review — $175",
@@ -36,32 +19,51 @@ window.BF_PAY_LABELS = {
 (function () {
   var mail = "scott@blackflagtuning.com";
 
-  function pay(key) {
-    var url = (window.BF_PAY && window.BF_PAY[key]) || "";
-    var label = (window.BF_PAY_LABELS && window.BF_PAY_LABELS[key]) || key;
-    if (url) {
-      window.location.href = url;
-      return;
+  async function pay(key, el) {
+    var label = window.BF_PAY_LABELS[key] || key;
+    var original = el && el.textContent;
+    if (el) {
+      el.setAttribute("aria-disabled", "true");
+      if ("textContent" in el) el.textContent = "Starting checkout…";
     }
-    var body = [
-      "I want to pay for: " + label,
-      "",
-      "Use the same Stripe account as YourNightPages.",
-      "Please send the checkout link or confirm when Payment Links are live.",
-      "",
-      "My email: "
-    ].join("\n");
-    window.location.href =
-      "mailto:" + mail +
-      "?subject=" + encodeURIComponent("Pay — " + label) +
-      "&body=" + encodeURIComponent(body);
+    try {
+      var res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lookup_key: key })
+      });
+      var data = {};
+      try { data = await res.json(); } catch (e) { data = {}; }
+      if (res.ok && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      throw new Error(data.error || "Checkout is not ready yet.");
+    } catch (err) {
+      var body = [
+        "I want to pay for: " + label,
+        "",
+        "Checkout API said: " + (err.message || "unavailable"),
+        "",
+        "My email: "
+      ].join("\n");
+      window.location.href =
+        "mailto:" + mail +
+        "?subject=" + encodeURIComponent("Pay — " + label) +
+        "&body=" + encodeURIComponent(body);
+    } finally {
+      if (el) {
+        el.removeAttribute("aria-disabled");
+        if (original != null) el.textContent = original;
+      }
+    }
   }
 
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest && ev.target.closest("[data-pay]");
     if (!el) return;
     ev.preventDefault();
-    pay(el.getAttribute("data-pay"));
+    pay(el.getAttribute("data-pay"), el);
   });
 
   if (/[?&]paid=1(?:&|$)/.test(location.search)) {

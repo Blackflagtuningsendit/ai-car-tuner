@@ -1,0 +1,6 @@
+name = "blackflagtuning"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# Secrets (set in dashboard or: npx wrangler pages secret put STRIPE_SECRET_KEY)
+# STRIPE_SECRET_KEY = sk_live_...   # same key as yournightpages.com
