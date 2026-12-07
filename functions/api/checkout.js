@@ -36,8 +36,14 @@ export async function onRequestOptions() {
 
 export async function onRequestPost({ request, env }) {
   try {
-    if (!env.STRIPE_SECRET_KEY) {
+    const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
+    if (!stripeKey) {
       return json({ error: "Stripe is not configured yet. Set STRIPE_SECRET_KEY on this Pages project." }, 500);
+    }
+    if (/^cfut_/i.test(stripeKey) || /^pk_(live|test)_/.test(stripeKey)) {
+      return json({
+        error: "Wrong key type. Use the Stripe Secret key (sk_live_… / sk_test_…), same value as yournightpages STRIPE_SECRET_KEY — not a Cloudflare token or publishable pk_ key."
+      }, 500);
     }
 
     const body = await request.json().catch(() => ({}));
@@ -56,10 +62,13 @@ export async function onRequestPost({ request, env }) {
     params.set("customer_email", body.email || "");
     params.set("billing_address_collection", "auto");
     params.set("allow_promotion_codes", "true");
+    // Account has Managed Payments on by default; disable for simple one-time shop checkouts
+    params.set("managed_payments[enabled]", "false");
     params.set("line_items[0][quantity]", "1");
     params.set("line_items[0][price_data][currency]", "usd");
     params.set("line_items[0][price_data][unit_amount]", String(plan.amount));
     params.set("line_items[0][price_data][product_data][name]", plan.name);
+    params.set("line_items[0][price_data][product_data][tax_code]", "txcd_10000000");
     params.set("metadata[lookup_key]", key);
     params.set("metadata[source]", "blackflagtuning.com");
     if (body.listing_name) params.set("metadata[listing_name]", String(body.listing_name).slice(0, 200));
@@ -70,7 +79,7 @@ export async function onRequestPost({ request, env }) {
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+        Authorization: `Bearer ${stripeKey}`,
         "content-type": "application/x-www-form-urlencoded"
       },
       body: params

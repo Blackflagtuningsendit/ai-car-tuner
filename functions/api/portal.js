@@ -20,8 +20,12 @@ export async function onRequestOptions() {
 
 export async function onRequestPost({ request, env }) {
   try {
-    if (!env.STRIPE_SECRET_KEY) {
+    const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
+    if (!stripeKey) {
       return json({ error: "Stripe is not configured yet." }, 500);
+    }
+    if (/^cfut_/i.test(stripeKey) || /^pk_(live|test)_/.test(stripeKey)) {
+      return json({ error: "Wrong key type. Use Stripe Secret key (sk_…), same as yournightpages." }, 500);
     }
     const body = await request.json().catch(() => ({}));
     const email = String(body.email || "").trim().toLowerCase();
@@ -31,7 +35,7 @@ export async function onRequestPost({ request, env }) {
 
     const list = await fetch(
       `https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`,
-      { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } }
+      { headers: { Authorization: `Bearer ${stripeKey}` } }
     );
     const listed = await list.json();
     const customer = listed.data && listed.data[0];
@@ -44,7 +48,7 @@ export async function onRequestPost({ request, env }) {
     const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+        Authorization: `Bearer ${stripeKey}`,
         "content-type": "application/x-www-form-urlencoded"
       },
       body: params
