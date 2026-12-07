@@ -465,23 +465,6 @@ function render() {
   const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, guide: viewGuide };
   root.innerHTML = (views[state.view] || viewGarage)(v, compute(v));
   bind(root);
-  const platformQ = document.getElementById("platform-q");
-  if (platformQ) {
-    const list = document.getElementById("platform-list");
-    const count = document.getElementById("platform-count");
-    const apply = () => {
-      const s = platformQ.value.trim().toLowerCase();
-      let n = 0;
-      list.querySelectorAll("button.preset").forEach((b) => {
-        const show = !s || b.textContent.toLowerCase().includes(s);
-        b.hidden = !show;
-        if (show) n += 1;
-      });
-      count.textContent = n + " platforms";
-    };
-    platformQ.addEventListener("input", apply);
-    apply();
-  }
   if (state.view === "curves") drawCurves();
   if (state.view === "log") paintLogChart();
   if (state.view === "math") {
@@ -542,6 +525,20 @@ const actions = {
     state.activeId = v.id;
     save();
     toast("Added " + v.name);
+    render();
+  },
+  searchPlatforms(el) {
+    state.platformQuery = el.value;
+    render();
+    const input = document.querySelector('[name="platformQuery"]');
+    if (input) {
+      input.focus();
+      const len = input.value.length;
+      input.setSelectionRange(len, len);
+    }
+  },
+  filterPlatforms(el) {
+    state.platformGroup = el.dataset.group || "All";
     render();
   },
   setActive(el) {
@@ -771,13 +768,25 @@ function viewGarage(v, spec) {
   const pass = predictPass(passOpts(spec));
   const due = v.miles - v.oilAt;
   const oil = due >= state.oilInterval;
-  const engines = Object.keys(DATA.engines).sort((a, b) => DATA.engines[a].name.localeCompare(DATA.engines[b].name)).map((id) => `<option value="${id}" ${id === v.engine ? "selected" : ""}>${esc(DATA.engines[id].name)}</option>`).join("");
+  const engines = Object.keys(DATA.engines).map((id) => `<option value="${id}" ${id === v.engine ? "selected" : ""}>${esc(DATA.engines[id].name)}</option>`).join("");
   const boxes = Object.keys(DATA.boxes).map((id) => `<option value="${id}" ${id === v.box ? "selected" : ""}>${esc(DATA.boxes[id].name)}</option>`).join("");
   const fuels = ["87", "91", "93", "E85"].map((f) => `<option ${f === v.fuel ? "selected" : ""}>${f}</option>`).join("");
   const goals = ["daily", "street", "track", "tow"].map((g) => `<option value="${g}" ${g === v.goal ? "selected" : ""}>${g}</option>`).join("");
   const cars = state.vehicles.map((c) => `<option value="${c.id}" ${c.id === v.id ? "selected" : ""}>${esc(c.name)}</option>`).join("");
-  const presets = DATA.presets.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<button type="button" class="preset" data-act="addPreset" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><br><span class="muted">${esc(DATA.engines[p.engine].name)} · ${p.weight} lb</span></button>`).join("");
-  return `<h1>Garage</h1><p class="sub">Cars and trucks from the last 30 years. One vehicle drives the power estimate, the pass model, the tune sheet, and the log.</p>
+  const groups = (DATA.platformGroups || ["Muscle", "Tuner", "Euro", "Truck"]).map((g) =>
+    `<button type="button" class="chip ${state.platformGroup === g ? "on" : ""}" data-act="filterPlatforms" data-group="${esc(g)}">${esc(g)}</button>`
+  ).join("");
+  const q = (state.platformQuery || "").trim().toLowerCase();
+  const group = state.platformGroup || "All";
+  const filtered = DATA.presets.filter((p) => {
+    if (group !== "All" && p.group !== group) return false;
+    if (!q) return true;
+    const hay = [p.name, p.group, DATA.engines[p.engine].name, String(p.year), p.driven, p.trans].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  const presets = filtered.map((p) => `<button type="button" class="preset" data-act="addPreset" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><br><span class="muted">${esc(DATA.engines[p.engine].name)} · ${p.weight} lb</span></button>`).join("")
+    || `<p class="muted">No platforms match that search.</p>`;
+  return `<h1>Garage</h1><p class="sub">Cars and trucks across muscle, tuner, Euro, and diesel platforms. One vehicle drives the power estimate, the pass model, the tune sheet, and the log.</p>
   <div class="grid g4">
     <div class="card stat"><span>Wheel horsepower</span><b>${Math.round(spec.whp)}</b><span>from ${Math.round(spec.crank)} crank</span></div>
     <div class="card stat"><span>Model 0-60</span><b>${pass.t60 || "—"}s</b><span>quarter ${pass.et || "—"}s @ ${pass.trap}</span></div>
@@ -815,9 +824,13 @@ function viewGarage(v, spec) {
     </form>
     <div>
       <div class="card"><h2>Add a platform</h2>
-        <label class="field">Search<input id="platform-q" placeholder="Mustang, Hellcat, LS3, GTI, M3"></label>
-        <p class="muted" id="platform-count"></p>
-        <div class="list" id="platform-list">${presets}</div>
+        <p class="muted" style="margin:0 0 8px">${filtered.length} of ${DATA.presets.length} platforms</p>
+        <input name="platformQuery" type="search" placeholder="Search Mustang, M3, STI, Hellcat…" value="${esc(state.platformQuery || "")}" data-act="searchPlatforms" data-evt="input">
+        <div class="row" style="margin:8px 0 10px">
+          <button type="button" class="chip ${group === "All" ? "on" : ""}" data-act="filterPlatforms" data-group="All">All</button>
+          ${groups}
+        </div>
+        <div class="preset-grid">${presets}</div>
       </div>
       <div class="card" style="margin-top:12px"><h2>Backup</h2>
         <div class="row">
