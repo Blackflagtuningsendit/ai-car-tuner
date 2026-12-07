@@ -10,6 +10,7 @@ Menu on the homepage:
 - Send It — $795
 - Extra revision — $125
 - Shop day — $1,150 plus travel
+- 50-file pack — $17,500 ($350 each)
 - 100-file pack — $27,500 ($275 each)
 - 250-file pack — $49,500 ($198 each)
 - Unlimited tuner seat — $7,500 / year
