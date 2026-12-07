@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>Performance parts catalog | Black Flag Tuning</title>
+<meta name="description" content="Performance parts for Mustang, Camaro, Challenger, Charger, Corvette, and Ford, GM, and Ram trucks. Specs, fitment, and prices as recorded from manufacturer and retailer pages.">
+<link rel="canonical" href="https://blackflagtuning.com/parts/">
+<meta property="og:title" content="Performance parts catalog | Black Flag Tuning">
+<meta property="og:description" content="Performance parts for Mustang, Camaro, Challenger, Charger, Corvette, and Ford, GM, and Ram trucks. Specs, fitment, and prices as recorded from manufacturer and retailer pages.">
+<meta property="og:url" content="https://blackflagtuning.com/parts/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="../">Home</a>
+    <a href="./" aria-current="page">Parts</a>
+    <a href="../#prices">Prices</a>
+    <a class="btn" href="../desk/">Open the desk</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Catalog</div>
+    <h1>Performance parts</h1>
+    <p class="lede" id="lede">Loading the catalog…</p>
+  </section>
+  <form id="filters" class="filters" role="search">
+    <label class="field q">Search
+      <input id="q" type="search" name="q" placeholder="Name, part number, brand, or fitment" autocomplete="off">
+    </label>
+    <label class="field">Make
+      <select id="make" name="make"><option value="">Any make</option></select>
+    </label>
+    <label class="field">Model
+      <select id="model" name="model"><option value="">Any model</option></select>
+    </label>
+    <label class="field">Platform
+      <select id="platform" name="platform"><option value="">Any platform</option></select>
+    </label>
+    <label class="field">Engine
+      <select id="engine" name="engine"><option value="">Any engine</option></select>
+    </label>
+    <label class="field">Category
+      <select id="category" name="category"><option value="">Any category</option></select>
+    </label>
+    <label class="field">Type
+      <select id="type" name="type"><option value="">Any type</option></select>
+    </label>
+    <label class="field">Brand
+      <select id="brand" name="brand"><option value="">Any brand</option></select>
+    </label>
+    <label class="field">Min price
+      <input id="min" name="min" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Any">
+    </label>
+    <label class="field">Max price
+      <input id="max" name="max" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Any">
+    </label>
+    <label class="field">Sort
+      <select id="sort" name="sort">
+        <option value="name">Name</option>
+        <option value="brand">Brand</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+      </select>
+    </label>
+    <div class="field">
+      <span>Reset</span>
+      <button class="ghost" id="clear" type="button">Clear filters</button>
+    </div>
+  </form>
+  <p class="legend">Filters use the recorded make, model, platform, engine, category, and brand. A platform that says “years unverified” or “years unspecified” is shown with that wording. Years are not guessed.</p>
+  <div class="results-bar">
+    <h2 id="count">Loading parts…</h2>
+  </div>
+  <p class="note" id="price-note"></p>
+  <div id="results" class="cards" aria-live="polite">
+    <p class="empty">Loading the catalog…</p>
+  </div>
+  <div class="more-wrap"><button type="button" class="more" id="more" hidden>Show more</button></div>
+  <noscript><p class="empty">This list needs JavaScript to search. Each part also has its own page under /parts/.</p></noscript>
+</main>
+<footer>
+  <p>Black Flag Tuning may earn a commission if you buy through a retailer link, at no extra cost to you. Affiliate tracking IDs are blank until each program is approved, so those links open the retailer page directly. Prices are the amounts recorded in the catalog, with the date they were checked, and they can change.</p>
+  <p>Black Flag Tuning · <a href="https://blackflagtuning.com/parts/">blackflagtuning.com/parts/</a></p>
+</footer>
+<script src="affiliate.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>

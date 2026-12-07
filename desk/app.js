@@ -29,6 +29,32 @@ function num(v, fallback) {
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 function uid() { return Math.random().toString(36).slice(2, 9); }
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function catalogLink(v) {
+  const name = (v && v.name) || "";
+  const rules = [
+    [/mustang/i, "Ford", "Mustang"],
+    [/camaro/i, "Chevrolet", "Camaro"],
+    [/corvette/i, "Chevrolet", "Corvette"],
+    [/challenger/i, "Dodge", "Challenger"],
+    [/charger/i, "Dodge", "Charger"],
+    [/f-?150/i, "Ford", "F-150"],
+    [/ram\s*1500/i, "Ram", "Ram 1500"]
+  ];
+  let href = "../parts/";
+  let label = "Browse the parts catalog";
+  for (let i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(name)) {
+      href = "../parts/?make=" + encodeURIComponent(rules[i][1]) + "&model=" + encodeURIComponent(rules[i][2]);
+      label = "Browse the parts catalog for " + rules[i][1] + " " + rules[i][2];
+      break;
+    }
+  }
+  if (href === "../parts/" && name) {
+    href = "../parts/?q=" + encodeURIComponent(name);
+    label = "Search the parts catalog for this vehicle";
+  }
+  return `<a class="ghost" href="${esc(href)}">${esc(label)}</a>`;
+}
 function modById(id) { return DATA.mods.find((m) => m.id === id); }
 function engineOf(v) { return DATA.engines[v.engine]; }
 function toast(msg) {
@@ -933,6 +959,7 @@ function viewMods(v, spec) {
   }).join("")).join("");
   const cost = v.mods.reduce((s, id) => s + ((modById(id) || {}).cost || 0), 0);
   return `<h1>Mods</h1><p class="sub">Gains stack with diminishing returns. Forced-induction kits multiply the stock curve instead of adding a flat number.</p>
+  <div class="row" style="margin:0 0 12px">${catalogLink(v)}</div>
   <div class="grid g3">
     <div class="card stat"><span>Crank</span><b>${Math.round(spec.crank)} hp</b><span>${Math.round(spec.tq)} lb-ft</span></div>
     <div class="card stat"><span>Wheels</span><b class="good">${Math.round(spec.whp)} whp</b><span>${Math.round(spec.loss * 100)}% driveline loss</span></div>
@@ -1053,6 +1080,7 @@ function viewDream(v) {
     <div class="card" style="margin:12px 0"><h2>Full parts list</h2><p class="muted" style="margin:0 0 8px">Brand options for ${esc(v.name)}. Opens Summit / vendor search with the engine in the query.</p>${lists}</div>`;
   }
   return `<h1>Dream build</h1><p class="sub">Spends the budget on parts that fit ${esc(engineOf(v).name)}, then builds a full shopping list with manufacturers and street prices. Emissions equipment stays on the list.</p>
+  <div class="row" style="margin:0 0 12px">${catalogLink(v)}</div>
   <form class="card noprint"><div class="grid g2">
     <label class="field">Budget, USD<input name="budget" type="number" min="0" step="100" value="${budget}"></label>
     <label class="field">Use<select name="goal">${goals}</select></label>
