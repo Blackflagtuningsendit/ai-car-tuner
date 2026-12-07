@@ -160,6 +160,8 @@ th { color: var(--muted); font-weight: 600; }
   padding: 12px;
 }
 .preset:hover, .code:hover { border-color: #4a5160; }
+#platform-list { max-height: 480px; overflow: auto; }
+button.preset[hidden] { display: none; }
 code, .mono { font-family: Consolas, "Cascadia Mono", monospace; }
 #toast {
   position: fixed;
