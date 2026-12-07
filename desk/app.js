@@ -929,7 +929,7 @@ function viewMods(v, spec) {
   });
   const html = Object.keys(groups).map((cat) => `<h2>${esc(cat)}</h2>` + groups[cat].map((m) => {
     const on = v.mods.includes(m.id);
-    return `<label class="mod"><input type="checkbox" value="${m.id}" ${on ? "checked" : ""} data-act="toggleMod" data-evt="change"><span><b>${esc(m.name)}</b><small>${esc(m.note)}</small></span><span class="price">${money(m.cost)}</span></label>`;
+    return `<label class="mod"><input type="checkbox" value="${m.id}" ${on ? "checked" : ""} data-act="toggleMod" data-evt="change"><span><b>${esc(m.name)}</b><small>${esc(m.note)}</small>${on ? renderPartList(m.id, v) : ""}</span><span class="price">${money(m.cost)}</span></label>`;
   }).join("")).join("");
   const cost = v.mods.reduce((s, id) => s + ((modById(id) || {}).cost || 0), 0);
   return `<h1>Mods</h1><p class="sub">Gains stack with diminishing returns. Forced-induction kits multiply the stock curve instead of adding a flat number.</p>
@@ -1042,7 +1042,7 @@ function viewDream(v) {
       const m = modById(id);
       (groups[m.cat] || (groups[m.cat] = [])).push(m);
     });
-    const lists = Object.keys(groups).map((cat) => `<h2>${esc(cat)}</h2><div class="list">${groups[cat].map((m) => `<div class="mod" style="grid-template-columns:1fr auto"><span><b>${esc(m.name)}</b><small>${esc(m.note)}</small><br><a href="https://www.summitracing.com/search?keyword=${encodeURIComponent(m.search || m.name)}" target="_blank" rel="noopener">Search parts</a></span><span class="price">${money(m.cost)}</span></div>`).join("")}</div>`).join("");
+    const lists = Object.keys(groups).map((cat) => `<h2>${esc(cat)}</h2><div class="list">${groups[cat].map((m) => `<div class="mod shop" style="grid-template-columns:1fr auto"><span><b>${esc(m.name)}</b><small>${esc(m.note)}</small>${renderPartList(m.id, v)}</span><span class="price">${money(m.cost)}</span></div>`).join("")}</div>`).join("");
     result = `<div class="grid g3" style="margin-top:12px">
       <div class="card stat"><span>Estimated wheels</span><b class="good">${Math.round(spec.whp)} whp</b></div>
       <div class="card stat"><span>Parts</span><b>${money(state.dream.spent)}</b><span>${money(state.dream.left)} left of ${money(budget)}</span></div>
@@ -1050,14 +1050,14 @@ function viewDream(v) {
     </div>
     ${spec.warnings.map((w) => `<p class="note">${esc(w)}</p>`).join("")}
     <button class="primary" type="button" data-act="applyDream" style="margin:12px 0">Put these parts on ${esc(v.name)}</button>
-    ${lists}`;
+    <div class="card" style="margin:12px 0"><h2>Full parts list</h2><p class="muted" style="margin:0 0 8px">Brand options for ${esc(v.name)}. Opens Summit / vendor search with the engine in the query.</p>${lists}</div>`;
   }
-  return `<h1>Dream build</h1><p class="sub">Spends the budget on parts that fit ${esc(engineOf(v).name)}, then prices the same model the garage uses. Emissions equipment stays on the list.</p>
+  return `<h1>Dream build</h1><p class="sub">Spends the budget on parts that fit ${esc(engineOf(v).name)}, then builds a full shopping list with manufacturers and street prices. Emissions equipment stays on the list.</p>
   <form class="card noprint"><div class="grid g2">
     <label class="field">Budget, USD<input name="budget" type="number" min="0" step="100" value="${budget}"></label>
     <label class="field">Use<select name="goal">${goals}</select></label>
   </div>
-  <button class="primary" type="button" data-act="dream" style="margin-top:12px">Build it</button></form>
+  <button class="primary" type="button" data-act="dream" style="margin-top:12px">Generate full parts list</button></form>
   ${result}`;
 }
 

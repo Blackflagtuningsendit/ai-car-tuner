@@ -179,6 +179,23 @@ th { color: var(--muted); font-weight: 600; }
   text-transform: uppercase;
 }
 .chip.on { color: var(--text); border-color: var(--red); background: #16181d; }
+.part-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.part-row, .part-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--text);
+  background: #0c0e12;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.part-row:hover, .part-link:hover { border-color: #4a5160; }
+.part-row small, .part-link small { display: block; color: var(--muted); margin-top: 2px; }
+.mod.shop { align-items: start; }
+.mod .part-list { width: 100%; }
 code, .mono { font-family: Consolas, "Cascadia Mono", monospace; }
 #toast {
   position: fixed;
