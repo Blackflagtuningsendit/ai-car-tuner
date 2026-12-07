@@ -29,19 +29,19 @@ Replaces GitHub Pages. Static shop + desk, plus `/api/checkout` and `/api/portal
 
 Do **not** delete MX, SPF, or Microsoft 365 CNAMEs.
 
-### Preferred: domain on Cloudflare DNS
+### Current cutover (GoDaddy DNS kept)
 
-1. Cloudflare → **Add a site** → `blackflagtuning.com` (free plan is fine).
-2. Cloudflare shows two nameservers — set those at GoDaddy (** Domains → DNS → Nameservers → Change**).
-3. In Cloudflare DNS, recreate:
-   - **MX** — copy exactly from GoDaddy / Microsoft 365 before you switch
-   - **TXT** SPF / DKIM / DMARC
-   - Microsoft verification / autodiscover CNAMEs
-4. Pages custom domain will add the web records (CNAME to `blackflagtuning.pages.dev` or proxied A/AAAA). Leave mail records **DNS only** (grey cloud), not proxied.
+| Record | Target |
+|---|---|
+| `www` CNAME | `blackflagtuning.pages.dev` |
+| Apex `@` | Domain forward → `https://www.blackflagtuning.com` (301) |
+| MX / SPF / autodiscover / enterprise* | Unchanged (Outlook) |
 
-### Alternate: keep GoDaddy DNS
+Custom domains attached on the Pages project: `blackflagtuning.com`, `www.blackflagtuning.com`.
 
-Use the CNAME/A targets Cloudflare Pages shows for the custom domain. Apex on GoDaddy may need their ALIAS/forwarding; nameserver move is cleaner.
+### Optional later: full Cloudflare DNS
+
+Add `blackflagtuning.com` as a zone (same account as yournightpages.com), point GoDaddy nameservers at Cloudflare, recreate mail records grey-cloud. Not required for checkout.
 
 ## After cutover
 
