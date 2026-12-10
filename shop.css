@@ -6,6 +6,11 @@
   --muted: #9aa3af;
   --red: #ff2d2d;
   --amber: #ffb020;
+  /* Pay/buy labels sit on --red. White is 3.71:1; #090a0c is 5.34:1 (WCAG AA). */
+  --pay-text: #090a0c;
+  /* Still red, still AA with --pay-text (5.06:1). */
+  --pay-hover: #ff1414;
+  --pay-focus: #f3f5f7;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -44,6 +49,32 @@ a.ghost {
   border-radius: 8px;
   padding: 10px 14px;
   text-decoration: none;
+}
+/* Street file "Pay $495" is the pay control: filled brand red.
+   Any data-pay / data-buy button picks this up, including ones still marked ghost.
+   Inline price links in .note are not buttons and are left alone. */
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]) {
+  background: var(--red);
+  color: var(--pay-text);
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):hover {
+  background: var(--pay-hover);
+  color: var(--pay-text);
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):focus-visible {
+  outline: 2px solid var(--pay-focus);
+  outline-offset: 3px;
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):disabled,
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy])[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .hero { padding: 28px 0 10px; }
 .eyebrow { color: var(--red); letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
