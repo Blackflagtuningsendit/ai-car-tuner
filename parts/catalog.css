@@ -8,6 +8,10 @@
   --red: #ff2d2d;
   --amber: #ffb020;
   --green: #3ddc97;
+  /* Same pay/buy tokens as shop.css. White on --red is 3.71:1; #090a0c is 5.34:1. */
+  --pay-text: #090a0c;
+  --pay-hover: #ff1414;
+  --pay-focus: #f3f5f7;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -220,6 +224,31 @@ a.buy {
   display: block;
   text-align: center;
   margin-top: 8px;
+}
+/* Retailer "Buy at …" buttons use the Street file pay button: filled brand red.
+   data-buy / .buy pick this up automatically. Manufacturer text links stay links. */
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]) {
+  background: var(--red);
+  color: var(--pay-text);
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):hover {
+  background: var(--pay-hover);
+  color: var(--pay-text);
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):focus-visible {
+  outline: 2px solid var(--pay-focus);
+  outline-offset: 3px;
+}
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy]):disabled,
+:is(a.btn[data-pay], a.ghost[data-pay], button[data-pay], a.pay, button.pay, a.buy, a[data-buy], button[data-buy])[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 a.mfr { color: var(--amber); }
 .callout {
