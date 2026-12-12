@@ -919,22 +919,36 @@ def generate(measurement: dict, out_dir: Path) -> dict:
             notes.append(
                 "This front spacing is not the published 145.85 mm. Cut only if you measured it."
             )
-        rear_spacing = (measurement.get("rear") or {}).get("knuckle_spacing_mm")
-        if rear_spacing:
-            rear_spacing = float(rear_spacing)
-            write_dxf(out_dir / "rear-locating-blank.dxf", blank_entities(rear_spacing))
-            write_blank_svg(
-                out_dir / "rear-locating-blank.svg",
-                rear_spacing,
-                "Rear locating blank. Spacing is the measured rear adapter-bolt centers.",
+        rear = dict(measurement.get("rear") or {})
+        rear.setdefault("stock_rotor_od_mm", REAR_ROTOR_OD_MM)
+        rear.setdefault("rotor_od_mm", rear.get("rotor_od_mm") or REAR_ROTOR_OD_MM)
+        common = HERE.parent / "common"
+        if str(common) not in sys.path:
+            sys.path.insert(0, str(common))
+        from rear_adapter_plates import write_rear_plates  # noqa: E402
+
+        rear_out = write_rear_plates(
+            out_dir,
+            rear,
+            prefix="RAM1500",
+            vehicle_title="2016 Ram 1500 rear adapter",
+        )
+        summary["files"] += rear_out["files"]
+        summary["rear_plates"] = rear_out["plates"]
+        if rear.get("knuckle_spacing_mm"):
+            notes.append(
+                f"Rear plates: single circle (stock clock) and dual 3/9. "
+                f"Knuckle spacing {float(rear['knuckle_spacing_mm']):.2f} mm."
             )
-            summary["files"] += ["rear-locating-blank.dxf", "rear-locating-blank.svg"]
-            notes.append(f"Rear knuckle hole spacing in the blank: {rear_spacing:.2f} mm.")
         else:
             notes.append(
-                "Rear blank was not written. Measure the two rear M14 hole centers, "
-                "put that spacing in rear.knuckle_spacing_mm, and run the script again."
+                "Rear plates: round single and dual blanks written without knuckle holes. "
+                "Measure the two rear M14 adapter-bolt centers, set rear.knuckle_spacing_mm, and rerun."
             )
+        notes.append(
+            "Rear radial distance follows the rotor OD. Stock 350 mm keeps the stock distance. "
+            "A bigger OD moves the caliper out by half the increase."
+        )
         write_report(out_dir / "REPORT.txt", notes)
         summary["files"].append("REPORT.txt")
         return summary
@@ -1116,11 +1130,23 @@ def self_test() -> None:
         generate({
             "source": "estimate",
             "front": {"knuckle_spacing_mm": FRONT_KNUCKLE_SPACING_MM},
-            "rear": {"knuckle_spacing_mm": 160.0},
+            "rear": {"knuckle_spacing_mm": 160.0, "stock_rotor_od_mm": 350, "rotor_od_mm": 350},
         }, out)
-        rear_holes = [c for c in parse_dxf_circles((out / "rear-locating-blank.dxf").read_text(encoding="ascii")) if c[0] == "CUT"]
-        if len(rear_holes) != 2 or abs(dist((rear_holes[0][1], rear_holes[0][2]), (rear_holes[1][1], rear_holes[1][2])) - 160) > 0.02:
-            raise AssertionError("rear blank spacing")
+        for rear_name in ("rear-single-circle.dxf", "rear-dual-3-9.dxf"):
+            rear_holes = [
+                c for c in parse_dxf_circles((out / rear_name).read_text(encoding="ascii"))
+                if c[0] == "CUT" and abs(c[3] - KNUCKLE_HOLE_MM / 2) < 0.05
+            ]
+            if len(rear_holes) != 2:
+                raise AssertionError(f"{rear_name} knuckle hole count {len(rear_holes)}")
+            if abs(dist((rear_holes[0][1], rear_holes[0][2]), (rear_holes[1][1], rear_holes[1][2])) - 160) > 0.02:
+                raise AssertionError(f"{rear_name} knuckle spacing")
+        common = HERE.parent / "common"
+        if str(common) not in sys.path:
+            sys.path.insert(0, str(common))
+        from rear_adapter_plates import self_test as rear_self_test
+
+        rear_self_test()
 
         finished = parse_dxf_circles((out / "front-bracket.dxf").read_text(encoding="ascii"))
         stud_holes = [c for c in finished if c[0] == "CUT" and abs(c[3] - STUD_HOLE_MM / 2) < 0.02]

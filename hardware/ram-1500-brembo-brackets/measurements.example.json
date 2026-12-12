@@ -22,8 +22,11 @@
   "rear": {
     "knuckle_spacing_mm": null,
     "caliper_spacing_mm": null,
+    "bolt_line_to_pad_outer_mm": null,
+    "stock_rotor_od_mm": 350.0,
     "rotor_od_mm": 350.0,
-    "rotor_thickness_mm": 28.0
+    "rotor_thickness_mm": 28.0,
+    "notes": "Two round plates replace the stock rear adapter: rear-single-circle (stock clock) and rear-dual-3-9 (calipers at 3 and 9 o'clock). Fill knuckle_spacing_mm from the stock adapter bolts. Fill caliper_spacing_mm and bolt_line_to_pad_outer_mm to cut stud holes, or punch them on the car."
   },
   "measured": null
 }
