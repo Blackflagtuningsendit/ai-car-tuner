@@ -9,7 +9,10 @@ const types = {
 http.createServer((req, res) => {
   let urlPath = decodeURIComponent(req.url.split("?")[0]);
   if (urlPath === "/") urlPath = "/index.html";
-  const file = path.join(root, path.normalize(urlPath).replace(/^(\.\.[/\\])+/, ""));
+  let file = path.join(root, path.normalize(urlPath).replace(/^(\.\.[/\\])+/, ""));
+  if (file.startsWith(root) && fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    file = path.join(file, "index.html");
+  }
   if (!file.startsWith(root) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404); res.end("not found"); return;
   }
