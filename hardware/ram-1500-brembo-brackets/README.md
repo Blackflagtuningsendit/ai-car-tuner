@@ -1,8 +1,8 @@
 # Ram 1500 brackets for Grand Cherokee and Durango SRT Brembos
 
-Steel adapter plates for a 2016 Ram 1500 (old body, five lug). They put the Jeep Grand Cherokee SRT and Durango SRT Brembo calipers on the Ram knuckles. The front uses the SRT **15.0 inch** rotor. The rear uses the SRT **13.78 inch** rotor.
+Steel adapter plates for a 2016 Ram 1500 (old body, five lug). They put the Jeep Grand Cherokee SRT and Durango SRT Brembo calipers on the Ram knuckles. The front rotor in this package is the **2004-2006 Ram SRT-10** rotor, which is already 5 x 139.7 mm and bolts to this hub. The rear uses the SRT **13.78 inch** rotor.
 
-The 2016 Ram's own rear rotor is already 350 x 22 mm, which is 13.8 inches, not 15. The rear Brembo rotor is the same diameter and thicker (28 mm). The rotor that grows is the front: stock is 336 x 28 mm (13.2 inches), and the six-piston Brembo wants 380 x 34 mm.
+The 2016 Ram's own rear rotor is already 350 x 22 mm, which is 13.8 inches, not 15. The rear Brembo rotor is the same diameter and thicker (28 mm). The rotor that grows is the front: stock is 336 x 28 mm (13.2 inches). The SRT-10 front rotor is 380 x 35.5 mm (15.0 inches). The six-piston Brembo was designed around a 380 x 34 mm rotor, so this disc is 1.5 mm thicker.
 
 There is no Stinger trim on a 2016 Ram 1500. These plates match that truck. Count the wheel studs before cutting. This body has five. The 2019-and-later new body has six, and these files do not fit it.
 
@@ -11,28 +11,36 @@ There is no Stinger trim on a 2016 Ram 1500. These plates match that truck. Coun
 | File | Material | What it is |
 |---|---|---|
 | `output/hub-template.dxf` | 3 mm aluminum | Measuring disc. Bolt it to the hub. |
-| `output/front-locating-blank.dxf` | 5/8 in A572 Grade 50 steel | Front plate, two per truck. Knuckle holes only. |
+| `output/front-locating-blank.dxf` | 5/8 in A572 Grade 50 steel | Front plate profile. Cut this. Two per truck. Knuckle holes only. |
+| `output/front-blank-drawing.dxf` | — | Same plate with dimensions, tolerances, and the material callout. |
+| `output/front-locating-blank.step` | millimetres | Faceted solid of that plate for CAM. The DXF CUT layer is the profile if the two disagree. |
+| `output/CUTLIST.txt` | — | Stock sizes, hole chart, and the rotor the plate is drawn around. |
 | `output/stud-section.svg` | — | How the stud sits in the plate. |
 | `output/rear-locating-blank.dxf` | same steel | Written after you measure the rear bolt spacing and rerun the script. |
 
-Laser or waterjet **the CUT layer only**. The red ETCH layer is notes. Do not cut it.
+Laser or waterjet **the CUT layer only**. The DIM and TITLE layers are the drawing. The red ETCH layer is notes. Do not cut those.
 
 The stud holes are not in the blank on purpose. The six-piston ears and the Ram knuckle holes are not in a published drawing together. Drill the studs after the caliper is sitting on the real rotor.
 
 ## Rotors
 
-The Jeep and Durango rotors are **5 x 127 mm** with a 72 mm center hole. They will not go on this hub. Have rotors made, or hats made, to this:
+The front rotor is a production part, not a custom hat. Raybestos **780217** (2004-2006 Ram SRT-10 front) publishes 380 mm diameter, 35.5 mm nominal thickness (discard 33.9 mm), 5 x 139.7 mm, 78.5 mm center bore, and 76.5 mm overall height. EBC lists the thickness as 36 mm. Measure the rotor you have. A Grand Cherokee or Durango SRT rotor is 5 x 127 mm with a 72 mm bore and does not bolt to this hub.
 
-| | Front | Rear |
+| | Front, Raybestos 780217 | Rear |
 |---|---|---|
-| Diameter x thickness | 380 x 34 mm | 350 x 28 mm |
+| Diameter x thickness | 380 x 35.5 mm | 350 x 28 mm |
 | Bolt pattern | 5 x 139.7 mm | 5 x 139.7 mm |
-| Center bore | 77.8 mm | 77.8 mm |
+| Center bore | 78.5 mm | 77.8 mm |
+| Overall height | 76.5 mm | set at assembly |
 | Parking brake | none | iron drum, same inside diameter as the old Ram rotor |
 
-Measure the parking-brake drum on the old rear rotor and give that number to the rotor shop. Do not reuse a 2500/3500 drum figure for this 1500. The drum has to be iron. An aluminum hat is fine on the front. On the rear, the drum surface has to stay iron so the parking-brake shoes still work.
+Overall height is the distance from the rotor's hub face to the outboard disc face. The disc midplane on the 780217 is 76.5 minus half of 35.5, which is **58.75 mm outboard of that hub face**. A WK2 SRT rotor is shorter overall (about 54 mm) and 34 mm thick, so on the same hub flange its disc would sit about 22 mm farther inboard than this one. That comparison does not locate the Ram knuckle. The knuckle face to hub flange distance is a measurement on this truck, and it is not in the STEP. Do not machine a spacer out of the 22 mm figure.
 
-Set the hat depth at assembly so the rotor sits in the middle of the caliper. The plate does not set that by itself.
+The hub pilot is 77.8 mm and the rotor bore is 78.5 mm, so the pilot has clearance. Center the rotor on the studs and check runout. The extra 1.5 mm of thickness comes out of the gap the caliper had around a 34 mm rotor, about 0.75 mm per face. Confirm the caliper throat clears the disc before the studs are welded.
+
+Measure the parking-brake drum on the old rear rotor and give that number to the rotor shop. Do not reuse a 2500/3500 drum figure for this 1500. The drum has to be iron. The front rotor in this package is the one-piece SRT-10 casting, so the front does not get an aluminum hat. On the rear, the drum surface has to stay iron so the parking-brake shoes still work.
+
+On the rear, set the hat depth at assembly so the rotor sits in the middle of the caliper. On the front, the SRT-10 overall height is fixed. Center the caliper on the disc with the same shim stack on both studs, and keep that stack at or under 4 mm. More than that means the knuckle-face to hub-flange distance needs a measured spacer. The plate does not set the front axial position by itself.
 
 ## Plate
 
@@ -41,6 +49,8 @@ Set the hat depth at assembly so the rotor sits in the middle of the caliper. Th
 Front knuckle holes in the file are **145.85 mm** apart (5.742 in), **15.5 mm** diameter, for the M14 bolts. That spacing is the mount-hole figure on the replacement bracket for these trucks (Cardone 14-1247, Mopar 5080566). Put a caliper on your knuckle and check it. If your measurement is off by more than 0.4 mm, change `front.knuckle_spacing_mm` and run the script again before you cut.
 
 The blank is 140 mm wide and 210 mm tall, with the holes on the long centerline. That leaves steel on both sides of the bolts so the stud punch can land inboard or outboard of them.
+
+`output/front-blank-drawing.dxf` is the inspection drawing. Hole spacing is 145.85 mm, tolerance ±0.15 mm. The profile tolerance is ±0.50 mm. The hole diameter is 15.50 mm, +0.20/0. `output/CUTLIST.txt` is the stock to order: a 6 x 9 in piece of 5/8 in plate per blank, or one 6 x 18 in bar for the pair. Run `python3 generate_brackets.py` again after any measurement change so the DXF, the STEP, and the cut list stay together.
 
 ## Studs
 
@@ -73,7 +83,7 @@ Have M14 x 2.0 x 60 mm and x 70 mm on the bench. Medium threadlocker. At least 1
 ## Putting the studs in the right place
 
 1. Cut the template and the front blanks only after the 145.85 mm check.
-2. Hang the new 380 x 34 mm rotor on the hub. Lug nuts snug.
+2. Hang the SRT-10 380 x 35.5 mm rotor on the hub. Lug nuts snug.
 3. Bolt a blank to the knuckle with the new M14 bolts, snug, not final torque.
 4. Pads in the caliper. Clamp the caliper on the rotor so the outer edge of the pad is about 1 mm inside the rotor edge, the rotor is centered between the pads, and both bleeder screws are up.
 5. Transfer-punch the two ear holes onto the plate.

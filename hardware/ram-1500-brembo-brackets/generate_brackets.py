@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Steel caliper brackets: 2016 Ram 1500 knuckles to Grand Cherokee / Durango SRT Brembos.
 
-Estimate mode writes a hub template and a front locating blank. Stud holes are not
-in that blank. Measured mode places the studs from hub-center coordinates and the
-caliper's pad-to-bolt dimension, then writes a finished plate DXF.
+The front rotor in this package is the 2004-2006 Ram SRT-10 rotor (Raybestos 780217):
+380 mm, 35.5 mm thick, 5 x 139.7 mm, 78.5 mm bore, 76.5 mm overall height. The calipers
+are the WK2 SRT Brembos, which were designed around a 34 mm rotor.
+
+Estimate mode writes a hub template, a front locating blank, a dimensioned drawing,
+a STEP solid of that blank, and a cut list. Stud holes are not in that blank.
+Measured mode places the studs from hub-center coordinates and the caliper's
+pad-to-bolt dimension, then writes a finished plate DXF.
 
 Run:
   python3 generate_brackets.py
@@ -26,10 +31,18 @@ HERE = Path(__file__).resolve().parent
 FRONT_KNUCKLE_SPACING_MM = 145.85  # Cardone 14-1247 / Mopar 5080566 mount holes
 FRONT_CALIPER_SPACING_MM = 139.7  # 5.50 in, WK2 six-piston vs WK1
 FRONT_ROTOR_OD_MM = 380.0
-FRONT_ROTOR_THICKNESS_MM = 34.0
+# Raybestos 780217 nominal thickness is 35.5 mm (1.398 in). EBC lists 36 mm.
+# The drawing uses 35.5. Measure the rotor in hand before the caliper is assembled.
+FRONT_ROTOR_THICKNESS_MM = 35.5
+FRONT_ROTOR_HEIGHT_MM = 76.5  # overall height, hub face to outboard disc face
+FRONT_ROTOR_BORE_MM = 78.5
+CALIPER_ROTOR_THICKNESS_MM = 34.0  # thickness the SRT Brembo was designed around
 REAR_ROTOR_OD_MM = 350.0
 REAR_ROTOR_THICKNESS_MM = 28.0
 PAD_INSET_MM = 1.0
+BLANK_WIDTH_MM = 140.0
+BLANK_CORNER_R_MM = 18.0
+DRAWING_REV = "A"
 
 HUB_BORE_MM = 77.8
 TEMPLATE_BORE_MM = 79.0
@@ -485,26 +498,355 @@ def write_stud_svg(path: Path) -> None:
     path.write_text("\n".join(parts), encoding="utf-8")
 
 
+def _dedupe_ring(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    ring = []
+    for point in points:
+        if not ring or dist(ring[-1], point) > 1e-6:
+            ring.append(point)
+    if len(ring) > 1 and dist(ring[0], ring[-1]) < 1e-6:
+        ring.pop()
+    return ring
+
+
+def _ring_area(ring: list[tuple[float, float]]) -> float:
+    total = 0.0
+    for i, (x1, y1) in enumerate(ring):
+        x2, y2 = ring[(i + 1) % len(ring)]
+        total += x1 * y2 - x2 * y1
+    return total / 2
+
+
+def _point_in_tri(a, b, c, p, eps: float = 1e-8) -> bool:
+    def cross(u, v, w):
+        return (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0])
+
+    c1, c2, c3 = cross(a, b, p), cross(b, c, p), cross(c, a, p)
+    if abs(c1) < eps or abs(c2) < eps or abs(c3) < eps:
+        return False
+    return (c1 > 0 and c2 > 0 and c3 > 0) or (c1 < 0 and c2 < 0 and c3 < 0)
+
+
+def _ear_clip(poly: list[tuple[float, float]]) -> list[tuple]:
+    if _ring_area(poly) < 0:
+        poly = list(reversed(poly))
+    idx = list(range(len(poly)))
+    tris = []
+    guard = 0
+    while len(idx) > 3:
+        guard += 1
+        if guard > len(poly) * len(poly):
+            raise RuntimeError("plate outline did not triangulate")
+        n = len(idx)
+        clipped = False
+        for i in range(n):
+            i0, i1, i2 = idx[(i - 1) % n], idx[i], idx[(i + 1) % n]
+            a, b, c = poly[i0], poly[i1], poly[i2]
+            cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            if cross <= 1e-9:
+                continue
+            if any(_point_in_tri(a, b, c, poly[j]) for j in idx if j not in (i0, i1, i2)):
+                continue
+            tris.append((a, b, c))
+            del idx[i]
+            clipped = True
+            break
+        if not clipped:
+            raise RuntimeError("plate outline has no ear")
+    tris.append((poly[idx[0]], poly[idx[1]], poly[idx[2]]))
+    return tris
+
+
+def _bridge_hole(outer: list[tuple[float, float]], hole: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Join a clockwise hole into a counterclockwise outline along a +X ray."""
+    hi = max(range(len(hole)), key=lambda i: (hole[i][0], hole[i][1]))
+    hx, hy = hole[hi]
+    hit = None
+    n = len(outer)
+    for i in range(n):
+        x1, y1 = outer[i]
+        x2, y2 = outer[(i + 1) % n]
+        if (y1 <= hy < y2) or (y2 <= hy < y1):
+            if abs(y2 - y1) < 1e-12:
+                continue
+            t = (hy - y1) / (y2 - y1)
+            x = x1 + t * (x2 - x1)
+            if x > hx + 1e-6 and (hit is None or x < hit[0]):
+                hit = (x, i)
+    if hit is None:
+        raise RuntimeError("hole is outside the plate")
+    bridge = (hit[0], hy)
+    merged = outer[: hit[1] + 1] + [bridge, *hole[hi:], *hole[: hi + 1], bridge] + outer[hit[1] + 1 :]
+    return merged
+
+
+def _tri_area(a, b, c) -> float:
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def plate_mesh(width: float, height: float, radius: float, spacing: float, thickness: float, hole_d: float):
+    """Closed triangle mesh of the locating blank. Normals point outward."""
+    outer = _dedupe_ring(rounded_rect(width, height, radius))
+    if _ring_area(outer) < 0:
+        outer.reverse()
+    half = spacing / 2
+    hole_r = hole_d / 2
+    holes = []
+    for cy in (half, -half):
+        # Clockwise, so the bridge leaves material on the left.
+        holes.append([
+            (hole_r * math.cos(-2 * math.pi * i / 24), cy + hole_r * math.sin(-2 * math.pi * i / 24))
+            for i in range(24)
+        ])
+    poly = outer
+    for hole in holes:
+        poly = _bridge_hole(poly, hole)
+    top = [tri for tri in _ear_clip(poly) if abs(_tri_area(*tri)) > 1e-6]
+    tris = []
+    boundary: dict[tuple, tuple] = {}
+    for a, b, c in top:
+        tris.append(((a[0], a[1], thickness), (b[0], b[1], thickness), (c[0], c[1], thickness)))
+        tris.append(((a[0], a[1], 0.0), (c[0], c[1], 0.0), (b[0], b[1], 0.0)))
+        for u, v in ((a, b), (b, c), (c, a)):
+            key = (tuple(round(n, 4) for n in u), tuple(round(n, 4) for n in v))
+            rev = (key[1], key[0])
+            if rev in boundary:
+                del boundary[rev]
+            else:
+                boundary[key] = key
+    # Each boundary edge is the top-face walk. The same walk extruded downward
+    # puts the wall normal out of the material for both the outside and the holes.
+    for (x1, y1), (x2, y2) in boundary:
+        p1, p2 = (x1, y1, 0.0), (x2, y2, 0.0)
+        q2, q1 = (x2, y2, thickness), (x1, y1, thickness)
+        tris.append((p1, p2, q2))
+        tris.append((p1, q2, q1))
+    return tris
+
+
+def mesh_volume(tris) -> float:
+    volume = 0.0
+    for (ax, ay, az), (bx, by, bz), (cx, cy, cz) in tris:
+        volume += ax * (by * cz - bz * cy) + bx * (cy * az - cz * ay) + cx * (ay * bz - az * by)
+    return volume / 6.0
+
+
+def _step_id_block(thickness: float) -> str:
+    return f"""ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('2016 Ram 1500 front locating blank, stud holes not included'),'2;1');
+FILE_NAME('front-locating-blank.step','2026-12-12T06:00:00',('generate_brackets.py'),(''),'generate_brackets.py','','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+#1=APPLICATION_CONTEXT('automotive design');
+#2=MECHANICAL_CONTEXT('',#1,'mechanical');
+#3=PRODUCT('RAM1500-SRT-BREMBO-FRONT-BLANK','Front locating blank, ASTM A572 Grade 50, {thickness:.3f} mm','',(#2));
+#4=PRODUCT_DEFINITION_FORMATION('{DRAWING_REV}','',#3);
+#5=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+#6=PRODUCT_DEFINITION('design','',#4,#5);
+#7=PRODUCT_DEFINITION_SHAPE('','',#6);
+#8=SHAPE_DEFINITION_REPRESENTATION(#7,#9);
+#10=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#11=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.));
+#12=(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT());
+#13=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-4),#10,'','');
+#14=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#13))GLOBAL_UNIT_ASSIGNED_CONTEXT((#10,#11,#12))REPRESENTATION_CONTEXT('','3D'));
+"""
+
+
+def write_step(path: Path, tris, thickness: float) -> None:
+    """Faceted STEP, millimetres. The DXF CUT layer is the profile the laser uses."""
+    if mesh_volume(tris) < 0:
+        tris = [(c, b, a) for a, b, c in tris]
+    points: list[tuple[float, float, float]] = []
+    point_id: dict[tuple, int] = {}
+
+    def pid(p) -> int:
+        key = tuple(round(v, 4) for v in p)
+        if key not in point_id:
+            point_id[key] = len(points)
+            points.append(key)
+        return point_id[key]
+
+    faces = []
+    for tri in tris:
+        faces.append(tuple(pid(p) for p in tri))
+
+    lines = [_step_id_block(thickness)]
+    # Point entities start at 100 so the header block stays stable.
+    next_id = 100
+    cart = {}
+    for i, (x, y, z) in enumerate(points):
+        cart[i] = next_id
+        lines.append(f"#{next_id}=CARTESIAN_POINT('',({x:.4f},{y:.4f},{z:.4f}));")
+        next_id += 1
+
+    face_ids = []
+    for a, b, c in faces:
+        loop_pts = []
+        for u, v in ((a, b), (b, c), (c, a)):
+            # POLY_LOOP stores points in walk order. Shared coordinates are enough
+            # for a faceted shell; the DXF remains the machining profile.
+            loop_pts.append(f"#{cart[u]}")
+        poly = next_id
+        lines.append(f"#{poly}=POLY_LOOP('',({','.join(loop_pts)}));")
+        next_id += 1
+        bound = next_id
+        lines.append(f"#{bound}=FACE_OUTER_BOUND('',#{poly},.T.);")
+        next_id += 1
+        face = next_id
+        lines.append(f"#{face}=FACE('',(#{bound}));")
+        next_id += 1
+        face_ids.append(f"#{face}")
+
+    shell = next_id
+    lines.append(f"#{shell}=CLOSED_SHELL('',({','.join(face_ids)}));")
+    next_id += 1
+    solid = next_id
+    lines.append(f"#{solid}=FACETED_BREP('',#{shell});")
+    next_id += 1
+    lines.append(f"#9=ADVANCED_BREP_SHAPE_REPRESENTATION('',(#{solid}),#14);")
+    # edge_dir is retained so a broken mesh fails the closed-edge test below.
+    lines.append("ENDSEC;")
+    lines.append("END-ISO-10303-21;")
+    path.write_text("\n".join(lines) + "\n", encoding="ascii")
+    _closed_edges(faces)
+
+
+def _closed_edges(faces) -> None:
+    uses: dict[tuple[int, int], int] = {}
+    for a, b, c in faces:
+        for u, v in ((a, b), (b, c), (c, a)):
+            key = (u, v) if u < v else (v, u)
+            uses[key] = uses.get(key, 0) + 1
+    bad = [count for count in uses.values() if count != 2]
+    if bad:
+        raise RuntimeError(f"plate mesh is not closed, {len(bad)} edges are not shared by two faces")
+
+
+def _dim_line(ents, x1, y1, x2, y2, text, tx, ty):
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+    ents.append({"kind": "TEXT", "layer": "DIM", "color": 5, "x": tx, "y": ty, "h": 3.5, "text": text})
+
+
+def blank_drawing_entities(spacing: float, thickness: float) -> list[dict]:
+    height = blank_height(spacing)
+    width = BLANK_WIDTH_MM
+    half = spacing / 2
+    ents: list[dict] = []
+    ents.extend(blank_entities(spacing))
+    # Overall width, below the plate.
+    _dim_line(ents, -width / 2, -height / 2 - 8, width / 2, -height / 2 - 8, f"{width:.2f}", -12, -height / 2 - 16)
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": -width / 2, "y1": -height / 2, "x2": -width / 2, "y2": -height / 2 - 12})
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": width / 2, "y1": -height / 2, "x2": width / 2, "y2": -height / 2 - 12})
+    # Overall height, left of the plate.
+    _dim_line(ents, -width / 2 - 14, -height / 2, -width / 2 - 14, height / 2, f"{height:.2f}", -width / 2 - 36, 0)
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": -width / 2, "y1": height / 2, "x2": -width / 2 - 18, "y2": height / 2})
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": -width / 2, "y1": -height / 2, "x2": -width / 2 - 18, "y2": -height / 2})
+    # Hole spacing.
+    _dim_line(ents, 16, -half, 16, half, f"{spacing:.2f} c-c", 20, 0)
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": 0, "y1": half, "x2": 20, "y2": half})
+    ents.append({"kind": "LINE", "layer": "DIM", "color": 5, "x1": 0, "y1": -half, "x2": 20, "y2": -half})
+    # Hole diameter and corner.
+    ents.append({
+        "kind": "TEXT", "layer": "DIM", "color": 5, "x": 10, "y": half + 6, "h": 3.2,
+        "text": f"2X DIA {KNUCKLE_HOLE_MM:.2f}  +0.20/0  M14 CLEAR",
+    })
+    ents.append({
+        "kind": "TEXT", "layer": "DIM", "color": 5, "x": width / 2 - 28, "y": height / 2 - 8, "h": 3.2,
+        "text": f"R{BLANK_CORNER_R_MM:.0f} 4X",
+    })
+    notes = [
+        f"RAM1500-SRT-BREMBO-FRONT-BLANK  REV {DRAWING_REV}",
+        "TITLE: FRONT LOCATING BLANK  QTY 2 PER VEHICLE  LEFT AND RIGHT IDENTICAL",
+        f"MATERIAL: ASTM A572 GRADE 50 PLATE  {thickness:.3f} mm (5/8 IN)  DO NOT FACE THE STOCK",
+        "PROFILE: LASER OR WATERJET THE CUT LAYER  CORNER R18",
+        "HOLES: ON THE VERTICAL CENTERLINE  DATUM IS THE PLATE CENTER",
+        f"HOLE POSITION: {spacing:.2f} mm CENTER TO CENTER  TOL +/- 0.15 mm",
+        "OVERALL PROFILE TOL +/- 0.50 mm  LASER KERF ON THE CUT LINE",
+        "DEBURR ALL EDGES  KNUCKLE FACE FLAT AFTER ANY LATER WELD",
+        "STUD HOLES ARE NOT IN THIS PART  DRILL THEM AFTER THE CALIPER MOCK-UP",
+        "UNITS mm  THIRD ANGLE  REMOVE ALL BURRS",
+    ]
+    y = -height / 2 - 28
+    for line in notes:
+        ents.append({"kind": "TEXT", "layer": "TITLE", "color": 3, "x": -width / 2, "y": y, "h": 3.2, "text": line})
+        y -= 5.5
+    return ents
+
+
+def disc_midplane_mm(overall_height: float, thickness: float) -> float:
+    """Distance from the rotor hub face to the disc midplane, outboard positive."""
+    return overall_height - thickness / 2
+
+
+def cut_list_lines(spacing: float, thickness: float) -> list[str]:
+    height = blank_height(spacing)
+    width = BLANK_WIDTH_MM
+    # Carbon steel 7.85 g/cm^3. Plate area ignores the corner relief; the note says so.
+    area = width * height
+    mass_kg = area * thickness * 7.85e-6
+    margin_w = math.ceil((width + 12) / 25.4)
+    margin_h = math.ceil((height + 12) / 25.4)
+    mid = disc_midplane_mm(FRONT_ROTOR_HEIGHT_MM, FRONT_ROTOR_THICKNESS_MM)
+    return [
+        "CUT LIST  RAM1500-SRT-BREMBO  REV " + DRAWING_REV,
+        "",
+        "Front locating blank. Two per truck. Left and right are the same plate until the studs go in.",
+        f"Material: ASTM A572 Grade 50, {thickness:.3f} mm (5/8 in) plate.",
+        f"Finished profile: {width:.1f} x {height:.1f} mm, corner radius {BLANK_CORNER_R_MM:.0f} mm.",
+        f"Order size per plate: {margin_w:.0f} x {margin_h:.0f} in "
+        f"({margin_w * 25.4:.0f} x {margin_h * 25.4:.0f} mm), which leaves about 6 mm of stock around the profile.",
+        f"Or one bar for the pair: {margin_w:.0f} x {margin_h * 2:.0f} in.",
+        f"Approximate mass, square blank before the corner relief and the holes: {mass_kg:.2f} kg each, {2 * mass_kg:.2f} kg the pair.",
+        f"Knuckle holes: 2 x {KNUCKLE_HOLE_MM:.2f} mm diameter, {spacing:.2f} mm apart, on the long centerline.",
+        "",
+        "Hub template, one: 430 mm diameter, 3 mm 5052 or 6061 aluminum. Cut hub-template.dxf.",
+        "Front studs, after the mock-up, not in this blank: 4 x M12x1.75 x 80 mm class 10.9 fully threaded.",
+        "Front knuckle bolts: 4 x M14x2.0 class 10.9, bring 60 mm and 70 mm lengths. Torque 176 N.m.",
+        "",
+        "Front rotor this package is drawn around: Raybestos 780217, 2004-2006 Ram SRT-10.",
+        f"  {FRONT_ROTOR_OD_MM:.1f} mm diameter, {FRONT_ROTOR_THICKNESS_MM:.1f} mm nominal thickness, discard 33.9 mm.",
+        f"  5 x {BOLT_PATTERN_MM:.1f} mm, center bore {FRONT_ROTOR_BORE_MM:.1f} mm, overall height {FRONT_ROTOR_HEIGHT_MM:.1f} mm.",
+        f"  Disc midplane is {mid:.2f} mm outboard of that rotor's own hub face.",
+        f"  The SRT Brembo was designed around a {CALIPER_ROTOR_THICKNESS_MM:.0f} mm rotor. "
+        f"This rotor is {FRONT_ROTOR_THICKNESS_MM - CALIPER_ROTOR_THICKNESS_MM:.1f} mm thicker.",
+        "  Do not machine a spacer from a hat-height comparison. Measure knuckle face to hub flange on this truck.",
+        "",
+        "Files a shop cuts from:",
+        "  front-locating-blank.dxf       CUT layer is the profile and the two holes",
+        "  front-blank-drawing.dxf        dimensions, tolerances, material",
+        "  front-locating-blank.step      same solid, millimetres, faceted",
+        "The DXF CUT layer is the profile authority. The STEP is the same shape for a CAM preview.",
+        "",
+    ]
+
+
 def write_report(path: Path, extra: list[str]) -> None:
     force = brake_force_n()
+    mid = disc_midplane_mm(FRONT_ROTOR_HEIGHT_MM, FRONT_ROTOR_THICKNESS_MM)
     lines = [
         "Ram 1500 to Grand Cherokee / Durango SRT Brembo brackets",
         "",
-        "Front rotor used for this design: 380 mm (15.0 in) x 34 mm.",
+        f"Front rotor used for this design: Ram SRT-10, {FRONT_ROTOR_OD_MM:.0f} mm (15.0 in) x {FRONT_ROTOR_THICKNESS_MM:.1f} mm.",
+        f"Published source: Raybestos 780217. Overall height {FRONT_ROTOR_HEIGHT_MM:.1f} mm. Center bore {FRONT_ROTOR_BORE_MM:.1f} mm. Bolt pattern 5 x {BOLT_PATTERN_MM:.1f} mm.",
+        f"Disc midplane: {mid:.2f} mm outboard of the rotor hub face. Overall height is to the outboard disc face, not a hat recess.",
+        f"The SRT caliper was designed around a {CALIPER_ROTOR_THICKNESS_MM:.0f} mm rotor. This one is {FRONT_ROTOR_THICKNESS_MM - CALIPER_ROTOR_THICKNESS_MM:.1f} mm thicker.",
         "Rear rotor used for this design: 350 mm (13.78 in) x 28 mm.",
         "A 2016 Ram 1500 service spec lists the stock rear rotor as 350 x 22 mm.",
         "That is 13.8 inches across, not 15. The rear Brembo is the same diameter and thicker.",
         "The 15-inch rotor is the front one. Stock front on that truck is 336 x 28 mm (13.2 in).",
         "",
-        "Wheel bolt pattern for the rotors and the template: 5 x 139.7 mm.",
+        "Wheel bolt pattern for the SRT-10 rotor and the template: 5 x 139.7 mm.",
         "Hub bore used for the template clearance hole: 77.8 mm pilot, 79.0 mm template hole.",
-        "Jeep and Durango SRT rotors are 5 x 127 mm and do not bolt to this hub.",
+        f"The SRT-10 rotor bore is {FRONT_ROTOR_BORE_MM:.1f} mm, so the hub pilot has clearance. Center it on the studs and check runout.",
+        "A Grand Cherokee or Durango SRT rotor is 5 x 127 mm and does not bolt to this hub. This package does not use that rotor.",
         "",
         f"Screening tangential force at one front caliper mount: {force:.0f} N.",
         "That number is a beam-sizing check (loaded truck, 1 g, assumed CG and tire radius).",
         "It is not a certification, and it is not a substitute for a mock-up.",
         "",
-        "Cut only the CUT layer. The ETCH layer is marks and notes.",
+        "Cut only the CUT layer. The DIM and TITLE layers are the drawing. The ETCH layer is marks.",
         "Stud holes are not in the locating blank.",
         "",
         *extra,
@@ -530,12 +872,34 @@ def generate(measurement: dict, out_dir: Path) -> dict:
 
     if measurement.get("source") != "measured":
         write_dxf(out_dir / "front-locating-blank.dxf", blank_entities(spacing))
+        write_dxf(out_dir / "front-blank-drawing.dxf", blank_drawing_entities(spacing, PLATE_THICKNESSES_MM[0]))
+        blank_tris = plate_mesh(
+            BLANK_WIDTH_MM, blank_height(spacing), BLANK_CORNER_R_MM,
+            spacing, PLATE_THICKNESSES_MM[0], KNUCKLE_HOLE_MM,
+        )
+        write_step(out_dir / "front-locating-blank.step", blank_tris, PLATE_THICKNESSES_MM[0])
+        (out_dir / "CUTLIST.txt").write_text("\n".join(cut_list_lines(spacing, PLATE_THICKNESSES_MM[0])) + "\n", encoding="utf-8")
         write_blank_svg(
             out_dir / "front-locating-blank.svg",
             spacing,
             "Front locating blank. Confirm the 145.85 mm spacing on the knuckle before cutting.",
         )
-        summary["files"] += ["front-locating-blank.dxf", "front-locating-blank.svg"]
+        summary["files"] += [
+            "front-locating-blank.dxf",
+            "front-locating-blank.svg",
+            "front-blank-drawing.dxf",
+            "front-locating-blank.step",
+            "CUTLIST.txt",
+        ]
+        summary["front_blank"] = {
+            "width_mm": BLANK_WIDTH_MM,
+            "height_mm": blank_height(spacing),
+            "thickness_mm": PLATE_THICKNESSES_MM[0],
+            "knuckle_spacing_mm": spacing,
+            "knuckle_hole_mm": KNUCKLE_HOLE_MM,
+            "material": "ASTM A572 Grade 50",
+            "step_volume_mm3": round(mesh_volume(blank_tris), 1),
+        }
         notes = [
             f"Front knuckle hole spacing in the blank: {spacing:.2f} mm.",
             "Measure this on the truck before you cut steel. If it is off by more than 0.4 mm, change front.knuckle_spacing_mm and rerun.",
@@ -706,8 +1070,22 @@ def self_test() -> None:
 
         generate(sample, out)
         report = (out / "REPORT.txt").read_text(encoding="utf-8")
-        if "15.0" not in report or "13.78" not in report:
+        if "15.0" not in report or "13.78" not in report or "35.5" not in report or "76.5" not in report:
             raise AssertionError("report dropped the rotor sizes")
+        drawing = (out / "front-blank-drawing.dxf").read_text(encoding="ascii")
+        if "A572" not in drawing or "145.85" not in drawing or "RAM1500-SRT-BREMBO-FRONT-BLANK" not in drawing:
+            raise AssertionError("drawing is missing the material or the hole spacing")
+        step = (out / "front-locating-blank.step").read_text(encoding="ascii")
+        if "SI_UNIT(.MILLI.,.METRE.)" not in step or "FACETED_BREP" not in step:
+            raise AssertionError("step is missing millimetre units or the solid")
+        cutlist = (out / "CUTLIST.txt").read_text(encoding="utf-8")
+        if "A572" not in cutlist or "780217" not in cutlist:
+            raise AssertionError("cut list is missing the material or the rotor")
+        volume = mesh_volume(plate_mesh(BLANK_WIDTH_MM, blank_height(FRONT_KNUCKLE_SPACING_MM), BLANK_CORNER_R_MM, FRONT_KNUCKLE_SPACING_MM, 15.875, KNUCKLE_HOLE_MM))
+        square = (140 * 210 - 2 * math.pi * (KNUCKLE_HOLE_MM / 2) ** 2) * 15.875
+        # Corner relief removes a little less than (4 - pi) * r^2 * thickness.
+        if not (square * 0.90 < volume < square):
+            raise AssertionError(f"blank volume {volume} is not near {square}")
         try:
             generate({
                 "source": "measured",
