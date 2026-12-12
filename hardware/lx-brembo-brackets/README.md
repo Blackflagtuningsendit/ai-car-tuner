@@ -44,6 +44,17 @@ The Jeep donor rotor's bolt pattern is 5 x 127 mm. Leave it on the Jeep.
 
 The rear drum has to stay iron so the parking-brake shoes still work. Measure the old drum and give that number to the rotor shop if the rear hat is made rather than bought as a Charger SRT rotor.
 
+## Rear plates
+
+The rear is a **round replacement for the stock adapter plate**.
+
+| File | What it is |
+|---|---|
+| `output/rear-single-circle.dxf` | One caliper at the stock clock position |
+| `output/rear-dual-3-9.dxf` | Two calipers at 3 o'clock and 9 o'clock |
+
+`stock_rotor_od_mm` defaults to **320** (common non-SRT rear). `rotor_od_mm` defaults to **350** (SRT rear). The stud circle moves out by half that OD increase. Measure `rear.knuckle_spacing_mm` on the **rear** adapter. It is not the front spacing.
+
 ## Studs
 
 Same steel-stud setup as the Ram plates. No threaded inserts.

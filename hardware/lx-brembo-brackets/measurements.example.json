@@ -24,5 +24,14 @@
       "donor_bolt_pattern_mm": 127.0,
       "notes": "The Jeep rotor is 5 x 127 mm and will not bolt to this hub. Use a 380 x 34 mm rotor made on 5 x 115 mm with a 71.5 mm bore."
     }
+  },
+  "rear": {
+    "knuckle_spacing_mm": null,
+    "caliper_spacing_mm": null,
+    "bolt_line_to_pad_outer_mm": null,
+    "stock_rotor_od_mm": 320.0,
+    "rotor_od_mm": 350.0,
+    "rotor_thickness_mm": 28.0,
+    "notes": "Two round plates replace the stock rear adapter: rear-single-circle (stock clock) and rear-dual-3-9. Stock non-SRT rear is often 320 mm. SRT rear is 350 x 28 mm. The OD increase moves the caliper out by half that difference. Measure rear knuckle spacing on the stock rear adapter, not the front."
   }
 }

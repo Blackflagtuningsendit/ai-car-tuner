@@ -95,15 +95,24 @@ Have M14 x 2.0 x 60 mm and x 70 mm on the bench. Medium threadlocker. At least 1
 
 The same steps make the rears, after the rear blank exists.
 
-### Rear blank
+### Rear plates
 
-Pull the two rear 21 mm-head adapter bolts. Measure center to center. Edit `measurements.example.json` and set `rear.knuckle_spacing_mm` to that measurement in millimetres. Leave `source` as `estimate`. Run:
+The rear is a **replacement for the stock square adapter plate**, not a second rectangular blank.
+
+| File | What it is |
+|---|---|
+| `output/rear-single-circle.dxf` | Round plate, one caliper at the **stock clock** position |
+| `output/rear-dual-3-9.dxf` | Round plate, two calipers at **3 o'clock and 9 o'clock** |
+
+Knuckle bolts stay on the stock adapter holes. If the rear rotor stays **350 mm**, the caliper stays at the stock radial distance. If you go bigger, the stud circle moves out by **half the OD increase**.
+
+Pull the two rear 21 mm-head adapter bolts. Measure center to center. Set `rear.knuckle_spacing_mm`. Optionally set `rear.caliper_spacing_mm` and `rear.bolt_line_to_pad_outer_mm` to cut the stud holes, or punch them on the car. Run:
 
 ```bash
 python3 generate_brackets.py
 ```
 
-That writes `output/rear-locating-blank.dxf`. Cut two.
+Cut two singles, or two duals, depending on the kit. Dual needs two hoses per side and both bleeders up.
 
 ### Measured mode, if you want the laser to cut the stud holes
 
