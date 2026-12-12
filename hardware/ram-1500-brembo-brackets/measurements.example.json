@@ -1,0 +1,29 @@
+{
+  "source": "estimate",
+  "vehicle": "2016 Ram 1500 DS, 5 x 139.7 mm, hub bore 77.8 mm",
+  "notes": "Estimate mode cuts the hub template, the front locating blank, the dimensioned drawing, and the STEP solid. Stud holes are not in that blank. Drill them after the caliper is mocked up, or replace this file with measured coordinates and run the script again.",
+  "material": {
+    "plate": "ASTM A572 Grade 50",
+    "thickness_mm": 15.875,
+    "yield_mpa": 345
+  },
+  "front": {
+    "knuckle_spacing_mm": 145.85,
+    "knuckle_hole_diameter_mm": 15.5,
+    "caliper_spacing_mm": 139.7,
+    "rotor_name": "2004-2006 Ram SRT-10 front, Raybestos 780217",
+    "rotor_od_mm": 380.0,
+    "rotor_thickness_mm": 35.5,
+    "rotor_overall_height_mm": 76.5,
+    "rotor_center_bore_mm": 78.5,
+    "rotor_bolt_pattern_mm": 139.7,
+    "caliper_design_rotor_thickness_mm": 34.0
+  },
+  "rear": {
+    "knuckle_spacing_mm": null,
+    "caliper_spacing_mm": null,
+    "rotor_od_mm": 350.0,
+    "rotor_thickness_mm": 28.0
+  },
+  "measured": null
+}
