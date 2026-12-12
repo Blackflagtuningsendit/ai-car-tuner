@@ -1,0 +1,15 @@
+Charger, Challenger, 300, and Magnum brackets for a Mopar SRT Brembo
+
+Cars: 2005-2023 non-SRT, RWD, five lug, 5 x 115 mm, hub bore 71.5 mm.
+Challenger starts in 2008. Magnum ends in 2008. Charger starts in 2006. The 300 starts in 2005.
+2005-2011 uses the spindle knuckle. 2012-2023 uses the hub knuckle. A 2011 or 2012 can be either. Look at the bearing.
+The 2024 Charger is a different car. This plate does not fit it.
+
+Primary caliper: 2015-2020 SRT six-piston. Rotor 390 x 34 mm (15.4 in), already 5 x 115 mm.
+Alternate caliper: Jeep Grand Cherokee or Durango SRT six-piston. Rotor 380 x 34 mm, but the Jeep rotor is 5 x 127 mm and does not fit.
+On an SRT8 car that already has the SRT knuckle, the 2015 six-piston bolts to that knuckle with the 390 mm rotor and this plate is not the part you need.
+
+Knuckle hole spacing is not published for the non-SRT knuckle. It is not the Ram 1500's 145.85 mm.
+Stud holes are not in the blank.
+
+This run has no knuckle spacing. The plate has no holes.

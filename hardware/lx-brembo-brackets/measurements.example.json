@@ -1,0 +1,28 @@
+{
+  "source": "estimate",
+  "vehicle": "2005-2023 Charger, Challenger, 300, and Magnum, non-SRT, RWD, 5 x 115 mm",
+  "notes": "The blank ships without knuckle holes until you measure the two caliper-bracket bolt centers and set knuckle_spacing_mm. 2005-2011 cars use the spindle knuckle. 2012-2023 cars use the hub knuckle. Check the bearing if the car is a 2011 or 2012. Stud holes are not in this file.",
+  "material": {
+    "plate": "ASTM A572 Grade 50",
+    "thickness_mm": 15.875
+  },
+  "knuckle_spacing_mm": null,
+  "knuckle_hole_diameter_mm": 15.5,
+  "calipers": {
+    "primary": {
+      "name": "2015-2020 Charger, Challenger, and 300 SRT six-piston Brembo",
+      "rotor_od_mm": 390.0,
+      "rotor_thickness_mm": 34.0,
+      "rotor_bolt_pattern_mm": 115.0,
+      "notes": "Use the 390 mm ten-bolt rotor, not the 2020-and-later 400 mm twelve-bolt rotor. The caliper is the same. The 400 mm rotor sits farther out and does not match this knuckle."
+    },
+    "alternate": {
+      "name": "2012-2021 Jeep Grand Cherokee SRT and Durango SRT six-piston Brembo",
+      "ear_spacing_mm": 139.7,
+      "rotor_od_mm": 380.0,
+      "rotor_thickness_mm": 34.0,
+      "donor_bolt_pattern_mm": 127.0,
+      "notes": "The Jeep rotor is 5 x 127 mm and will not bolt to this hub. Use a 380 x 34 mm rotor made on 5 x 115 mm with a 71.5 mm bore."
+    }
+  }
+}
