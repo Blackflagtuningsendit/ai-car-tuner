@@ -1,0 +1,18 @@
+{
+  "source": "estimate",
+  "vehicle": "2016 Ram 1500",
+  "notes": "Estimate mode cuts the hub template and the front locating blank only. Stud holes are drilled after the caliper is mocked up, or after this file is replaced with measured coordinates and the script is run again.",
+  "front": {
+    "knuckle_spacing_mm": 145.85,
+    "caliper_spacing_mm": 139.7,
+    "rotor_od_mm": 380.0,
+    "rotor_thickness_mm": 34.0
+  },
+  "rear": {
+    "knuckle_spacing_mm": null,
+    "caliper_spacing_mm": null,
+    "rotor_od_mm": 350.0,
+    "rotor_thickness_mm": 28.0
+  },
+  "measured": null
+}

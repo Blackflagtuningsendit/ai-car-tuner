@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.0 280.0" width="220mm" height="280mm">
+<style>text{font-family:Arial,sans-serif;fill:#111} .cut{fill:none;stroke:#111;stroke-width:0.4} .etch{fill:none;stroke:#b00;stroke-width:0.25} .dim{fill:none;stroke:#06c;stroke-width:0.2} .plate{fill:#d9dde2;stroke:#111;stroke-width:0.5}</style>
+<g transform="translate(40,16)">
+<polygon class="plate" points="140.00,18.00 139.65,14.49 138.63,11.11 136.97,8.00 134.73,5.27 132.00,3.03 128.89,1.37 125.51,0.35 122.00,0.00 18.00,0.00 14.49,0.35 11.11,1.37 8.00,3.03 5.27,5.27 3.03,8.00 1.37,11.11 0.35,14.49 0.00,18.00 0.00,192.00 0.35,195.51 1.37,198.89 3.03,202.00 5.27,204.73 8.00,206.97 11.11,208.63 14.49,209.65 18.00,210.00 122.00,210.00 125.51,209.65 128.89,208.63 132.00,206.97 134.73,204.73 136.97,202.00 138.63,198.89 139.65,195.51 140.00,192.00"/>
+<circle class="cut" cx="70.00" cy="32.08" r="7.75"/>
+<circle class="cut" cx="70.00" cy="177.93" r="7.75"/>
+<line class="dim" x1="148" y1="32.08" x2="148" y2="177.93"/>
+<text x="152" y="105.0" font-size="4">145.85 mm</text>
+</g>
+<text x="8" y="250" font-size="4">Front locating blank. Confirm the 145.85 mm spacing on the knuckle before cutting.</text>
+<text x="8" y="260" font-size="3.5">140 x 210 mm. Holes are 15.5 mm. Stud holes are not in this file.</text>
+</svg>

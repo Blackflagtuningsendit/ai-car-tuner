@@ -1,0 +1,22 @@
+Ram 1500 to Grand Cherokee / Durango SRT Brembo brackets
+
+Front rotor used for this design: 380 mm (15.0 in) x 34 mm.
+Rear rotor used for this design: 350 mm (13.78 in) x 28 mm.
+A 2016 Ram 1500 service spec lists the stock rear rotor as 350 x 22 mm.
+That is 13.8 inches across, not 15. The rear Brembo is the same diameter and thicker.
+The 15-inch rotor is the front one. Stock front on that truck is 336 x 28 mm (13.2 in).
+
+Wheel bolt pattern for the rotors and the template: 5 x 139.7 mm.
+Hub bore used for the template clearance hole: 77.8 mm pilot, 79.0 mm template hole.
+Jeep and Durango SRT rotors are 5 x 127 mm and do not bolt to this hub.
+
+Screening tangential force at one front caliper mount: 26609 N.
+That number is a beam-sizing check (loaded truck, 1 g, assumed CG and tire radius).
+It is not a certification, and it is not a substitute for a mock-up.
+
+Cut only the CUT layer. The ETCH layer is marks and notes.
+Stud holes are not in the locating blank.
+
+Front knuckle hole spacing in the blank: 145.85 mm.
+Measure this on the truck before you cut steel. If it is off by more than 0.4 mm, change front.knuckle_spacing_mm and rerun.
+Rear blank was not written. Measure the two rear M14 hole centers, put that spacing in rear.knuckle_spacing_mm, and run the script again.
