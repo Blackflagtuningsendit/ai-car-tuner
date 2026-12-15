@@ -224,10 +224,35 @@ def generate(data: dict, out_dir: Path) -> dict:
         description="LX non-SRT locating blank for a Mopar SRT Brembo, stud holes not included",
     )
     (out_dir / "CUTLIST.txt").write_text(cut_list(spacing), encoding="utf-8")
-    (out_dir / "REPORT.txt").write_text(report(spacing), encoding="utf-8")
+    rear = dict(data.get("rear") or {})
+    rear.setdefault("stock_rotor_od_mm", 320.0)
+    rear.setdefault("rotor_od_mm", rear.get("rotor_od_mm") or 350.0)
+    # Front knuckle spacing is not the rear adapter spacing. Prefer rear.knuckle_spacing_mm.
+    if rear.get("knuckle_spacing_mm") in (None, "", 0) and spacing is not None:
+        # Leave rear undrilled unless rear spacing was measured separately.
+        pass
+    common = HERE.parent / "common"
+    if str(common) not in sys.path:
+        sys.path.insert(0, str(common))
+    from rear_adapter_plates import write_rear_plates
+
+    rear_out = write_rear_plates(
+        out_dir,
+        rear,
+        prefix="LX",
+        vehicle_title="Charger Challenger 300 Magnum rear adapter",
+    )
+    report_text = report(spacing)
+    report_text += (
+        "Rear plates: round single (stock clock) and dual 3/9 replace the stock rear adapter.\n"
+        "Radial distance follows rotor OD against stock_rotor_od_mm.\n"
+        "Measure rear.knuckle_spacing_mm on the stock rear adapter. It is not the front spacing.\n\n"
+    )
+    (out_dir / "REPORT.txt").write_text(report_text, encoding="utf-8")
     return {
         "knuckle_spacing_mm": spacing,
         "step_volume_mm3": round(ram.mesh_volume(tris), 1),
+        "rear_plates": rear_out["plates"],
         "files": [
             "hub-template.dxf",
             "locating-blank.dxf",
@@ -235,6 +260,7 @@ def generate(data: dict, out_dir: Path) -> dict:
             "locating-blank.step",
             "CUTLIST.txt",
             "REPORT.txt",
+            *rear_out["files"],
         ],
     }
 

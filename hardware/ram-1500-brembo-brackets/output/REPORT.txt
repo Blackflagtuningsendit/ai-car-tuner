@@ -23,4 +23,5 @@ Stud holes are not in the locating blank.
 
 Front knuckle hole spacing in the blank: 145.85 mm.
 Measure this on the truck before you cut steel. If it is off by more than 0.4 mm, change front.knuckle_spacing_mm and rerun.
-Rear blank was not written. Measure the two rear M14 hole centers, put that spacing in rear.knuckle_spacing_mm, and run the script again.
+Rear plates: round single and dual blanks written without knuckle holes. Measure the two rear M14 adapter-bolt centers, set rear.knuckle_spacing_mm, and rerun.
+Rear radial distance follows the rotor OD. Stock 350 mm keeps the stock distance. A bigger OD moves the caliper out by half the increase.
