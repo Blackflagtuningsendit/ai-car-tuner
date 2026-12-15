@@ -1,0 +1,34 @@
+{
+  "source": "estimate",
+  "vehicle": "2016-2024 Camaro 6th gen, five lug, 5 x 120.0 mm, hub bore about 67.1 mm",
+  "notes": "Ear holes are the Jeep SRT red six-piston, scaled from a 15.00 in bench rotor. Knuckle holes stay out until knuckle_spacing_mm is measured on this spindle.",
+  "material": {
+    "plate": "ASTM A572 Grade 50",
+    "thickness_mm": 15.875
+  },
+  "knuckle_spacing_mm": null,
+  "knuckle_hole_diameter_mm": 15.5,
+  "calipers": {
+    "front": {
+      "name": "Jeep SRT red six-piston BCB85450-C",
+      "ear_spacing_mm": 133.35,
+      "hole_radius_mm_on_381": 139.7,
+      "primary_rotor_od_mm": 390.0
+    },
+    "rear": {
+      "name": "Jeep SRT silver four-piston BCB85453-C",
+      "ear_spacing_mm": 82.55,
+      "measured_rotor_od_mm": 355.6,
+      "hole_radius_mm": null
+    }
+  },
+  "rear": {
+    "knuckle_spacing_mm": null,
+    "caliper_spacing_mm": null,
+    "bolt_line_to_pad_outer_mm": null,
+    "stock_rotor_od_mm": 365.0,
+    "rotor_od_mm": 365.0,
+    "rotor_thickness_mm": null,
+    "notes": "ZL1 rear is 365 mm. Silver holes are not cut. That OD shifts the 14.00 in bench radius out by half of 365 - 355.6 once the hat width is taped."
+  }
+}

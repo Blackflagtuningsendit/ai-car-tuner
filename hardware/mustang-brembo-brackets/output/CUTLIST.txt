@@ -1,0 +1,27 @@
+CUT LIST  MUSTANG-S550  REV A
+
+2015-2023 Mustang S550 locating blank for the Jeep SRT red six-piston
+Material: ASTM A572 Grade 50, 15.875 mm (5/8 in).
+Front blank: 150 x 240 mm. Order 7 x 10 in per plate. Two fronts.
+Approx mass per front blank: 4.49 kg.
+Knuckle holes not cut. Measure the two adapter-bolt centers and rerun.
+
+Hub template: 460 mm OD, 3 mm aluminum, 5 x 114.30 mm,
+template bore 72.10 mm over hub 70.60 mm.
+
+Caliper: Jeep SRT red six-piston BCB85450-C
+Bench: ears 133.35 mm apart, hole radius 139.70 mm on a 381.0 mm rotor.
+A different OD moves that radius by half the diameter change.
+Primary front rotor: Performance Pack front rotor, Jeep SRT red six-piston 380 mm
+Primary ear radius: 139.20 mm
+
+Rear: round single (stock clock) and dual 3/9 replace the stock rear adapter.
+This car's rear OD in the file: 330 mm.
+Silver ears 82.55 mm apart on a 355.6 mm rotor.
+Silver hole radius is 7.00 in minus the disc-edge-to-hat width. That width is not taped, so silver holes are not cut.
+On this rear OD the silver holes shift -12.80 mm from the 14.00 in bench rotor.
+
+Hub bore 70.6 mm is the figure in the 2015-2023 GT brake guide. Template bore is 72.1 mm.
+Rear on GT and Performance Pack is 330 x 25 mm. That is 13.0 in, not the 14.0 in silver bench rotor.
+Knuckle bolt spacing is measured on this spindle. It is not in this file.
+

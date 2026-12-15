@@ -1,0 +1,34 @@
+{
+  "source": "estimate",
+  "vehicle": "2015-2023 Mustang S550, five lug, 5 x 114.3 mm, hub bore 70.6 mm",
+  "notes": "Ear holes are the Jeep SRT red six-piston, scaled from a 15.00 in bench rotor. Knuckle holes stay out until knuckle_spacing_mm is measured on this spindle. S650 is out of scope.",
+  "material": {
+    "plate": "ASTM A572 Grade 50",
+    "thickness_mm": 15.875
+  },
+  "knuckle_spacing_mm": null,
+  "knuckle_hole_diameter_mm": 15.5,
+  "calipers": {
+    "front": {
+      "name": "Jeep SRT red six-piston BCB85450-C",
+      "ear_spacing_mm": 133.35,
+      "hole_radius_mm_on_381": 139.7,
+      "primary_rotor_od_mm": 380.0
+    },
+    "rear": {
+      "name": "Jeep SRT silver four-piston BCB85453-C",
+      "ear_spacing_mm": 82.55,
+      "measured_rotor_od_mm": 355.6,
+      "hole_radius_mm": null
+    }
+  },
+  "rear": {
+    "knuckle_spacing_mm": null,
+    "caliper_spacing_mm": null,
+    "bolt_line_to_pad_outer_mm": null,
+    "stock_rotor_od_mm": 330.0,
+    "rotor_od_mm": 330.0,
+    "rotor_thickness_mm": 25.0,
+    "notes": "GT and Performance Pack rear is 330 x 25 mm. Silver holes are not cut. The 14.00 in bench radius shifts in by half of 355.6 - 330 once the hat width is taped."
+  }
+}

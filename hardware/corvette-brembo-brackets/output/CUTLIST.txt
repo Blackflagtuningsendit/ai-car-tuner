@@ -1,0 +1,27 @@
+CUT LIST  CORVETTE-C7  REV A
+
+2014-2019 Corvette C7 locating blank for the Jeep SRT red six-piston
+Material: ASTM A572 Grade 50, 15.875 mm (5/8 in).
+Front blank: 150 x 240 mm. Order 7 x 10 in per plate. Two fronts.
+Approx mass per front blank: 4.49 kg.
+Knuckle holes not cut. Measure the two adapter-bolt centers and rerun.
+
+Hub template: 460 mm OD, 3 mm aluminum, 5 x 120.65 mm,
+template bore 71.80 mm over hub 70.30 mm.
+
+Caliper: Jeep SRT red six-piston BCB85450-C
+Bench: ears 133.35 mm apart, hole radius 139.70 mm on a 381.0 mm rotor.
+A different OD moves that radius by half the diameter change.
+Primary front rotor: Z06 / Grand Sport iron front rotor, Jeep SRT red six-piston 371 mm
+Primary ear radius: 134.70 mm
+
+Rear: round single (stock clock) and dual 3/9 replace the stock rear adapter.
+This car's rear OD in the file: 338 mm.
+Silver ears 82.55 mm apart on a 355.6 mm rotor.
+Silver hole radius is 7.00 in minus the disc-edge-to-hat width. That width is not taped, so silver holes are not cut.
+On this rear OD the silver holes shift -8.80 mm from the 14.00 in bench rotor.
+
+Cut a C7 template. A Camaro 120.0 mm template will not sit on these studs.
+Rear 338 mm is the Stingray / Z51 figure. A Z06 rear is a different disc. Confirm it before using the silver shift.
+Knuckle bolt spacing is measured on this spindle. It is not in this file.
+
