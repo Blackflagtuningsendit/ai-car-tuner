@@ -1,0 +1,10 @@
+{
+  "source": "factory-fitment",
+  "vehicle": "2016-2024 Camaro, 5 x 120.0 mm, hub bore about 67.1 mm",
+  "notes": "SS 1LE 6-piston and ZL1 6-piston bolt to the base knuckle. No adapter plate.",
+  "knuckle_spacing_mm": null,
+  "use": {
+    "name": "SS 1LE six-piston Brembo",
+    "rotor_od_mm": 370.0
+  }
+}

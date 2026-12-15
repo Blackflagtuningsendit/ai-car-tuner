@@ -1,0 +1,15 @@
+CUT LIST  CAMARO-6G  REV A
+
+2016-2024 Camaro, factory Brembo on a non-Brembo car
+
+Hub template: 460 mm OD, 3 mm aluminum,
+5 x 120.00 mm, template bore 68.60 mm
+over hub 67.10 mm.
+
+No steel adapter plate is in this package.
+Best bolt-on: SS 1LE 6-piston and the 370 mm (14.6 in) rotor. That caliper bolts to the base single-piston knuckle and to the SS knuckle. No adapter plate. Caliper, rotor, pads, new caliper bolts, and hoses. ZL1 is the larger 390 mm (15.35 in) package and the GM install sheet also bolts the caliper to the knuckle. Plan on a 20 in wheel for the ZL1 rotor.
+
+Do not put a steel plate between this knuckle and an SS, 1LE, or ZL1 caliper.
+ZZPerformance lists the 1LE 6-piston as a direct bolt-on for base and SS cars.
+A Jeep 5 x 127 rotor does not bolt to this hub.
+

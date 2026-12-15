@@ -1,0 +1,15 @@
+2016-2024 Camaro, factory Brembo on a non-Brembo car
+
+Cars: 2016-2024 Camaro, 5 x 120.0 mm. Hub bore is about 67.1 mm. One guide says 67.5 mm.
+Use the Camaro Brembo, not a Jeep or Durango caliper.
+The template bore is 68.6 mm, which clears 67.1 and 67.5. Do not use a Mustang or Corvette template.
+
+Hub: 5 x 120.00 mm, bore 67.10 mm.
+
+Front rotors on this hub:
+  base: LT single-piston  321 x 30 mm
+  ss: SS 4-piston Brembo  345 x 30 mm
+  use: SS 1LE 6-piston Brembo  370 mm
+  larger: ZL1 / ZL1 1LE 6-piston Brembo  390 mm
+
+Best bolt-on: SS 1LE 6-piston and the 370 mm (14.6 in) rotor. That caliper bolts to the base single-piston knuckle and to the SS knuckle. No adapter plate. Caliper, rotor, pads, new caliper bolts, and hoses. ZL1 is the larger 390 mm (15.35 in) package and the GM install sheet also bolts the caliper to the knuckle. Plan on a 20 in wheel for the ZL1 rotor.
