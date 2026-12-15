@@ -1,35 +1,18 @@
-2014-2019 Corvette C7 locating blank for the Jeep SRT red six-piston
+2014-2019 Corvette C7, Z51 or Z06 brakes on a base Stingray
 
-Cars: 2014-2019 Corvette C7, five lug, 5 x 120.65 mm (4.75 in), hub bore 70.3 mm.
-The caliper is the Jeep SRT red six-piston measured on the bench, not the Corvette's own Brembo.
-Primary rotor: Z06 / Grand Sport iron front, 371 x 34 mm. Bolt pattern is 120.65 mm, not the Camaro's 120.0 mm.
-Base Stingray front is about 321 mm. Z51 front is about 345 mm. Stingray and Z51 rears are about 338 mm.
-Carbon-ceramic hats and thicknesses are a different rotor. This gauge is the iron disc.
-C8 is a different car. This plate is C7 only.
+Cars: 2014-2019 Corvette C7, 5 x 120.65 mm (4.75 in), hub bore 70.3 mm.
+Use the Corvette Brembo, not a Jeep or Durango caliper.
+Bolt pattern is not the Camaro's 120.0 mm. C8 is out of scope.
 
 Hub: 5 x 120.65 mm, bore 70.30 mm.
-Caliper: Jeep SRT red six-piston BCB85450-C.
-Bench tape: ear centers 5.25 in apart, each hole 5.50 in from the hub center, on a 15.00 in rotor.
-From that spot the holes can move out 0.125 to 0.25 in and the pads stay on the 15 in disc.
-Hole radius on another rotor = 139.70 mm + (OD - 381.00 mm) / 2.
 
 Front rotors on this hub:
-  base: Stingray base  321 mm  ear radius 109.70 mm
-  z51: Z51  345 mm  ear radius 121.70 mm
-  primary: Z06 / Grand Sport iron  371 mm  ear radius 134.70 mm
+  base: Stingray JL9, 4-piston Brembo  321 mm
+  use: Z51 J55, 4-piston Brembo, longer ears  345 mm
+  larger: Z06 / Grand Sport iron, 6-piston  371 x 34 mm
 
-Primary ear gauge uses 371 mm, radius 134.70 mm.
-The gauge pilots are 6 mm. They are a transfer punch, not the ear thread.
+Best bolt-on: the Z51 caliper and the 345 mm rotor. It is the same 4-piston Brembo as the base car, with longer ears for the larger rotor. Those ears are the adapter. The caliper bolts to the base spindle. No steel plate. Rears on the base and Z51 cars are both about 338 mm. The Z06 6-piston is a different caliper. It is not a published bolt-on for the base spindle, and its ear spacing is not in this file, so that plate is not cut. Carbon-ceramic rotors are a different hat.
 
-Knuckle hole spacing is not one published number across years and packages.
-The front blank has no knuckle holes until that spacing is measured on the spindle.
-
-Rear caliper: Jeep SRT silver four-piston BCB85453-C.
-Ears 3.25 in apart. On a 14.00 in rotor the inner edge sits on the inner hat.
-Center to that hat = 7.00 in minus the width from the disc edge back to the hat.
-That width is not on a tape, so the rear stud holes are not cut.
-This file's rear OD is 338 mm. Silver shift from the 14.00 in rotor: -8.80 mm.
-
-Rear plates: rear-single-circle and rear-dual-3-9. They replace the stock rear adapter.
-
-This run has no knuckle spacing. The front plate has no holes.
+Adapter case: Z06 six-piston onto a base Stingray spindle.
+Base and Z51 share a bolt spread. The Z51 holes sit farther from the hub center because the rotor is larger. That does not make the Z06 6-piston a bolt-on. Measure the Z06 ear centers and the spindle holes before a plate is cut.
+The plate is not cut. One of the two hole groups is not a published dimension.

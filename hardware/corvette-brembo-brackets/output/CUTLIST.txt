@@ -1,27 +1,14 @@
 CUT LIST  CORVETTE-C7  REV A
 
-2014-2019 Corvette C7 locating blank for the Jeep SRT red six-piston
-Material: ASTM A572 Grade 50, 15.875 mm (5/8 in).
-Front blank: 150 x 240 mm. Order 7 x 10 in per plate. Two fronts.
-Approx mass per front blank: 4.49 kg.
-Knuckle holes not cut. Measure the two adapter-bolt centers and rerun.
+2014-2019 Corvette C7, Z51 or Z06 brakes on a base Stingray
 
-Hub template: 460 mm OD, 3 mm aluminum, 5 x 120.65 mm,
-template bore 71.80 mm over hub 70.30 mm.
+Hub template: 460 mm OD, 3 mm aluminum,
+5 x 120.65 mm, template bore 71.80 mm
+over hub 70.30 mm.
 
-Caliper: Jeep SRT red six-piston BCB85450-C
-Bench: ears 133.35 mm apart, hole radius 139.70 mm on a 381.0 mm rotor.
-A different OD moves that radius by half the diameter change.
-Primary front rotor: Z06 / Grand Sport iron front rotor, Jeep SRT red six-piston 371 mm
-Primary ear radius: 134.70 mm
+No steel adapter plate is in this package.
+Best bolt-on: the Z51 caliper and the 345 mm rotor. It is the same 4-piston Brembo as the base car, with longer ears for the larger rotor. Those ears are the adapter. The caliper bolts to the base spindle. No steel plate. Rears on the base and Z51 cars are both about 338 mm. The Z06 6-piston is a different caliper. It is not a published bolt-on for the base spindle, and its ear spacing is not in this file, so that plate is not cut. Carbon-ceramic rotors are a different hat.
 
-Rear: round single (stock clock) and dual 3/9 replace the stock rear adapter.
-This car's rear OD in the file: 338 mm.
-Silver ears 82.55 mm apart on a 355.6 mm rotor.
-Silver hole radius is 7.00 in minus the disc-edge-to-hat width. That width is not taped, so silver holes are not cut.
-On this rear OD the silver holes shift -8.80 mm from the 14.00 in bench rotor.
-
-Cut a C7 template. A Camaro 120.0 mm template will not sit on these studs.
-Rear 338 mm is the Stingray / Z51 figure. A Z06 rear is a different disc. Confirm it before using the silver shift.
-Knuckle bolt spacing is measured on this spindle. It is not in this file.
+Do not put a steel plate under a Z51 caliper. The longer ears are already the spacer.
+A Jeep 5 x 127 rotor does not bolt to this hub.
 

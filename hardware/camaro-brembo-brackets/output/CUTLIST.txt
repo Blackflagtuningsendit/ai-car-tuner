@@ -1,27 +1,15 @@
 CUT LIST  CAMARO-6G  REV A
 
-2016-2024 Camaro locating blank for the Jeep SRT red six-piston
-Material: ASTM A572 Grade 50, 15.875 mm (5/8 in).
-Front blank: 150 x 240 mm. Order 7 x 10 in per plate. Two fronts.
-Approx mass per front blank: 4.49 kg.
-Knuckle holes not cut. Measure the two adapter-bolt centers and rerun.
+2016-2024 Camaro, factory Brembo on a non-Brembo car
 
-Hub template: 460 mm OD, 3 mm aluminum, 5 x 120.00 mm,
-template bore 68.60 mm over hub 67.10 mm.
+Hub template: 460 mm OD, 3 mm aluminum,
+5 x 120.00 mm, template bore 68.60 mm
+over hub 67.10 mm.
 
-Caliper: Jeep SRT red six-piston BCB85450-C
-Bench: ears 133.35 mm apart, hole radius 139.70 mm on a 381.0 mm rotor.
-A different OD moves that radius by half the diameter change.
-Primary front rotor: ZL1 front rotor, Jeep SRT red six-piston 390 mm
-Primary ear radius: 144.20 mm
+No steel adapter plate is in this package.
+Best bolt-on: SS 1LE 6-piston and the 370 mm (14.6 in) rotor. That caliper bolts to the base single-piston knuckle and to the SS knuckle. No adapter plate. Caliper, rotor, pads, new caliper bolts, and hoses. ZL1 is the larger 390 mm (15.35 in) package and the GM install sheet also bolts the caliper to the knuckle. Plan on a 20 in wheel for the ZL1 rotor.
 
-Rear: round single (stock clock) and dual 3/9 replace the stock rear adapter.
-This car's rear OD in the file: 365 mm.
-Silver ears 82.55 mm apart on a 355.6 mm rotor.
-Silver hole radius is 7.00 in minus the disc-edge-to-hat width. That width is not taped, so silver holes are not cut.
-On this rear OD the silver holes shift +4.70 mm from the 14.00 in bench rotor.
-
-Do not use a Mustang or Corvette hub template. This bolt circle is 120.0 mm.
-ZL1 rear 365 mm is the StopFlex factory table for 2017-2024 ZL1. Confirm the rotor in hand.
-Knuckle bolt spacing is measured on this spindle. It is not in this file.
+Do not put a steel plate between this knuckle and an SS, 1LE, or ZL1 caliper.
+ZZPerformance lists the 1LE 6-piston as a direct bolt-on for base and SS cars.
+A Jeep 5 x 127 rotor does not bolt to this hub.
 

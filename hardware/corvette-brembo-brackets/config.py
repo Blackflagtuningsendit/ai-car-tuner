@@ -1,43 +1,45 @@
-"""C7 Corvette kit: Jeep SRT red six-piston on a rotor that bolts to this hub."""
+"""C7 Corvette: the Z51 caliper is the base caliper with longer ears."""
 
 CONFIG = {
     "part_prefix": "CORVETTE-C7",
     "short_name": "Corvette C7",
-    "vehicle_title": "2014-2019 Corvette C7 locating blank for the Jeep SRT red six-piston",
+    "vehicle_title": "2014-2019 Corvette C7, Z51 or Z06 brakes on a base Stingray",
     "bolt_pattern_mm": 120.65,
     "hub_bore_mm": 70.3,
     "template_bore_mm": 71.8,
     "template_od_mm": 460.0,
-    "stock_front_rotor_od_mm": 321.0,
-    "primary_caliper": {
-        "name": "Z06 / Grand Sport iron front rotor, Jeep SRT red six-piston",
-        "rotor_od_mm": 371.0,
-        "rotor_thickness_mm": 34.0,
-    },
     "front_rotors": (
-        {"role": "base", "name": "Stingray base", "od_mm": 321.0, "thickness_mm": None},
-        {"role": "z51", "name": "Z51", "od_mm": 345.0, "thickness_mm": None},
-        {"role": "primary", "name": "Z06 / Grand Sport iron", "od_mm": 371.0, "thickness_mm": 34.0},
+        {"role": "base", "name": "Stingray JL9, 4-piston Brembo", "od_mm": 321.0, "thickness_mm": None},
+        {"role": "use", "name": "Z51 J55, 4-piston Brembo, longer ears", "od_mm": 345.0, "thickness_mm": None},
+        {"role": "larger", "name": "Z06 / Grand Sport iron, 6-piston", "od_mm": 371.0, "thickness_mm": 34.0},
     ),
-    "rear": {
-        "stock_rotor_od_mm": 338.0,
-        "rotor_od_mm": 338.0,
-        "rotor_thickness_mm": None,
-        "knuckle_spacing_mm": None,
+    "fitment": (
+        "Best bolt-on: the Z51 caliper and the 345 mm rotor. "
+        "It is the same 4-piston Brembo as the base car, with longer ears for the larger rotor. "
+        "Those ears are the adapter. The caliper bolts to the base spindle. No steel plate. "
+        "Rears on the base and Z51 cars are both about 338 mm. "
+        "The Z06 6-piston is a different caliper. It is not a published bolt-on for the base spindle, "
+        "and its ear spacing is not in this file, so that plate is not cut. "
+        "Carbon-ceramic rotors are a different hat."
+    ),
+    "adapter": {
+        "name": "Z06 six-piston onto a base Stingray spindle",
         "caliper_spacing_mm": None,
-        "bolt_line_to_pad_outer_mm": None,
+        "bolt": "confirm on the caliper",
+        "caliper_hole_radius_mm": None,
+        "knuckle_spacing_mm": None,
+        "notes": (
+            "Base and Z51 share a bolt spread. The Z51 holes sit farther from the hub center because the rotor is larger. "
+            "That does not make the Z06 6-piston a bolt-on. Measure the Z06 ear centers and the spindle holes before a plate is cut."
+        ),
     },
     "report_intro": [
-        "Cars: 2014-2019 Corvette C7, five lug, 5 x 120.65 mm (4.75 in), hub bore 70.3 mm.",
-        "The caliper is the Jeep SRT red six-piston measured on the bench, not the Corvette's own Brembo.",
-        "Primary rotor: Z06 / Grand Sport iron front, 371 x 34 mm. Bolt pattern is 120.65 mm, not the Camaro's 120.0 mm.",
-        "Base Stingray front is about 321 mm. Z51 front is about 345 mm. Stingray and Z51 rears are about 338 mm.",
-        "Carbon-ceramic hats and thicknesses are a different rotor. This gauge is the iron disc.",
-        "C8 is a different car. This plate is C7 only.",
+        "Cars: 2014-2019 Corvette C7, 5 x 120.65 mm (4.75 in), hub bore 70.3 mm.",
+        "Use the Corvette Brembo, not a Jeep or Durango caliper.",
+        "Bolt pattern is not the Camaro's 120.0 mm. C8 is out of scope.",
     ],
     "cut_list_extra": [
-        "Cut a C7 template. A Camaro 120.0 mm template will not sit on these studs.",
-        "Rear 338 mm is the Stingray / Z51 figure. A Z06 rear is a different disc. Confirm it before using the silver shift.",
-        "Knuckle bolt spacing is measured on this spindle. It is not in this file.",
+        "Do not put a steel plate under a Z51 caliper. The longer ears are already the spacer.",
+        "A Jeep 5 x 127 rotor does not bolt to this hub.",
     ],
 }
