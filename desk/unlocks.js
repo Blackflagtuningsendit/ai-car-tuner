@@ -24,7 +24,7 @@ const UNLOCK_PATHS = {
     summary: "They have HP Tuners or EFI Live, so we unlock this VIN on their tool and write the file there.",
     steps: [
       "We license this VIN on their HP Tuners or EFI Live tool.",
-      "We read the stock file and keep two copies.",
+      "If the controller gives a full read, we save the stock file twice. On a virtual-read family we match the calibration, or they supply the original.",
       "We write the Street file or Send It in that same software."
     ]
   },
@@ -35,7 +35,7 @@ const UNLOCK_PATHS = {
     steps: [
       "We quote the bench unlock from the VIN before the module comes off.",
       "We open it with the licensed service for that box, on their tool.",
-      "We read the stock file twice, then write the calibration in that same software."
+      "A full original comes off the module only on the families that allow it. Everywhere else we match the calibration, or they supply the original, then write in that same software."
     ]
   },
   license: {
@@ -166,4 +166,98 @@ function unlockFor(v) {
     tools: tools,
     tool: tools.map((t) => t.name).join(" or ")
   };
+}
+
+/* American controllers. Virtual read is the rule. This file names the family.
+   It does not compute a seed, patch a checksum, or drive a harness. */
+const AMERICAN_FAMILIES = [
+  { id: "e38", family: "GM E38/E67 (LS2/LS3/LS7)", mcu: "MPC563/564", entry: "BDM Nexus", lock: "seed/key + segment password", read: "bench, works" },
+  { id: "e92", family: "GM E92/E90 (Gen V LT)", mcu: "NXP MPC57xx", entry: "boot pin", lock: "password, tamper bit", read: "virtual only" },
+  { id: "spanish", family: "Ford Spanish Oak", mcu: "ST/MPC", entry: "FEPS 18V", lock: "password", read: "bench, partial" },
+  { id: "copperhead", family: "Ford Copperhead (5.0)", mcu: "TC1766", entry: "FEPS 18V + GPT", lock: "password", read: "bench, partial" },
+  { id: "mg1", family: "Ford MG1CS (2018+)", mcu: "TC3xx", entry: "GPT", lock: "server unlock", read: "virtual only" },
+  { id: "gpec2", family: "Dodge NGC4/GPEC2/GPEC2A", mcu: "MPC5xxx", entry: "boot pin", lock: "SKIM + password", read: "virtual only" },
+  { id: "gpec3", family: "Dodge GPEC3 (2021+)", mcu: "—", entry: "boot pin", lock: "server unlock", read: "virtual only" },
+  { id: "cm2350", family: "Cummins CM2350/CM2450", mcu: "TC17xx", entry: "bench harness", lock: "tuning protection + Cummins server", read: "virtual only" },
+  { id: "l5p", family: "Duramax L5P/L5D", mcu: "TC17xx", entry: "bench", lock: "Bosch password", read: "virtual only" },
+  { id: "ps67", family: "Powerstroke 6.7", mcu: "TC17xx", entry: "bench", lock: "Bosch password", read: "virtual only" }
+];
+
+const RELEARNS = [
+  { family: "GM", items: "Crank relearn, throttle body relearn, transmission adaptive reset." },
+  { family: "Ford", items: "KAM reset, misfire monitor neutral profile correction. PATS is an immobilizer relearn, separate from the flash." },
+  { family: "Dodge", items: "Adaptive memory clear. A SKIM relearn stays a locksmith or dealer job." },
+  { family: "Cummins, Duramax, Power Stroke", items: "Fuel-system prime, DPF regen request, injector trim verify." }
+];
+
+function familyById(id) {
+  for (let i = 0; i < AMERICAN_FAMILIES.length; i++) {
+    if (AMERICAN_FAMILIES[i].id === id) return AMERICAN_FAMILIES[i];
+  }
+  return null;
+}
+
+function americanFamily(v) {
+  const engine = (v && v.engine) || "";
+  const year = Number(v && v.year) || 0;
+  const e38 = { ls2: 1, ls3: 1, ls7: 1, lsa: 1, ls9: 1 };
+  const genv = { lt1: 1, lt4: 1, lt2: 1, lt1c7: 1 };
+  const dodge = { hemi57: 1, hemi64: 1, hellcat: 1, trx: 1, trackhawk: 1 };
+  if (e38[engine]) return familyById("e38");
+  if (genv[engine]) return familyById("e92");
+  if (engine === "ls53") {
+    if (!year) return null;
+    return familyById(year < 2014 ? "e38" : "e92");
+  }
+  if (engine === "coyote12") return familyById("copperhead");
+  if (engine === "coyote18") return familyById("mg1");
+  if (engine === "coyote") {
+    if (!year) return null;
+    return familyById(year >= 2018 ? "mg1" : "copperhead");
+  }
+  if (dodge[engine]) {
+    if (!year) return null;
+    return familyById(year >= 2021 ? "gpec3" : "gpec2");
+  }
+  if (engine === "cummins") return familyById("cm2350");
+  if (engine === "powerstroke") return familyById("ps67");
+  if (engine === "duramax" && year >= 2017) return familyById("l5p");
+  return null;
+}
+
+function readNote(fam) {
+  if (!fam) return "";
+  if (fam.read.indexOf("virtual") === 0) {
+    return fam.family + " does not give a full read. We identify the calibration and match a stock file, or they supply the original.";
+  }
+  if (fam.read.indexOf("partial") !== -1) {
+    return fam.family + " can give a partial bench read. Anything the tool cannot read comes from the library or from them.";
+  }
+  return fam.family + " can give a full bench read. We save that original twice.";
+}
+
+function renderFamilyMatrix() {
+  const rows = AMERICAN_FAMILIES.map((row) => {
+    return "<tr><td>" + row.family + "</td><td>" + row.mcu + "</td><td>" + row.entry + "</td><td>" + row.lock + "</td><td>" + row.read + "</td></tr>";
+  }).join("");
+  return `<div class="matrix-wrap"><table class="matrix">
+    <thead><tr><th>Family</th><th>MCU</th><th>Entry</th><th>Lock</th><th>Read</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function renderAmerican() {
+  const relearns = RELEARNS.map((r) => "<li><b>" + r.family + ".</b> " + r.items + "</li>").join("");
+  return `<h2>American families</h2>
+  <p class="sub">The hard market. The most locked, the most litigated, and the least bench-readable. GM Gen V, Ford MG1, Dodge GPEC2/3, Cummins CM2350/CM2450, Duramax L5P, and Power Stroke 6.7 are password-protected, with anti-tuning flags. <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> holds patents here and enforces them. <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.sctflash.com/" target="_blank" rel="noopener">SCT</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, and <a href="https://www.diablosport.com/" target="_blank" rel="noopener">DiabloSport</a> cover the rest. The write stays in the tool they already own.</p>
+  <p>Virtual read is mandatory except on the oldest GM and Ford families. The controller will not hand over a full image. We identify the calibration, match a stock file, and write in their software. Only E38/E67 gives a genuine original off the module. Spanish Oak and Copperhead are a partial bench read. Everything else is identify, then fetch.</p>
+  ${renderFamilyMatrix()}
+  <h2>Stock library</h2>
+  <p>The library is the product. A stock file gets in three ways: an OEM file we obtained legitimately, a file the customer supplies that waits on a hash check and a review, or a crowd submission that needs a verification vote. An unverified file is never written. If there is no match, they supply the original. Where their tool can take a partial read, that partial is the check before a write.</p>
+  <h2>What stays in the tool</h2>
+  <p>Seed, key, and a vendor server unlock stay inside HP Tuners, EFI Live, SCT, EZ Lynk, or DiabloSport. This desk does not compute a key, store a seed, or stand in for that server. Ford PATS is the immobilizer, not the flash gate. A Dodge flash can set a SKIM fault. We warn, we leave the immobilizer alone, and the relearn is a locksmith or dealer job. Cummins, Duramax, and Power Stroke server unlocks stay with the tool.</p>
+  <p>Checksums, the CVN a dealer reads, and the anti-tuning flag are the tool's job. If the tool cannot account for a region we changed, the write does not happen. The transmission controller is its own job: GM T43/T87/T93, Ford 6R/10R, Dodge 8HP, and the Allison behind a Cummins. We never write the engine and the transmission in one pass. The harness sequence stays in the licensed tool. This desk does not drive it.</p>
+  <h2>After the write</h2>
+  <p class="sub">A reflash trips these. They get done in their tool, or at the dealer, at their own risk.</p>
+  <ul>${relearns}</ul>`;
 }
