@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "module", "payload", "expect", "src"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "name": { "type": "string", "maxLength": 80 },
+      "module": { "type": "string" },
+      "payload": { "type": "string", "pattern": "^([0-9A-F]{2})+$" },
+      "expect": { "type": "string", "pattern": "^([0-9A-F]{2})+$" },
+      "pre": { "type": "array", "items": { "enum": ["engineRun", "engineOff", "ignitionOn", "park", "voltage>12.2"] } },
+      "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 60000 },
+      "confirm": { "type": "boolean" },
+      "src": { "type": "string" }
+    }
+  }
+}

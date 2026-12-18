@@ -1,0 +1,39 @@
+{
+  "packFormat": 2,
+  "id": "sae.j1979",
+  "type": "bundle",
+  "version": "1.0.0",
+  "minApp": "1.0.0",
+  "makes": [
+    "generic"
+  ],
+  "regions": [
+    "US"
+  ],
+  "license": "Short titles for this desk. Identifiers cite SAE J1979 and SAE J2012. Not a copy of the standard.",
+  "source": {
+    "kind": "sae",
+    "ref": "SAE J1979 and SAE J2012",
+    "retrieved": "2026-12-18"
+  },
+  "files": [
+    {
+      "path": "dtc.json",
+      "sha256": "b29dc3176e87ee6883368d68b64dc602133b4e2518cadc7c8dc86753d987f758"
+    },
+    {
+      "path": "pid.json",
+      "sha256": "1c15d3f4596b09cc539a6c8207848aa497d326cfecaf5e7cdf35f96a03ad5107"
+    },
+    {
+      "path": "module.json",
+      "sha256": "a9bc6c22c6081c43da0b49f666128559b79eb06cd3974e20efe0921d28e4a82a"
+    },
+    {
+      "path": "routine.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "keyId": "desk-2026",
+  "signature": "+Jlz836ty/ZV8xXn0kqFu0jmEpuRrQPciSoxJB9Ui4LritKk/gpwtqd7/r5br7xpDahq+0/GH/ZHBeB3qIxWCA=="
+}
