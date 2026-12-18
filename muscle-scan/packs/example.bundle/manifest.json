@@ -1,0 +1,24 @@
+{
+  "packFormat": 2,
+  "id": "example.gm",
+  "type": "bundle",
+  "version": "1.0.0",
+  "minApp": "0.1.0",
+  "makes": [
+    "gm"
+  ],
+  "license": "Example titles for this scanner. Identifiers cite SAE J2012.",
+  "source": {
+    "kind": "sae",
+    "ref": "SAE J2012",
+    "retrieved": "2026-12-18"
+  },
+  "files": [
+    {
+      "path": "dtc.json",
+      "sha256": "2ec9da20aa6810aef36c11ec23dc08a9c04ff70481e16e70f4da502ae2b4d4a2"
+    }
+  ],
+  "signature": "ZXhhbXBsZS1idW5kbGU=",
+  "keyId": "example"
+}

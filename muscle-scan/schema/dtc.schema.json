@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["code", "desc", "severity", "src"],
+    "additionalProperties": false,
+    "properties": {
+      "code": { "type": "string", "pattern": "^[PCBU][0-3][0-9A-F]{3}$" },
+      "desc": { "type": "string", "maxLength": 200 },
+      "severity": { "enum": ["info", "warn", "stop"] },
+      "system": { "type": "string" },
+      "causes": { "type": "array", "items": { "type": "string" }, "maxItems": 12 },
+      "fixes": { "type": "array", "items": { "type": "string" }, "maxItems": 12 },
+      "framePids": { "type": "array", "items": { "type": "string" } },
+      "tsb": { "type": "array", "items": { "type": "string" } },
+      "src": { "type": "string" }
+    }
+  }
+}
