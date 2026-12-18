@@ -15,11 +15,11 @@ struct SportCompactView: View {
     private let lines: [(title: String, detail: String)] = [
         (
             "OBD line",
-            "Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. We read the original over the plug and archive two copies. The library is only a recovery copy if that read fails. We write in the tool they already own."
+            "Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. They unlock and read it in their tool and archive two copies. The library is only recovery. We write the tune for that tool. We have no part in the unlock."
         ),
         (
             "Bench line",
-            "FA20 and FA24, Evo X, 2016+ Honda, EA888, Focus and Fiesta ST, Mazdaspeed, Cobalt SS, and SRT-4. We quote the bench job before the module comes off. MQB needs the tool's online SFD token before the job starts. A used VW ECU with component protection is a dealer job."
+            "FA20 and FA24, Evo X, 2016+ Honda, EA888, Focus and Fiesta ST, Mazdaspeed, Cobalt SS, and SRT-4. They unlock it themselves. We do not open the module. MQB needs their tool's online SFD token before the job starts. We do not fetch it. A used VW ECU with component protection is a dealer job."
         )
     ]
 
@@ -51,8 +51,11 @@ struct SportCompactView: View {
                     Text("Sport compacts")
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
-                    Text("Its own line, not a mode of the truck unlocks. At their own risk. This app does not flash.")
+                    Text("Its own line, not a mode of the truck unlocks. If they already own the tool, we write the tune for it. The unlock is theirs. We have no part in it. The research notes are research, and using them is at their own risk. This app does not flash.")
                         .foregroundColor(.gray)
+                    if let notes = URL(string: "https://blackflagtuning.com/UNLOCKING.md") {
+                        Link("Research notes", destination: notes)
+                    }
                     Text("v1 is the open orphans: Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. Read is the default. No harness. v2 is everything locked from about 2013 on, and it stays a bench quote on the tool they already own. This app has no bench rig. It does not ship a seed, a checksum, or a boot-pin sequence, so locked families stay out of v1.")
                         .foregroundColor(.white)
 
@@ -134,7 +137,7 @@ struct SportCompactView: View {
                         .cornerRadius(12)
                     }
 
-                    Text("Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. Honda, Nissan, and VW immobilizers stay a locksmith or dealer job.")
+                    Text("We write the tune for their tool. Unlocking is theirs, it is research, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine. Honda, Nissan, and VW immobilizers stay a locksmith or dealer job.")
                         .font(.caption)
                         .foregroundColor(.gray)
                 }

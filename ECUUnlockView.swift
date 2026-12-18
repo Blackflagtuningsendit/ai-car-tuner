@@ -5,12 +5,12 @@ struct ECUUnlockView: View {
         (
             "Credits",
             [("HP Tuners", "https://www.hptuners.com/"), ("EFI Live", "https://www.efilive.com/")],
-            "They have HP Tuners or EFI Live. We license the VIN on their tool. A full read is saved twice. On a virtual-read family we match the calibration, or they supply the original. We write the Street file or Send It in that same software."
+            "They have HP Tuners or EFI Live. They license the VIN themselves. We have no part in that unlock. They save the read, or on a virtual-read family they match the calibration or supply the original. We write the Street file or Send It for that software."
         ),
         (
             "Bench unlock",
             [("HP Tuners", "https://www.hptuners.com/"), ("EFI Live", "https://www.efilive.com/")],
-            "They have the tool, and the controller still refuses a plug-in write. We quote the bench unlock before the module comes off and open it on their tool. Only E38/E67, and a partial Ford read, come off the module. Everything else is identify, then fetch."
+            "They have the tool, and it still refuses a plug-in write. They unlock it themselves. We do not open the module. It is research, and it is at their own risk. When the tool will take a file, we write the tune for it."
         ),
         (
             "Map license",
@@ -21,7 +21,7 @@ struct ECUUnlockView: View {
                 ("Hondata", "https://www.hondata.com/"),
                 ("EcuTek", "https://www.ecutek.com/")
             ],
-            "They have that tool. We use their license, back up the stock map, and write the custom file where that software allows it."
+            "They have that tool and they hold the license. We have no part in the unlock. They back up the stock map. We write the custom file for that software."
         )
     ]
 
@@ -70,8 +70,11 @@ struct ECUUnlockView: View {
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
 
-                    Text("If they already own the tool for that controller, we unlock the VIN on it and write the file in that same software. That is at their own risk. This app does not flash the controller.")
+                    Text("If they already own the tool, we write the tune for it. The unlock is theirs. We have no part in it. The research notes are research, and using them is at their own risk. This app does not flash the controller.")
                         .foregroundColor(.gray)
+                    if let notes = URL(string: "https://blackflagtuning.com/UNLOCKING.md") {
+                        Link("Research notes", destination: notes)
+                    }
 
                     ForEach(paths, id: \.title) { path in
                         VStack(alignment: .leading, spacing: 8) {
@@ -98,7 +101,7 @@ struct ECUUnlockView: View {
                     Text("Tool matrix")
                         .font(.title2.bold())
                         .foregroundColor(.white)
-                    Text("Honest version. Each name links to that tool. Unlocking and writing with one is at their own risk.")
+                    Text("Honest version. Each name links to that tool. Using one to unlock is their research, and it is at their own risk. We write the tune for the tool. We do not run the unlock.")
                         .foregroundColor(.gray)
 
                     ForEach(matrix, id: \.job) { row in
@@ -191,7 +194,7 @@ struct ECUUnlockView: View {
                         .cornerRadius(12)
                     }
 
-                    Text("Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.")
+                    Text("We write the tune for their tool. Unlocking is theirs, it is research, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine. If the editor refuses the write and asks for a security unlock, they handle that. We do not. Keys and immobilizers stay a locksmith or dealer job.")
                         .font(.caption)
                         .foregroundColor(.gray)
 

@@ -1,6 +1,6 @@
-/* Licensed unlock path for the active vehicle.
-   If the owner already has the tool, we unlock that VIN on it and write the file there.
-   The browser desk does not flash, and we do not ship vendor definitions. */
+/* If they already have the tool, we write the tune for that tool.
+   Unlocking is theirs. We have no part in it. It is at their own risk.
+   See UNLOCKING.md. The browser desk does not flash. */
 const LICENSE_ENGINES = {
   fa20: 1, fa20na: 1, fa24: 1, ej257: 1,
   k20: 1, k20c1: 1, k24: 1, f20c: 1, b18c: 1,
@@ -21,31 +21,31 @@ const UNLOCK_PATHS = {
   credits: {
     id: "credits",
     title: "Credits",
-    summary: "They have HP Tuners or EFI Live, so we unlock this VIN on their tool and write the file there.",
+    summary: "They have HP Tuners or EFI Live. They license the VIN themselves. We write the tune for that tool.",
     steps: [
-      "We license this VIN on their HP Tuners or EFI Live tool.",
-      "If the controller gives a full read, we save the stock file twice. On a virtual-read family we match the calibration, or they supply the original.",
-      "We write the Street file or Send It in that same software."
+      "They license this VIN on their own HP Tuners or EFI Live account. We have no part in that unlock. It is at their own risk.",
+      "They save the stock file. On a virtual-read family they match the calibration, or they supply the original.",
+      "We write the Street file or Send It for that same software."
     ]
   },
   bench: {
     id: "bench",
     title: "Bench unlock",
-    summary: "They have the tool, and this controller still refuses a plug-in write. We bench-unlock it, then write on that same tool.",
+    summary: "They have the tool, and it still refuses a plug-in write. They unlock it themselves. We write the tune for that tool once it will take a file.",
     steps: [
-      "We quote the bench unlock from the VIN before the module comes off.",
-      "We open it with the licensed service for that box, on their tool.",
-      "A full original comes off the module only on the families that allow it. Everywhere else we match the calibration, or they supply the original, then write in that same software."
+      "The bench unlock is theirs, in their tool or with that tool's own service. We have no part in it. It is at their own risk.",
+      "We do not open the module.",
+      "When their tool will take a file, we write the tune for it. A full original exists only on the families that allow a read. Everywhere else they match the calibration, or they supply the original."
     ]
   },
   license: {
     id: "license",
     title: "Map license",
-    summary: "They have the platform's own tool, so we unlock or license this VIN in it and write the file there.",
+    summary: "They have the platform's own tool and they hold the license. We write the tune for that tool.",
     steps: [
-      "We use their MHD, COBB, EZ Lynk, Hondata, EcuTek, or the tool named on this card.",
-      "We back up the stock map in that software.",
-      "We write the custom file where that tool allows it."
+      "They license the VIN in MHD, COBB, EZ Lynk, Hondata, EcuTek, or the tool named on this card. We have no part in that.",
+      "They back up the stock map.",
+      "We write the custom file for that software."
     ]
   }
 };
@@ -103,7 +103,7 @@ function renderToolMatrix() {
     return `<tr><td>${row.job}</td><td>${tools}${tail}</td></tr>`;
   }).join("");
   return `<h2>Tool matrix</h2>
-  <p class="sub">Honest version. Each name links to that tool. Unlocking and writing with one is at their own risk.</p>
+  <p class="sub">Honest version. Each name links to that tool. Using one to unlock is their job, and it is at their own risk. We write the tune for the tool. We do not run the unlock. See <a href="../UNLOCKING.md">UNLOCKING.md</a>.</p>
   <div class="matrix-wrap"><table class="matrix">
     <thead><tr><th>Job</th><th>Tool</th></tr></thead>
     <tbody>${rows}</tbody>
@@ -228,12 +228,12 @@ function americanFamily(v) {
 function readNote(fam) {
   if (!fam) return "";
   if (fam.read.indexOf("virtual") === 0) {
-    return fam.family + " does not give a full read. We identify the calibration and match a stock file, or they supply the original.";
+    return fam.family + " does not give a full read. They identify the calibration in their tool and match a stock file, or they supply the original. We write the tune for that tool.";
   }
   if (fam.read.indexOf("partial") !== -1) {
-    return fam.family + " can give a partial bench read. Anything the tool cannot read comes from the library or from them.";
+    return fam.family + " can give a partial bench read in their tool. Anything the tool cannot read comes from the library or from them. We write the tune for that tool.";
   }
-  return fam.family + " can give a full bench read. We save that original twice.";
+  return fam.family + " can give a full bench read in their tool. They save that original twice. We write the tune for that tool.";
 }
 
 function renderFamilyMatrix() {
@@ -250,7 +250,7 @@ function renderAmerican() {
   const relearns = RELEARNS.map((r) => "<li><b>" + r.family + ".</b> " + r.items + "</li>").join("");
   return `<h2>American families</h2>
   <p class="sub">The hard market. The most locked, the most litigated, and the least bench-readable. GM Gen V, Ford MG1, Dodge GPEC2/3, Cummins CM2350/CM2450, Duramax L5P, and Power Stroke 6.7 are password-protected, with anti-tuning flags. <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> holds patents here and enforces them. <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.sctflash.com/" target="_blank" rel="noopener">SCT</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, and <a href="https://www.diablosport.com/" target="_blank" rel="noopener">DiabloSport</a> cover the rest. The write stays in the tool they already own.</p>
-  <p>Virtual read is mandatory except on the oldest GM and Ford families. The controller will not hand over a full image. We identify the calibration, match a stock file, and write in their software. Only E38/E67 gives a genuine original off the module. Spanish Oak and Copperhead are a partial bench read. Everything else is identify, then fetch.</p>
+  <p>Virtual read is mandatory except on the oldest GM and Ford families. The controller will not hand over a full image. They identify the calibration in their tool and match a stock file, or they supply the original. We write the tune for that tool. Only E38/E67 gives a genuine original off the module. Spanish Oak and Copperhead are a partial bench read. Everything else is identify, then fetch. The unlock is theirs. We have no part in it.</p>
   ${renderFamilyMatrix()}
   <h2>Stock library</h2>
   <p>The library is the product. A stock file gets in three ways: an OEM file we obtained legitimately, a file the customer supplies that waits on a hash check and a review, or a crowd submission that needs a verification vote. An unverified file is never written. If there is no match, they supply the original. Where their tool can take a partial read, that partial is the check before a write.</p>
