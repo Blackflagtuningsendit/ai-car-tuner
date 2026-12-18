@@ -23,6 +23,7 @@
     <a href="./">Home</a>
     <a href="parts/">Parts</a>
     <a href="#prices">Prices</a>
+    <a href="#unlocks">Unlocks</a>
     <a href="#tuners">Tuners</a>
     <a href="#partners">Partners</a>
     <a href="#ask">Ask</a>
@@ -92,6 +93,43 @@
       </article>
     </div>
     <p class="note">Extra revision after the pack is <a href="#" data-pay="revision">$125</a>. A shop day with the vehicle is <a href="#" data-pay="shopday">$1,150</a> plus travel, quoted before anyone turns a wrench. Pay with Stripe (same account as YourNightPages). Platform, boost, and a built engine can move the number.</p>
+  </section>
+  <section id="unlocks">
+    <h2>Unlocks</h2>
+    <p class="sub">The desk does not unlock a controller. These are the licensed paths for your own ECU. Credits and map licenses are bought from the tool vendor. We do not resell their definitions. The price is quoted from the VIN before anyone pulls a module.</p>
+    <div class="prices prices-3">
+      <article class="card hot">
+        <div class="eyebrow">Credits</div>
+        <p class="pack">GM, Ford, and Mopar the editor already writes over the plug</p>
+        <ul>
+          <li>You buy the credits from HP Tuners or EFI Live for this VIN</li>
+          <li>Read the stock file and keep two copies</li>
+          <li>Then a Street file or Send It</li>
+        </ul>
+        <a class="btn" href="#ask" data-line="Credits unlock">Ask about this VIN</a>
+      </article>
+      <article class="card hot">
+        <div class="eyebrow">Bench unlock</div>
+        <p class="pack">Locked late trucks and controllers that refuse a plug-in write</p>
+        <ul>
+          <li>Quoted from the VIN before the module comes off</li>
+          <li>Opened with the licensed service for that box</li>
+          <li>Credits, if the editor still wants them, come from the vendor</li>
+        </ul>
+        <a class="btn" href="#ask" data-line="Bench unlock">Ask about this VIN</a>
+      </article>
+      <article class="card hot">
+        <div class="eyebrow">Map license</div>
+        <p class="pack">MHD, COBB, EZ Lynk, Hondata, EcuTek, and the same kind of tool</p>
+        <ul>
+          <li>You buy the per-vehicle license from that vendor</li>
+          <li>Back up the stock map in their software</li>
+          <li>We review the log or write where that tool allows a custom file</li>
+        </ul>
+        <a class="btn" href="#ask" data-line="Map license">Ask about this VIN</a>
+      </article>
+    </div>
+    <p class="note">If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.</p>
   </section>
   <section id="tuners">
     <h2>For tuners</h2>
@@ -207,6 +245,9 @@
         <label>Email<input name="email" type="email" required></label>
         <label>Line
           <select name="line">
+            <option>Credits unlock</option>
+            <option>Bench unlock</option>
+            <option>Map license</option>
             <option>Desk — $50</option>
             <option>Log review — $175</option>
             <option selected>Street file — $495</option>
@@ -246,6 +287,12 @@
   <div><a href="#legal">Legal</a></div>
 </footer>
 <script>
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest && ev.target.closest("[data-line]");
+  if (!el) return;
+  var line = document.querySelector("#quote select[name=line]");
+  if (line) line.value = el.getAttribute("data-line");
+});
 document.getElementById("quote").addEventListener("submit", function (ev) {
   ev.preventDefault();
   var f = ev.target;

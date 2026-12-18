@@ -1,110 +1,73 @@
 import SwiftUI
 
 struct ECUUnlockView: View {
-    @State private var isUnlocked = false
-    @State private var key = ""
-    @State private var showPresets = false
-    
+    private let paths: [(title: String, tool: String, detail: String)] = [
+        (
+            "Credits",
+            "HP Tuners or EFI Live",
+            "GM, Ford, and Mopar the editor already writes over the plug. Buy the credits from the vendor for this VIN, read the stock file twice, then book a Street file or Send It."
+        ),
+        (
+            "Bench unlock",
+            "Licensed PCM unlock, then credits",
+            "Locked late trucks and any controller that refuses a plug-in write. Quoted from the VIN before the module comes off. The method stays with the licensed tool."
+        ),
+        (
+            "Map license",
+            "MHD, COBB, EZ Lynk, Hondata, EcuTek",
+            "Buy the per-vehicle license from that vendor and back up the stock map in their software. We review the log or write where that tool allows a custom file."
+        )
+    ]
+
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 28) {
-                    Image(systemName: isUnlocked ? "lock.open.fill" : "lock.shield.fill")
-                        .font(.system(size: 72))
-                        .foregroundColor(isUnlocked ? .green : .red)
-                        .padding(.top, 30)
-                    
-                    Text(isUnlocked ? "FULL ACCESS" : "ECU LOCKED")
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Unlocks")
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
-                    
-                    Text(isUnlocked
-                         ? "You can write maps, change timing, fuel, boost, and VVT."
-                         : "Enter a God Mode key or purchase access to unlock write capability.")
-                        .multilineTextAlignment(.center)
+
+                    Text("This app does not unlock a controller. Credits and map licenses are bought from the tool vendor. We do not resell their definitions.")
                         .foregroundColor(.gray)
-                        .padding(.horizontal)
-                    
-                    if !isUnlocked {
-                        TextField("Unlock Key", text: $key)
-                            .textFieldStyle(.roundedBorder)
-                            .padding(.horizontal, 40)
-                        
-                        Button("Unlock Now") {
-                            if key.lowercased() == "sendit" || key.count >= 10 {
-                                withAnimation { isUnlocked = true }
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
-                        
-                        Button("Get God Mode Key") {
-                            if let url = URL(string: "https://www.hptuners.com") {
-                                UIApplication.shared.open(url)
-                            }
-                        }
-                        .foregroundColor(.orange)
-                    } else {
-                        VStack(alignment: .leading, spacing: 14) {
-                            FeatureRow(text: "Timing maps — writable")
-                            FeatureRow(text: "Fuel / VE tables — writable")
-                            FeatureRow(text: "Boost-by-gear — unlocked")
-                            FeatureRow(text: "VVT tables — unlocked")
-                            FeatureRow(text: "Send-It presets available")
+
+                    ForEach(paths, id: \.title) { path in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(path.title)
+                                .font(.headline)
+                                .foregroundColor(.red)
+                            Text(path.tool)
+                                .font(.subheadline)
+                                .foregroundColor(.orange)
+                            Text(path.detail)
+                                .foregroundColor(.white)
                         }
                         .padding()
-                        
-                        Button("Send It Presets") {
-                            showPresets = true
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.orange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.white.opacity(0.06))
+                        .cornerRadius(12)
                     }
+
+                    Text("If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.")
+                        .font(.caption)
+                        .foregroundColor(.gray)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Legal")
+                            .font(.headline)
+                            .foregroundColor(.red)
+                        Text("In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.")
+                            .foregroundColor(.white)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.white.opacity(0.06))
+                    .cornerRadius(12)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, 40)
+                .padding()
             }
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("Unlock")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showPresets) {
-                SendItPresetsView()
-            }
         }
-    }
-}
-
-struct FeatureRow: View {
-    let text: String
-    var body: some View {
-        Label(text, systemImage: "checkmark.circle.fill")
-            .foregroundColor(.green)
-    }
-}
-
-struct SendItPresetsView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                PresetRow(title: "+2 PSI Everywhere", subtitle: "Safe street boost bump")
-                PresetRow(title: "+3° Timing", subtitle: "Aggressive but clean")
-                PresetRow(title: "E85 Aggressive", subtitle: "Max power on ethanol")
-                PresetRow(title: "Tow Mode", subtitle: "Safer timing and boost")
-            }
-            .navigationTitle("Send It")
-            .navigationBarTitleDisplayMode(.inline)
-        }
-    }
-}
-
-struct PresetRow: View {
-    let title: String
-    let subtitle: String
-    var body: some View {
-        VStack(alignment: .leading) {
-            Text(title).font(.headline)
-            Text(subtitle).font(.caption).foregroundColor(.gray)
-        }
-        .padding(.vertical, 4)
     }
 }
