@@ -25,4 +25,4 @@ Partner outreach copy, lead sheet, and Mopar notes live in `outreach/`.
 
 Hosting target: **Cloudflare Pages** (see `docs/CLOUDFLARE.md`). Pay buttons call `/api/checkout` with the **same Stripe account as yournightpages.com** (`STRIPE_SECRET_KEY` on the Pages project).
 
-The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.
+The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file. The Scan page is generic SAE J1979, read-only: stored, pending, and permanent codes. Mode 04, Mode 05, and Mode 08 stay behind a confirmation, and each one you confirm is written in the journal. Packs in `desk/packs/` are names and descriptions only. [diy.html](diy.html) is the steps for doing that scan yourself. [unlock-yourself.html](unlock-yourself.html) is how the customer unlocks a controller in the tool they already own. Tune steps are not on that page. If they damage the car, that is on them. We have no liability.
