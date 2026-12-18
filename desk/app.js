@@ -583,6 +583,7 @@ const actions = {
       "Engine: " + (spec.name || v.engine),
       "Path: " + u.title,
       "Tool: " + u.tools.map((t) => t.name + " " + t.url).join(", "),
+      famLine(v),
       "At their own risk.",
       "",
       "VIN:"
@@ -1361,17 +1362,27 @@ function viewBuilds(v, spec) {
   <div class="list" style="margin-top:12px">${posts}</div>`;
 }
 
+function famLine(v) {
+  const fam = americanFamily(v);
+  if (!fam) return "Read: confirm the controller before promising a stock file.";
+  return "Family: " + fam.family + "\nRead: " + fam.read + "\n" + readNote(fam);
+}
+
 function viewUnlocks(v) {
   const u = unlockFor(v);
+  const fam = americanFamily(v);
   const steps = u.steps.map((s) => `<li>${esc(s)}</li>`).join("");
+  const read = fam ? `<p><b>Read.</b> ${esc(readNote(fam))}</p>` : `<p><b>Read.</b> Confirm the controller before promising a stock file. On most American families the read is virtual.</p>`;
   return `<h1>Unlocks</h1>
   <p class="sub">For ${esc(v.name)}. They have the tool, so we unlock this VIN on it and write the file there. That is at their own risk. The browser desk does not flash.</p>
   <div class="card"><h2>${esc(u.title)}</h2>
   <p>${esc(u.summary)}</p>
   <p><b>Tool.</b> ${u.tools.map((t) => `<a href="${t.url}" target="_blank" rel="noopener">${esc(t.name)}</a>`).join(" or ")}</p>
+  ${read}
   <ol>${steps}</ol>
   <button class="primary" type="button" data-act="emailUnlock">Email this unlock</button></div>
   ${renderToolMatrix()}
+  ${renderAmerican()}
   <p class="muted">Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. The license stays on their tool account. If their tool refuses the write and asks for a security unlock, that is the bench path, quoted before the module comes off. Keys and immobilizers stay a locksmith job.</p>`;
 }
 
@@ -1381,7 +1392,7 @@ function viewGuide(v) {
   <div class="card"><h2>How a calibration actually gets on the vehicle</h2>
   <ol>
     <li>They already own the tool: <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a>, <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.cobbtuning.com/" target="_blank" rel="noopener">COBB</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, or the tool that controller takes.</li>
-    <li>We unlock the VIN on that tool, read the stock file, and save it twice.</li>
+    <li>We unlock the VIN on that tool. If the controller gives a full read, we save the stock file twice. On a virtual-read family we match the calibration, or they supply the original.</li>
     <li>We write the file in that software. The tune sheet in this app is the conversation, not the file that gets flashed.</li>
     <li>Log knock, fuel trims, IAT, and a wideband on the same pull.</li>
     <li>Change one thing, log again, and keep the stock file.</li>

@@ -103,7 +103,7 @@
         <p class="pack">They have <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> or <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a></p>
         <ul>
           <li>We license the VIN on their tool</li>
-          <li>We read the stock file and keep two copies</li>
+          <li>A full read is saved twice. A virtual-read family is matched, or they supply the original</li>
           <li>We write the Street file or Send It in that same software</li>
         </ul>
         <a class="btn" href="#ask" data-line="Credits unlock">Ask about this VIN</a>
@@ -114,7 +114,7 @@
         <ul>
           <li>We quote the bench unlock before the module comes off</li>
           <li>We open it with the licensed service for that box, on their tool</li>
-          <li>We write the calibration in that same software</li>
+          <li>Only E38/E67 and a partial Ford read come off the module. Everything else is identify, then fetch</li>
         </ul>
         <a class="btn" href="#ask" data-line="Bench unlock">Ask about this VIN</a>
       </article>
@@ -144,6 +144,39 @@
         </tbody>
       </table>
     </div>
+    <h2>American families</h2>
+    <p class="sub">The hard market. The most locked, the most litigated, and the least bench-readable. GM Gen V, Ford MG1, Dodge GPEC2/3, Cummins CM2350/CM2450, Duramax L5P, and Power Stroke 6.7 are password-protected, with anti-tuning flags. <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> holds patents here and enforces them. <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.sctflash.com/" target="_blank" rel="noopener">SCT</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, and <a href="https://www.diablosport.com/" target="_blank" rel="noopener">DiabloSport</a> cover the rest. The write stays in the tool they already own.</p>
+    <p>Virtual read is mandatory except on the oldest GM and Ford families. The controller will not hand over a full image. We identify the calibration, match a stock file, and write in their software. Only E38/E67 gives a genuine original off the module. Spanish Oak and Copperhead are a partial bench read. Everything else is identify, then fetch.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Family</th><th>MCU</th><th>Entry</th><th>Lock</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>GM E38/E67 (LS2/LS3/LS7)</td><td>MPC563/564</td><td>BDM Nexus</td><td>seed/key + segment password</td><td>bench, works</td></tr>
+          <tr><td>GM E92/E90 (Gen V LT)</td><td>NXP MPC57xx</td><td>boot pin</td><td>password, tamper bit</td><td>virtual only</td></tr>
+          <tr><td>Ford Spanish Oak</td><td>ST/MPC</td><td>FEPS 18V</td><td>password</td><td>bench, partial</td></tr>
+          <tr><td>Ford Copperhead (5.0)</td><td>TC1766</td><td>FEPS 18V + GPT</td><td>password</td><td>bench, partial</td></tr>
+          <tr><td>Ford MG1CS (2018+)</td><td>TC3xx</td><td>GPT</td><td>server unlock</td><td>virtual only</td></tr>
+          <tr><td>Dodge NGC4/GPEC2/GPEC2A</td><td>MPC5xxx</td><td>boot pin</td><td>SKIM + password</td><td>virtual only</td></tr>
+          <tr><td>Dodge GPEC3 (2021+)</td><td>—</td><td>boot pin</td><td>server unlock</td><td>virtual only</td></tr>
+          <tr><td>Cummins CM2350/CM2450</td><td>TC17xx</td><td>bench harness</td><td>tuning protection + Cummins server</td><td>virtual only</td></tr>
+          <tr><td>Duramax L5P/L5D</td><td>TC17xx</td><td>bench</td><td>Bosch password</td><td>virtual only</td></tr>
+          <tr><td>Powerstroke 6.7</td><td>TC17xx</td><td>bench</td><td>Bosch password</td><td>virtual only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Stock library</h2>
+    <p>The library is the product. A stock file gets in three ways: an OEM file we obtained legitimately, a file the customer supplies that waits on a hash check and a review, or a crowd submission that needs a verification vote. An unverified file is never written. If there is no match, they supply the original. Where their tool can take a partial read, that partial is the check before a write.</p>
+    <h2>What stays in the tool</h2>
+    <p>Seed, key, and a vendor server unlock stay inside HP Tuners, EFI Live, SCT, EZ Lynk, or DiabloSport. This shop does not compute a key, store a seed, or stand in for that server. Ford PATS is the immobilizer, not the flash gate. A Dodge flash can set a SKIM fault. We warn, we leave the immobilizer alone, and the relearn is a locksmith or dealer job. Cummins, Duramax, and Power Stroke server unlocks stay with the tool.</p>
+    <p>Checksums, the CVN a dealer reads, and the anti-tuning flag are the tool's job. If the tool cannot account for a region we changed, the write does not happen. The transmission controller is its own job: GM T43/T87/T93, Ford 6R/10R, Dodge 8HP, and the Allison behind a Cummins. We never write the engine and the transmission in one pass. The harness sequence stays in the licensed tool. This page does not drive it.</p>
+    <h2>After the write</h2>
+    <p class="sub">A reflash trips these. They get done in their tool, or at the dealer, at their own risk.</p>
+    <ul>
+      <li><b>GM.</b> Crank relearn, throttle body relearn, transmission adaptive reset.</li>
+      <li><b>Ford.</b> KAM reset, misfire monitor neutral profile correction. PATS is an immobilizer relearn, separate from the flash.</li>
+      <li><b>Dodge.</b> Adaptive memory clear. A SKIM relearn stays a locksmith or dealer job.</li>
+      <li><b>Cummins, Duramax, Power Stroke.</b> Fuel-system prime, DPF regen request, injector trim verify.</li>
+    </ul>
     <p class="note">Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.</p>
   </section>
   <section id="tuners">
