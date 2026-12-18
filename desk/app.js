@@ -1356,6 +1356,8 @@ function viewGuide(v) {
     <li>Change one thing, log again, and keep the stock file.</li>
   </ol>
   <p>This app never unlocks an ECU and never programs an immobilizer.</p></div>
+  <div class="card" style="margin-top:12px"><h2>Legal</h2>
+  <p>In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.</p></div>
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>
   <ul>
     <li>Ask what they log before they add timing.</li>
