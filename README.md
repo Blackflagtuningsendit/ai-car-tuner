@@ -6,7 +6,7 @@ Menu on the homepage:
 
 - Desk — $50
 - Log review — $175
-- Unlocks — credits, bench, or map license, quoted from the VIN. The desk picks the path for the active vehicle. Credits and licenses are bought from the tool vendor.
+- Unlocks — if they already own the tool, we unlock that VIN on it and write the file there, at their own risk. The honest tool matrix links VW_Flash, PCMFlash, BitBox, Autotuner, Flex, CMD, WinOLS, ECM Titanium, TunerPro, python-can, can-utils, and SavvyCAN. Credits, bench, or map license, quoted from the VIN. The desk picks the path.
 - Street file — $495
 - Send It — $795
 - Extra revision — $125
