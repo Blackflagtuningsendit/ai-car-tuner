@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["packFormat", "id", "type", "version", "minApp", "makes", "license", "source", "files", "signature"],
+  "additionalProperties": false,
+  "properties": {
+    "packFormat": { "const": 2 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+    "type": { "enum": ["dtc", "pid", "module", "routine", "bundle"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "minApp": { "type": "string" },
+    "maxApp": { "type": "string" },
+    "makes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "models": { "type": "array", "items": { "type": "string" } },
+    "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+    "regions": { "type": "array", "items": { "enum": ["US", "EU", "JP", "KR", "AU", "ROW"] } },
+    "license": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["oem-doc", "sae", "community", "measured", "derived"] },
+        "ref": { "type": "string" },
+        "retrieved": { "type": "string", "format": "date" }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "range"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "range": { "type": "string" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "signature": { "type": "string" },
+    "keyId": { "type": "string" }
+  }
+}

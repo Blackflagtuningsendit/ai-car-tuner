@@ -1,6 +1,6 @@
 # Unlocking
 
-Research notes. Not a service we perform.
+Research notes. Not a service we perform. The do-it-yourself version, with the tune steps left out, is [unlock-yourself.html](unlock-yourself.html). You unlock it. If you fuck it up, that is on you. We have no liability.
 
 Black Flag writes the tune for the tool you already own. We have no part in unlocking the controller. If you use anything below, that unlock is yours, it is research, and it is at your own risk. A wrong unlock or a wrong file can take out a controller or an engine.
 

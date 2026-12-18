@@ -482,6 +482,7 @@ function go(view) {
   render();
 }
 function render() {
+  if (typeof scanOnView === "function") scanOnView(state.view);
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
   const v = active();
   document.getElementById("carname").textContent = v.name;
@@ -489,7 +490,7 @@ function render() {
   conn.textContent = obd.connected ? "Adapter" : "Simulator";
   conn.classList.toggle("on", obd.connected);
   const root = document.getElementById("view");
-  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, compacts: viewCompacts, guide: viewGuide };
+  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, scan: viewScan, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, compacts: viewCompacts, guide: viewGuide };
   root.innerHTML = (views[state.view] || viewGarage)(v, compute(v));
   bind(root);
   if (state.view === "curves") drawCurves();
@@ -708,7 +709,7 @@ const actions = {
   },
   async clearCodes() {
     if (!obd.connected) { toast("Connect an adapter first"); return; }
-    if (!confirm("Clear stored codes on this vehicle?")) return;
+    if (!confirm("Clear stored codes? This resets readiness and an emissions test fails until the monitors run again.")) return;
     try {
       await elm("04");
       obd.codes = [];
@@ -716,6 +717,81 @@ const actions = {
       render();
     } catch (e) { toast("Clear failed"); }
   },
+  async scanNow() {
+    await scanReadVehicle();
+    toast(scanState().error || "Scan finished");
+    render();
+  },
+  async scanClear() {
+    await scanClearVehicle();
+    toast(scanState().error || "Clear finished");
+    render();
+  },
+  async scanO2() {
+    await scanGatedService(0x05, "Mode 05");
+    toast(scanState().error || scanState().note || "Mode 05");
+    render();
+  },
+  async scanRoutine() {
+    await scanGatedService(0x08, "Mode 08");
+    toast(scanState().error || scanState().note || "Mode 08");
+    render();
+  },
+  async scanLive() {
+    try {
+      await scanToggleLive();
+      if (!scanState().error) toast(scanLiveRunning() ? "Live data" : "Live stopped");
+    } catch (e) {
+      scanState().error = e.message || "Live data failed";
+      toast(scanState().error);
+    }
+    render();
+  },
+  async scanSaePack() {
+    try {
+      const dtcRes = await fetch("../packs/catalog/sae.j1979/dtc.json");
+      const modRes = await fetch("../packs/catalog/sae.j1979/module.json");
+      if (!dtcRes.ok || !modRes.ok) throw new Error("SAE pack did not load");
+      const id = scanLoadPack({ id: "sae.j1979", dtcs: await dtcRes.json(), modules: await modRes.json() });
+      scanState().packName = id;
+      if (scanState().report) scanDecorate(scanState().report);
+      toast("Loaded " + id);
+    } catch (e) {
+      scanState().error = e.message || "Pack failed";
+      toast(scanState().error);
+    }
+    render();
+  },
+  async scanSamplePack() {
+    try {
+      const id = await scanLoadSamplePack();
+      toast("Loaded " + id);
+    } catch (e) {
+      scanState().error = e.message || "Pack failed";
+      toast(scanState().error);
+    }
+    render();
+  },
+  async scanPackFile(el) {
+    const file = el.files && el.files[0];
+    if (!file) return;
+    try {
+      const id = scanLoadPack(JSON.parse(await file.text()));
+      scanState().packName = id;
+      if (scanState().report) scanDecorate(scanState().report);
+      toast("Loaded " + id);
+    } catch (e) {
+      scanState().error = e.message || "Pack failed";
+      toast(scanState().error);
+    }
+    render();
+  },
+  scanJson() {
+    if (!scanState().report) { toast("Read the vehicle first"); return; }
+    scanSyncForm();
+    scanDownload();
+  },
+  scanPrint() { window.print(); },
   toggleRec() {
     state.recording = !state.recording;
     if (state.recording) { state.buffer = []; state._acc = 0; toast("Logging"); }
@@ -1224,6 +1300,10 @@ function paintBoostCalc() {
 function dtcRecord(code) {
   return DATA.dtcs.find((d) => d[0] === code);
 }
+function viewScan() {
+  return scanRender();
+}
+
 function viewDiag() {
   const q = (state.codeQuery || "").trim().toUpperCase();
   const list = DATA.dtcs.filter((d) => !q || d[0].includes(q) || d[1].toUpperCase().includes(q));
@@ -1405,7 +1485,7 @@ function viewGuide(v) {
     <li>Log knock, fuel trims, IAT, and a wideband on the same pull.</li>
     <li>Change one thing, log again, and keep the stock file.</li>
   </ol>
-  <p>This app does not flash the controller and never programs an immobilizer. Sport compacts are a separate line. American trucks stay on Unlocks.</p></div>
+  <p>This app does not flash the controller and never programs an immobilizer. The scan page reads generic OBD and does not write a calibration. Sport compacts are a separate line. American trucks stay on Unlocks.</p></div>
   <div class="card" style="margin-top:12px"><h2>Legal</h2>
   <p>In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.</p></div>
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>

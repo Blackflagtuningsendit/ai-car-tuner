@@ -18,42 +18,71 @@ const PLANS = {
   manufacturer: { name: "Black Flag — Manufacturer sponsor (1 year)", amount: 450000, mode: "payment" }
 };
 
-function json(body, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "content-type": "application/json",
-      "access-control-allow-origin": "*",
-      "access-control-allow-headers": "content-type",
-      "access-control-allow-methods": "POST, OPTIONS"
-    }
-  });
+const SHOP_HOSTS = new Set([
+  "blackflagtuning.com",
+  "www.blackflagtuning.com",
+  "blackflagtuning.pages.dev"
+]);
+
+function shopOrigin(value, requestOrigin) {
+  if (!value) return "";
+  let url;
+  try { url = new URL(value); } catch { return ""; }
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  const httpsShop = url.protocol === "https:" && SHOP_HOSTS.has(url.hostname);
+  const same = url.origin === requestOrigin && (url.protocol === "https:" || url.protocol === "http:");
+  if (httpsShop || same || (local && url.protocol === "http:")) return url.origin;
+  return "";
 }
 
-export async function onRequestOptions() {
-  return json({});
+function shopUrl(value, requestOrigin, fallback) {
+  if (!value) return fallback;
+  const origin = shopOrigin(value, requestOrigin);
+  if (!origin) return fallback;
+  const url = new URL(value);
+  if (url.origin !== origin) return fallback;
+  return url.toString();
+}
+
+function json(body, status, corsOrigin) {
+  const headers = {
+    "content-type": "application/json",
+    "access-control-allow-headers": "content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    vary: "Origin"
+  };
+  if (corsOrigin) headers["access-control-allow-origin"] = corsOrigin;
+  return new Response(JSON.stringify(body), { status: status || 200, headers });
+}
+
+export async function onRequestOptions({ request }) {
+  const requestOrigin = new URL(request.url).origin;
+  return json({}, 204, shopOrigin(request.headers.get("origin"), requestOrigin));
 }
 
 export async function onRequestPost({ request, env }) {
   try {
     const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
+    const originForErrors = new URL(request.url).origin;
+    const corsForErrors = shopOrigin(request.headers.get("origin"), originForErrors);
     if (!stripeKey) {
-      return json({ error: "Stripe is not configured yet. Set STRIPE_SECRET_KEY on this Pages project." }, 500);
+      return json({ error: "Stripe is not configured yet. Set STRIPE_SECRET_KEY on this Pages project." }, 500, corsForErrors);
     }
     if (/^cfut_/i.test(stripeKey) || /^pk_(live|test)_/.test(stripeKey)) {
       return json({
         error: "Wrong key type. Use the Stripe Secret key (sk_live_… / sk_test_…), same value as yournightpages STRIPE_SECRET_KEY — not a Cloudflare token or publishable pk_ key."
-      }, 500);
+      }, 500, corsForErrors);
     }
 
     const body = await request.json().catch(() => ({}));
+    const origin = new URL(request.url).origin;
+    const corsOrigin = shopOrigin(request.headers.get("origin"), origin);
     const key = String(body.lookup_key || body.plan || "").trim();
     const plan = PLANS[key];
-    if (!plan) return json({ error: "Unknown plan" }, 400);
+    if (!plan) return json({ error: "Unknown plan" }, 400, corsOrigin);
 
-    const origin = new URL(request.url).origin;
-    const success = body.success_url || `${origin}/?paid=1`;
-    const cancel = body.cancel_url || `${origin}/#prices`;
+    const success = shopUrl(body.success_url, origin, `${origin}/?paid=1`);
+    const cancel = shopUrl(body.cancel_url, origin, `${origin}/#prices`);
 
     const params = new URLSearchParams();
     params.set("mode", plan.mode);
@@ -86,9 +115,9 @@ export async function onRequestPost({ request, env }) {
     });
     const data = await res.json();
     if (!res.ok) {
-      return json({ error: data.error?.message || "Stripe checkout failed" }, 502);
+      return json({ error: data.error?.message || "Stripe checkout failed" }, 502, corsOrigin);
     }
-    return json({ url: data.url, id: data.id });
+    return json({ url: data.url, id: data.id }, 200, corsOrigin);
   } catch (err) {
     return json({ error: err.message || "Checkout error" }, 500);
   }

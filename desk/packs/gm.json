@@ -1,0 +1,13 @@
+{
+  "id": "gm-sample",
+  "modules": {
+    "7E0": "ECM",
+    "7E1": "TCM"
+  },
+  "dtcs": {
+    "P0300": "Random or multiple misfire. The freeze frame is the rpm and load when it set.",
+    "P0420": "Catalyst efficiency, bank 1.",
+    "P0700": "Transmission control requested the light. Read the transmission module."
+  },
+  "pids": []
+}
