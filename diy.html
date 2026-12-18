@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>DIY scan — Black Flag Tuning</title>
+<meta name="description" content="How to read your own car: stored, pending, and permanent codes, freeze frame, and live data.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="desk/">Desk</a>
+    <a href="diy.html">DIY scan</a>
+    <a href="unlock-yourself.html">Unlock yourself</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Do it yourself</p>
+  <h1>Scan your own car.</h1>
+  <p class="lede">These are the steps you do. A 1996 or newer car in the US speaks the same generic scan, whether it is a Corolla or a Cayenne. You read it. You decide if a confirmed clear is worth it.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The car, ignition on. The engine can be off for a read.</li>
+    <li>Battery at 11.8 volts or higher. Below that, the scan is garbage and the page will refuse it. Charge the battery first.</li>
+    <li>A generic OBD-II adapter in the port under the dash. If nothing answers, check that the adapter has power.</li>
+  </ul>
+
+  <h2>Read the car</h2>
+  <ol>
+    <li>Open the <a href="desk/">desk</a> and choose Scan. Leave the confirm box unchecked.</li>
+    <li>Type the voltage you measured. Leave Ignition on checked.</li>
+    <li>Press Read.</li>
+    <li>The first visit tries the usual protocols and keeps the first one that answers. The next visit on the same vehicle skips that search.</li>
+    <li>Read three lists, every time. Stored codes are the ones that turned the light on. Pending codes have not matured. Permanent codes stay after a clear. If you only look at stored codes, you can call a car fixed when it is not.</li>
+    <li>Read the freeze frame on a stored code. That is the rpm, load, and coolant when the code set. Start the diagnosis there.</li>
+    <li>A code with no title is shown as the code. Do not invent a failed part for it.</li>
+  </ol>
+  <p class="sub">The simulator on the desk answers like a parked car, so you can learn the lists before you plug in. With an adapter connected, Read talks to your car. Older cars are slow. Wait for the read to finish. The adapter does the wakeup.</p>
+
+  <h2>Watch live data</h2>
+  <ol>
+    <li>Press Read first.</li>
+    <li>Press Live data.</li>
+    <li>The page asks rpm, then speed, then coolant, then load, then throttle. Leave it at that short list. A long list on an older car drops the update rate to a crawl.</li>
+    <li>Press Stop live when you are done.</li>
+  </ol>
+
+  <h2>Clear, oxygen sensors, and the EVAP test</h2>
+  <p>These three are the only commands that do more than read, and only after you check Confirm.</p>
+  <ol>
+    <li>Read the lists first, and keep a copy with Download JSON or Print if you want the before picture. Redact the VIN is on by default. Leave it on if you are sharing the file.</li>
+    <li>Check Confirm Mode 04, Mode 05, and Mode 08.</li>
+    <li>Clear codes deletes stored and pending codes and resets the emissions monitors. An inspection fails until those monitors run again. If the engine is off, they will not run until you drive the car. Permanent codes stay. That leftover list is the honest answer to "is it fixed."</li>
+    <li>Mode 05 asks the oxygen-sensor tests. Mode 08 asks an EVAP test. A lot of cars ignore both. The page says so when yours does. The journal records each one you actually send, with the time.</li>
+  </ol>
+  <p class="sub">A read is not written in the journal. The journal is only the confirmed commands.</p>
+
+  <h2>Names for the codes</h2>
+  <p>Load sample pack, or your own pack JSON, after a read. A pack is module names and code titles. The scan underneath stays the same. A title comes from the pack, then from the standard code table, then the raw code. A pack cannot add a command.</p>
+
+  <h2>Where this stops</h2>
+  <p>You are reading a diagnostic scan. You are not writing a calibration, opening a module, or unlocking a controller. Writing a tune stays in the licensed tool you already own, and that write is yours.</p>
+  <p><a class="btn" href="desk/">Open the desk</a></p>
+</main>
+</body>
+</html>
