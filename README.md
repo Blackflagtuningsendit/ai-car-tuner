@@ -22,4 +22,11 @@ Partner outreach copy, lead sheet, and Mopar notes live in `outreach/`.
 
 Hosting target: **Cloudflare Pages** (see `docs/CLOUDFLARE.md`). Pay buttons call `/api/checkout` with the **same Stripe account as yournightpages.com** (`STRIPE_SECRET_KEY` on the Pages project).
 
+The phone app is `phone/`. On a phone, open [blackflagtuning.com/phone](https://blackflagtuning.com/phone/) and add it to the home screen (Android install, or Safari Share → Add to Home Screen). The same UI is the store project:
+
+- `android/` — Android Studio. Application id `com.blackflagtuning.app`. Open the folder and run on a phone. Pay links open the site in the browser.
+- `ios/` — Xcode. Bundle id `com.blackflagtuning.app`, iPhone. Open `ios/BlackFlagTuning.xcodeproj`, set your team, and run.
+
+The phone does not flash a controller and does not program keys. Estimates are a conversation for HP Tuners, EFI Live, or MHD.
+
 The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.
