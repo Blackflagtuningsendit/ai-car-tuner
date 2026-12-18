@@ -87,6 +87,7 @@ function blankVehicle(p) {
     miles: p.miles,
     oilAt: p.oilAt,
     goal: p.goal,
+    group: p.group || "",
     mods: []
   };
 }
@@ -488,7 +489,7 @@ function render() {
   conn.textContent = obd.connected ? "Adapter" : "Simulator";
   conn.classList.toggle("on", obd.connected);
   const root = document.getElementById("view");
-  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, guide: viewGuide };
+  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, compacts: viewCompacts, guide: viewGuide };
   root.innerHTML = (views[state.view] || viewGarage)(v, compute(v));
   bind(root);
   if (state.view === "curves") drawCurves();
@@ -571,6 +572,27 @@ const actions = {
     state.activeId = el.value;
     save();
     render();
+  },
+  emailCompact() {
+    const v = active();
+    window.location.href = "mailto:scott@blackflagtuning.com?subject=" + encodeURIComponent("Compacts — " + v.name) + "&body=" + encodeURIComponent(compactEmailBody(v));
+  },
+  emailUnlock() {
+    const v = active();
+    const u = unlockFor(v);
+    const spec = engineOf(v);
+    const body = [
+      "Vehicle: " + v.name,
+      "Year: " + (v.year || ""),
+      "Engine: " + (spec.name || v.engine),
+      "Path: " + u.title,
+      "Tool: " + u.tools.map((t) => t.name + " " + t.url).join(", "),
+      famLine(v),
+      "We write the tune for their tool. The unlock is theirs. We have no part in it. It is at their own risk.",
+      "",
+      "VIN:"
+    ].join("\n");
+    window.location.href = "mailto:scott@blackflagtuning.com?subject=" + encodeURIComponent("Unlock — " + v.name) + "&body=" + encodeURIComponent(body);
   },
   deleteVehicle() {
     if (state.vehicles.length < 2) { toast("Keep at least one vehicle"); return; }
@@ -1344,18 +1366,46 @@ function viewBuilds(v, spec) {
   <div class="list" style="margin-top:12px">${posts}</div>`;
 }
 
+function famLine(v) {
+  const fam = americanFamily(v);
+  if (!fam) return "Read: confirm the controller before promising a stock file.";
+  return "Family: " + fam.family + "\nRead: " + fam.read + "\n" + readNote(fam);
+}
+
+function viewCompacts(v) {
+  return renderCompactPage(v);
+}
+
+function viewUnlocks(v) {
+  const u = unlockFor(v);
+  const fam = americanFamily(v);
+  const steps = u.steps.map((s) => `<li>${esc(s)}</li>`).join("");
+  const read = fam ? `<p><b>Read.</b> ${esc(readNote(fam))}</p>` : `<p><b>Read.</b> Confirm the controller before promising a stock file. On most American families the read is virtual.</p>`;
+  return `<h1>Unlocks</h1>
+  <p class="sub">For ${esc(v.name)}. They have the tool, so we write the tune for it. The unlock is theirs. We have no part in it, and it is at their own risk. The browser desk does not flash. <a href="../UNLOCKING.md">How they unlock it</a>.</p>
+  <div class="card"><h2>${esc(u.title)}</h2>
+  <p>${esc(u.summary)}</p>
+  <p><b>Tool.</b> ${u.tools.map((t) => `<a href="${t.url}" target="_blank" rel="noopener">${esc(t.name)}</a>`).join(" or ")}</p>
+  ${read}
+  <ol>${steps}</ol>
+  <button class="primary" type="button" data-act="emailUnlock">Email this unlock</button></div>
+  ${renderToolMatrix()}
+  ${renderAmerican()}
+  <p class="muted">We write the tune for their tool. Unlocking is theirs, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine. The license stays on their tool account. If their tool refuses the write and asks for a security unlock, they handle that. We do not. Keys and immobilizers stay a locksmith job.</p>`;
+}
+
 function viewGuide(v) {
   const shops = state.shops.map((s) => `<div class="post"><b>${esc(s.name)}</b><br><span class="muted">${esc(s.city)}</span><p>${esc(s.note)}</p><button type="button" class="danger" data-act="deleteShop" data-id="${s.id}">Remove</button></div>`).join("");
   return `<h1>Shop and rules</h1>
   <div class="card"><h2>How a calibration actually gets on the vehicle</h2>
   <ol>
-    <li>Buy a license for the platform: HP Tuners, EFI Live, MHD, COBB, EZ Lynk, or the tool your controller actually supports.</li>
-    <li>Read the stock file and save it twice.</li>
-    <li>Use the tune sheet in this app as a conversation, not as a file to flash.</li>
+    <li>They already own the tool: <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a>, <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.cobbtuning.com/" target="_blank" rel="noopener">COBB</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, or the tool that controller takes.</li>
+    <li>They unlock the VIN on that tool. We have no part in the unlock. It is at their own risk. If the controller gives a full read, they save the stock file twice. On a virtual-read family they match the calibration, or they supply the original.</li>
+    <li>We write the tune for that software. The tune sheet in this app is the conversation, not the file that gets flashed.</li>
     <li>Log knock, fuel trims, IAT, and a wideband on the same pull.</li>
     <li>Change one thing, log again, and keep the stock file.</li>
   </ol>
-  <p>This app never unlocks an ECU and never programs an immobilizer.</p></div>
+  <p>This app does not flash the controller and never programs an immobilizer. Sport compacts are a separate line. American trucks stay on Unlocks.</p></div>
   <div class="card" style="margin-top:12px"><h2>Legal</h2>
   <p>In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.</p></div>
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>

@@ -6,6 +6,9 @@ Menu on the homepage:
 
 - Desk — $50
 - Log review — $175
+- Unlocks — American trucks. If they already own the tool, we write the tune for that tool. Unlocking is theirs. We have no part in it.
+- Compacts — a separate line, not a mode of Unlocks. If they already own the tool, we write the tune for it. v1 is the OBD-readable orphans. v2 is the locked bench families, which they unlock themselves.
+- [UNLOCKING.md](UNLOCKING.md) — the research notes: tool matrix, American families, sport compacts, what the tool has to do, and what this shop will not do. Research only. At their own risk.
 - Street file — $495
 - Send It — $795
 - Extra revision — $125
