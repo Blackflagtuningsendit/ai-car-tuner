@@ -1,0 +1,26 @@
+[
+  {
+    "code": "P0300",
+    "desc": "Random or multiple misfire",
+    "severity": "stop",
+    "src": "SAE J2012"
+  },
+  {
+    "code": "P0420",
+    "desc": "Catalyst efficiency, bank 1",
+    "severity": "stop",
+    "src": "SAE J2012"
+  },
+  {
+    "code": "P0171",
+    "desc": "System too lean, bank 1",
+    "severity": "warn",
+    "src": "SAE J2012"
+  },
+  {
+    "code": "P0700",
+    "desc": "Transmission control requests MIL",
+    "severity": "stop",
+    "src": "SAE J2012"
+  }
+]

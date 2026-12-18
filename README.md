@@ -32,4 +32,6 @@ The phone app is `phone/`. On a phone, open [blackflagtuning.com/phone](https://
 
 The phone does not flash a controller and does not program keys. Estimates are a conversation for HP Tuners, EFI Live, or MHD.
 
+`muscle-scan/` is the adapter CLI. An STN2120 runs full mode. An ELM327 clone runs software framing and says so. An HC-05 mini dongle is rejected at probe.
+
 The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file. The Scan page is generic SAE J1979, read-only: stored, pending, and permanent codes. Mode 04, Mode 05, and Mode 08 stay behind a confirmation, and each one you confirm is written in the journal. Packs in `desk/packs/` are names and descriptions only. [diy.html](diy.html) is the steps for doing that scan yourself. [unlock-yourself.html](unlock-yourself.html) is how the customer unlocks a controller in the tool they already own. Tune steps are not on that page. If they damage the car, that is on them. We have no liability.
