@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>Unlock it yourself — Black Flag Tuning</title>
+<meta name="description" content="How you unlock your own controller in the tool you already own. No tune steps. No liability on our side if you damage it.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="desk/">Desk</a>
+    <a href="diy.html">DIY scan</a>
+    <a href="unlock-yourself.html">Unlock yourself</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Your tool. Your risk.</p>
+  <h1>Unlock it yourself.</h1>
+  <p class="lede">You unlock the controller. Black Flag does not. If you fuck it up, that is on you. We have no liability for a dead module, a no-start, a failed inspection, a warranty denial, or a damaged engine.</p>
+
+  <h2>What you are actually unlocking</h2>
+  <p>People buy the wrong box because three different locks get called the same thing.</p>
+  <ul>
+    <li><b>A diagnostic login.</b> The module asks your tool for a key before some jobs. Your tool answers. This page does not.</li>
+    <li><b>Flash protection.</b> The calibration area can stay locked after that login. The database inside the tool you bought is what deals with it.</li>
+    <li><b>A closed debug port.</b> You cannot get around that by plugging in a generic scanner.</li>
+  </ul>
+  <p>A diagnostic login does not open the calibration. On most American trucks the tool cannot pull a full file off the controller. You identify the calibration in that tool and match a stock file it already has, or you supply the original yourself.</p>
+
+  <h2>The tool has to be yours</h2>
+  <p>This page does not flash, and it does not sell you a bypass. You install the vendor's own software and you follow that vendor's own unlock.</p>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th>You already own</th><th>What you do in it</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> or <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a></td><td>License the VIN yourself. Read or match the calibration yourself.</td></tr>
+        <tr><td><a href="https://www.sctflash.com/" target="_blank" rel="noopener">SCT</a>, <a href="https://www.diablosport.com/" target="_blank" rel="noopener">DiabloSport</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a></td><td>Same job, on the trucks those tools actually cover.</td></tr>
+        <tr><td><a href="https://en.pcmflash.ru/" target="_blank" rel="noopener">PCMFlash</a>, <a href="https://bitsoftware.com/bitbox" target="_blank" rel="noopener">BitBox</a>, <a href="https://www.autotuner.com/" target="_blank" rel="noopener">Autotuner</a>, <a href="https://www.magicmotorsport.com/en/" target="_blank" rel="noopener">Flex</a>, <a href="https://www.flashtec.ch/" target="_blank" rel="noopener">CMD</a></td><td>Bench unlock, in that tool, on a family it lists. You open the module. We do not.</td></tr>
+        <tr><td><a href="https://www.cobbtuning.com/" target="_blank" rel="noopener">COBB</a>, <a href="https://www.ecutek.com/" target="_blank" rel="noopener">EcuTek</a>, <a href="https://www.hondata.com/" target="_blank" rel="noopener">Hondata</a>, <a href="https://www.ktuner.com/" target="_blank" rel="noopener">KTuner</a>, <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.bootmod3.com/" target="_blank" rel="noopener">Bootmod3</a></td><td>The map license or unlock that vendor sells. You buy it. You run it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">HP Tuners holds patents on the American side and enforces them. Use the tool. Do not clone it. There is no cheap path on this page for a locked truck.</p>
+
+  <h2>American trucks, so you buy the right job</h2>
+  <p>Virtual read is the normal case. You often cannot pull a full image. You identify the calibration and match a stock file inside the tool. Only the oldest GM and Ford families give a real read, and the Ford read is partial.</p>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th>Family</th><th>What the tool is up against</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td>GM E38/E67 (LS2/LS3/LS7)</td><td>Seed and a segment password, on the bench</td><td>Bench, works</td></tr>
+        <tr><td>GM E92/E90 (Gen V LT)</td><td>Password and a tamper bit</td><td>Virtual only</td></tr>
+        <tr><td>Ford Spanish Oak</td><td>Password. The tool raises its own programming voltage</td><td>Bench, partial</td></tr>
+        <tr><td>Ford Copperhead (5.0)</td><td>Password, bench</td><td>Bench, partial</td></tr>
+        <tr><td>Ford MG1CS (2018+)</td><td>Server unlock inside the tool</td><td>Virtual only</td></tr>
+        <tr><td>Dodge NGC4/GPEC2/GPEC2A</td><td>SKIM plus a password</td><td>Virtual only</td></tr>
+        <tr><td>Dodge GPEC3 (2021+)</td><td>Server unlock inside the tool</td><td>Virtual only</td></tr>
+        <tr><td>Cummins CM2350/CM2450</td><td>Tuning protection plus a Cummins server, bench harness</td><td>Virtual only</td></tr>
+        <tr><td>Duramax L5P/L5D</td><td>Bosch password, bench</td><td>Virtual only</td></tr>
+        <tr><td>Powerstroke 6.7</td><td>Bosch password, bench</td><td>Virtual only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The order the tool uses, and the pin it uses, stay in that tool. They are not printed here. Ford's flash login is not PATS. PATS is the immobilizer. Dodge can set an immobilizer fault. Leave SKIM alone or plan on a locksmith.</p>
+
+  <h2>Sport compacts, separate from the trucks</h2>
+  <p>Read is the default on the open ones. The locked ones are bench-only, in the tool's harness, and this page does not open them for you.</p>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th>Family</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td>Subaru EJ (02–14 WRX/STI, Legacy GT, FXT)</td><td>OBD on most. A locked one is bench, in the tool</td></tr>
+        <tr><td>Subaru FA20DIT/FA24 (15+ WRX, 13+ 86/BRZ)</td><td>Bench only</td></tr>
+        <tr><td>Mitsubishi 4G63 (Evo VIII/IX)</td><td>OBD</td></tr>
+        <tr><td>Mitsubishi 4B11T (Evo X)</td><td>Bench only</td></tr>
+        <tr><td>Honda K20/K24 (02–15 Si, RSX, S2000)</td><td>OBD</td></tr>
+        <tr><td>Honda L15B7/K20C (16+ Si, CTR, Accord 2.0T)</td><td>Bench only</td></tr>
+        <tr><td>VW/Audi EA113/EA888</td><td>Bench only. Newer ones also want the vendor's online unlock first</td></tr>
+        <tr><td>Ford Focus ST/RS, Fiesta ST</td><td>Bench only</td></tr>
+        <tr><td>Mazdaspeed 3/6</td><td>Bench only</td></tr>
+        <tr><td>Nissan VQ35/VQ37</td><td>OBD</td></tr>
+        <tr><td>Cobalt SS LNF, SRT-4</td><td>Bench only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>If the car can be read over the plug, you read it and you keep two copies before you change anything. Honda, Nissan, and VW immobilizers are not part of the engine unlock. A used VW module that wants the dealer online session stays a dealer job. Do not chain the transmission controller into the same job.</p>
+
+  <h2>Before you press the button in your tool</h2>
+  <ol>
+    <li>Confirm the tool lists your exact controller, not just the brand.</li>
+    <li>Use a solid supply. A weak battery during a write in that tool is how controllers die.</li>
+    <li>If it can read, save the stock file twice, in two places, before you change anything.</li>
+    <li>Do the engine by itself. The transmission is a separate job with its own way to brick.</li>
+    <li>Keys, SKIM, PATS, NATS, and VW component protection stay a locksmith or dealer job.</li>
+  </ol>
+
+  <h2>After a write, still in your tool</h2>
+  <p>A reflash trips a relearn. You do it in your tool, or at the dealer. Still your risk.</p>
+  <ul>
+    <li>GM: crank relearn, throttle-body relearn, transmission adaptive reset</li>
+    <li>Ford: KAM reset, misfire-monitor neutral profile. PATS stays a locksmith or dealer job</li>
+    <li>Dodge: adaptive memory clear. A SKIM relearn stays a locksmith or dealer job</li>
+    <li>Cummins, Duramax, Power Stroke: fuel-system prime, a regen the truck asks for, injector-trim check</li>
+    <li>Subaru: idle relearn, TGV and AVCS check, knock learn</li>
+    <li>Honda: idle learn, crank-pattern learn, immobilizer check</li>
+    <li>VW and Audi: throttle adaptation, DSG basic settings, component-protection check</li>
+    <li>Nissan: idle air volume learn, NATS check</li>
+  </ul>
+
+  <h2>Where this page stops</h2>
+  <p>No calibration edits, no checksum patch, no map definitions, and no write sequence. Those are how a file gets tuned, and they are not here. A scan of stored, pending, and permanent codes is a different job, on the <a href="diy.html">DIY scan page</a>.</p>
+  <p>You did this yourself. Black Flag has no liability if you fuck it up.</p>
+</main>
+</body>
+</html>
