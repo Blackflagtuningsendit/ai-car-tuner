@@ -96,40 +96,55 @@
   </section>
   <section id="unlocks">
     <h2>Unlocks</h2>
-    <p class="sub">The desk does not unlock a controller. These are the licensed paths for your own ECU. Credits and map licenses are bought from the tool vendor. We do not resell their definitions. The price is quoted from the VIN before anyone pulls a module.</p>
+    <p class="sub">If they already own the tool for that controller, we unlock the VIN on it and write the file in that same software. That is at their own risk. The browser desk does not flash. The price is quoted from the VIN before anyone pulls a module.</p>
     <div class="prices prices-3">
       <article class="card hot">
         <div class="eyebrow">Credits</div>
-        <p class="pack">GM, Ford, and Mopar the editor already writes over the plug</p>
+        <p class="pack">They have <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> or <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a></p>
         <ul>
-          <li>You buy the credits from HP Tuners or EFI Live for this VIN</li>
-          <li>Read the stock file and keep two copies</li>
-          <li>Then a Street file or Send It</li>
+          <li>We license the VIN on their tool</li>
+          <li>We read the stock file and keep two copies</li>
+          <li>We write the Street file or Send It in that same software</li>
         </ul>
         <a class="btn" href="#ask" data-line="Credits unlock">Ask about this VIN</a>
       </article>
       <article class="card hot">
         <div class="eyebrow">Bench unlock</div>
-        <p class="pack">Locked late trucks and controllers that refuse a plug-in write</p>
+        <p class="pack">They have <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a> or <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, and the controller still refuses a plug-in write</p>
         <ul>
-          <li>Quoted from the VIN before the module comes off</li>
-          <li>Opened with the licensed service for that box</li>
-          <li>Credits, if the editor still wants them, come from the vendor</li>
+          <li>We quote the bench unlock before the module comes off</li>
+          <li>We open it with the licensed service for that box, on their tool</li>
+          <li>We write the calibration in that same software</li>
         </ul>
         <a class="btn" href="#ask" data-line="Bench unlock">Ask about this VIN</a>
       </article>
       <article class="card hot">
         <div class="eyebrow">Map license</div>
-        <p class="pack">MHD, COBB, EZ Lynk, Hondata, EcuTek, and the same kind of tool</p>
+        <p class="pack">They have <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.cobbtuning.com/" target="_blank" rel="noopener">COBB</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, <a href="https://www.hondata.com/" target="_blank" rel="noopener">Hondata</a>, or <a href="https://www.ecutek.com/" target="_blank" rel="noopener">EcuTek</a></p>
         <ul>
-          <li>You buy the per-vehicle license from that vendor</li>
-          <li>Back up the stock map in their software</li>
-          <li>We review the log or write where that tool allows a custom file</li>
+          <li>We use their license in that software</li>
+          <li>We back up the stock map</li>
+          <li>We write the custom file where that tool allows it</li>
         </ul>
         <a class="btn" href="#ask" data-line="Map license">Ask about this VIN</a>
       </article>
     </div>
-    <p class="note">If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.</p>
+    <h2>Tool matrix</h2>
+    <p class="sub">Honest version. Each name links to that tool. Unlocking and writing with one is at their own risk.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Job</th><th>Tool</th></tr></thead>
+        <tbody>
+          <tr><td>Learn the stack, VAG</td><td><a href="https://github.com/bri3d/VW_Flash" target="_blank" rel="noopener">VW_Flash</a> (free)</td></tr>
+          <tr><td>General bench, broad coverage</td><td><a href="https://en.pcmflash.ru/" target="_blank" rel="noopener">PCMFlash</a>, <a href="https://bitsoftware.com/bitbox" target="_blank" rel="noopener">BitBox</a></td></tr>
+          <tr><td>Truck coverage</td><td><a href="https://www.autotuner.com/" target="_blank" rel="noopener">Autotuner</a>, <a href="https://www.magicmotorsport.com/en/" target="_blank" rel="noopener">Flex</a>, <a href="https://www.flashtec.ch/" target="_blank" rel="noopener">CMD</a></td></tr>
+          <tr><td>Checksum correction</td><td><a href="https://www.evc.de/en/product/ols/" target="_blank" rel="noopener">WinOLS</a> (definitions), or tool-integrated</td></tr>
+          <tr><td>Map editing after unlock</td><td><a href="https://www.evc.de/en/product/ols/" target="_blank" rel="noopener">WinOLS</a>, <a href="https://www.alientech-tools.com/en/ecm-titanium/" target="_blank" rel="noopener">ECM Titanium</a>, <a href="https://www.tunerpro.net/" target="_blank" rel="noopener">TunerPro</a></td></tr>
+          <tr><td>Raw bus work</td><td><a href="https://github.com/hardbyte/python-can" target="_blank" rel="noopener">python-can</a>, <a href="https://github.com/linux-can/can-utils" target="_blank" rel="noopener">can-utils</a>, <a href="https://www.savvycan.com/" target="_blank" rel="noopener">SavvyCAN</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. If the editor refuses the write and asks for a security unlock, that vehicle is the bench path. Keys and immobilizers stay a locksmith or dealer job.</p>
   </section>
   <section id="tuners">
     <h2>For tuners</h2>
@@ -269,9 +284,9 @@
     <div class="card">
       <h2>How a file gets written</h2>
       <ol>
-        <li>You already own a license for the controller: HP Tuners, EFI Live, MHD, EZ Lynk, or the tool that box actually takes.</li>
-        <li>Read the stock file and keep two copies.</li>
-        <li>We edit from that file. The desk’s tune sheet is a conversation, not something flashed from the browser.</li>
+        <li>You already own the tool for the controller: <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a>, <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, or the tool that box actually takes.</li>
+        <li>We unlock the VIN on that tool, read the stock file, and keep two copies.</li>
+        <li>We write the file in that same software. The desk’s tune sheet is a conversation, not something flashed from the browser.</li>
         <li>You log a pull. We revise inside the revision count.</li>
       </ol>
       <p class="note">Keys and immobilizers are not part of this shop. Adding a fob is a locksmith or dealer job.</p>

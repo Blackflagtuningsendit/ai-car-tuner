@@ -582,7 +582,8 @@ const actions = {
       "Year: " + (v.year || ""),
       "Engine: " + (spec.name || v.engine),
       "Path: " + u.title,
-      "Tool: " + u.tool,
+      "Tool: " + u.tools.map((t) => t.name + " " + t.url).join(", "),
+      "At their own risk.",
       "",
       "VIN:"
     ].join("\n");
@@ -1364,13 +1365,14 @@ function viewUnlocks(v) {
   const u = unlockFor(v);
   const steps = u.steps.map((s) => `<li>${esc(s)}</li>`).join("");
   return `<h1>Unlocks</h1>
-  <p class="sub">For ${esc(v.name)}. The desk does not unlock the controller. This is the licensed path for this vehicle.</p>
+  <p class="sub">For ${esc(v.name)}. They have the tool, so we unlock this VIN on it and write the file there. That is at their own risk. The browser desk does not flash.</p>
   <div class="card"><h2>${esc(u.title)}</h2>
   <p>${esc(u.summary)}</p>
-  <p><b>Tool.</b> ${esc(u.tool)}</p>
+  <p><b>Tool.</b> ${u.tools.map((t) => `<a href="${t.url}" target="_blank" rel="noopener">${esc(t.name)}</a>`).join(" or ")}</p>
   <ol>${steps}</ol>
   <button class="primary" type="button" data-act="emailUnlock">Email this unlock</button></div>
-  <p class="muted">Credits and map licenses are bought from the tool vendor. We do not resell their definitions. If the editor refuses the write and asks for a security unlock, stop — that is the bench path, quoted before the module comes off. Keys and immobilizers stay a locksmith job.</p>`;
+  ${renderToolMatrix()}
+  <p class="muted">Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine. The license stays on their tool account. If their tool refuses the write and asks for a security unlock, that is the bench path, quoted before the module comes off. Keys and immobilizers stay a locksmith job.</p>`;
 }
 
 function viewGuide(v) {
@@ -1378,13 +1380,13 @@ function viewGuide(v) {
   return `<h1>Shop and rules</h1>
   <div class="card"><h2>How a calibration actually gets on the vehicle</h2>
   <ol>
-    <li>Buy a license for the platform: HP Tuners, EFI Live, MHD, COBB, EZ Lynk, or the tool your controller actually supports.</li>
-    <li>Read the stock file and save it twice.</li>
-    <li>Use the tune sheet in this app as a conversation, not as a file to flash.</li>
+    <li>They already own the tool: <a href="https://www.hptuners.com/" target="_blank" rel="noopener">HP Tuners</a>, <a href="https://www.efilive.com/" target="_blank" rel="noopener">EFI Live</a>, <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a>, <a href="https://www.cobbtuning.com/" target="_blank" rel="noopener">COBB</a>, <a href="https://www.ezlynk.com/" target="_blank" rel="noopener">EZ Lynk</a>, or the tool that controller takes.</li>
+    <li>We unlock the VIN on that tool, read the stock file, and save it twice.</li>
+    <li>We write the file in that software. The tune sheet in this app is the conversation, not the file that gets flashed.</li>
     <li>Log knock, fuel trims, IAT, and a wideband on the same pull.</li>
     <li>Change one thing, log again, and keep the stock file.</li>
   </ol>
-  <p>This app never unlocks an ECU and never programs an immobilizer.</p></div>
+  <p>This app does not flash the controller and never programs an immobilizer.</p></div>
   <div class="card" style="margin-top:12px"><h2>Legal</h2>
   <p>In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.</p></div>
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>

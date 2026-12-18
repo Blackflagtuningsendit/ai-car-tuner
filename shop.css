@@ -91,6 +91,11 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .pack { margin: 0; color: var(--muted); font-size: 14px; }
 .prices-3 { grid-template-columns: repeat(3, 1fr); }
 #unlocks, #tuners, #partners { margin-top: 40px; }
+#unlocks .pack a, #unlocks .matrix a, #ask ol a { color: var(--amber); }
+.matrix-wrap { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+.matrix th, .matrix td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.matrix th { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 #tuners .prices, #partners .prices { margin-top: 12px; }
 .dir-cats {
   display: grid;
