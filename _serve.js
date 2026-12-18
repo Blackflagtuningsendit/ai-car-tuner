@@ -4,7 +4,8 @@ const path = require("path");
 const root = __dirname;
 const types = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png"
+  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
+  ".md": "text/plain; charset=utf-8"
 };
 http.createServer((req, res) => {
   let urlPath = decodeURIComponent(req.url.split("?")[0]);

@@ -6,8 +6,9 @@ Menu on the homepage:
 
 - Desk — $50
 - Log review — $175
-- Unlocks — American trucks. If they already own the tool, we unlock that VIN on it and write the file there, at their own risk. The honest tool matrix links VW_Flash, PCMFlash, BitBox, Autotuner, Flex, CMD, WinOLS, ECM Titanium, TunerPro, python-can, can-utils, and SavvyCAN. The family matrix marks which controllers can be read and which are virtual-only. Credits, bench, or map license, quoted from the VIN. The desk picks the path. The desk does not compute a key or drive a harness.
-- Compacts — a separate line, not a mode of Unlocks. v1 reads Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ over the plug and archives the original. v2 quotes the locked bench families on the tool they already own. The desk does not ship a seed, a checksum, or a boot-pin sequence.
+- Unlocks — American trucks. If they already own the tool, we write the tune for that tool. Unlocking is theirs. We have no part in it.
+- Compacts — a separate line, not a mode of Unlocks. If they already own the tool, we write the tune for it. v1 is the OBD-readable orphans. v2 is the locked bench families, which they unlock themselves.
+- [UNLOCKING.md](UNLOCKING.md) — the research notes: tool matrix, American families, sport compacts, what the tool has to do, and what this shop will not do. Research only. At their own risk.
 - Street file — $495
 - Send It — $795
 - Extra revision — $125

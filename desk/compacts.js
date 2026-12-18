@@ -171,24 +171,24 @@ function compactFamily(v) {
 function compactReadNote(fam) {
   if (!fam) return "";
   if (fam.line === "v1") {
-    return fam.family + " is on the OBD line. We read the original first and archive it. The library is only a recovery copy if that read fails.";
+    return fam.family + " is on the OBD line. They read the original in their tool and archive it. The library is only a recovery copy if that read fails. We write the tune for that tool. The unlock is theirs.";
   }
-  return fam.family + " is bench only. We quote it before the module comes off and read it on their tool. The library is recovery, not the way we source the original.";
+  return fam.family + " is bench only. They unlock and read it on their tool. The library is recovery, not the way anyone sources the original. We write the tune for that tool once it will take a file. We have no part in the unlock.";
 }
 
 function compactSteps(fam) {
   if (fam && fam.line === "v1") {
     return [
       "They already own the tool named on this card.",
-      "We read the original over the plug and archive two copies before anything is edited.",
-      "We write the file in that same software.",
-      "The library is used only if that read fails."
+      "They unlock it themselves, in that tool. We have no part in the unlock. It is at their own risk.",
+      "They read the original over the plug and archive two copies before anything is edited.",
+      "We write the tune for that software."
     ];
   }
   return [
-    "We quote the bench job before the module comes off.",
-    "We read it on their bench tool. A partial or missing read falls back to an archived original, or they supply one.",
-    "We write in that same software.",
+    "They unlock it themselves, in their tool or with that tool's own bench service. We have no part in it. It is at their own risk.",
+    "They read it on their bench tool. A partial or missing read falls back to an archived original, or they supply one.",
+    "When the tool will take a file, we write the tune for it.",
     "Locked families stay off the OBD line."
   ];
 }
@@ -228,8 +228,8 @@ function renderCompactPage(v) {
   }
   const relearns = COMPACT_RELEARNS.map((r) => "<li><b>" + r.family + ".</b> " + r.items + "</li>").join("");
   return `<h1>Sport compacts</h1>
-  <p class="sub">For ${name}. Its own line, not a mode of the truck unlocks. At their own risk. This desk does not flash.</p>
-  <p>v1 is the open orphans: Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. Read is the default. No harness. v2 is everything locked from about 2013 on, and it stays a bench quote on the tool they already own. This desk has no bench rig. It does not ship a seed, a checksum, or a boot-pin sequence, so locked families stay out of v1.</p>
+  <p class="sub">For ${name}. Its own line, not a mode of the truck unlocks. They have the tool, so we write the tune for it. The unlock is theirs. We have no part in it, and it is at their own risk. This desk does not flash. <a href="../UNLOCKING.md">How they unlock it</a>.</p>
+  <p>v1 is the open orphans: Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. They read in their tool. No harness from us. v2 is everything locked from about 2013 on. They unlock it themselves on the tool they already own. This desk has no bench rig. It does not ship a seed, a checksum, or a boot-pin sequence, so locked families stay out of v1.</p>
   ${card}
   <h2>Family matrix</h2>
   <p class="sub">Open and bench-readable where the row says OBD. Bench only where it says so. Cobb and EcuTek hold Subaru, Mazda, and Nissan. Hondata and KTuner hold Honda. <a href="https://www.mhdtuning.com/" target="_blank" rel="noopener">MHD</a> and <a href="https://www.bootmod3.com/" target="_blank" rel="noopener">Bootmod3</a> hold the German turbo cars. We do not out-feature them. We write in the tool they already own, and we take the families those tools price out.</p>
@@ -241,7 +241,7 @@ function renderCompactPage(v) {
   <h2>After the write</h2>
   <p class="sub">A reflash trips these. They get done in their tool, or at the dealer, at their own risk.</p>
   <ul>${relearns}</ul>
-  <p class="muted">Unlocking and writing on their tool is at their own risk. A wrong file can take out a controller or an engine.</p>`;
+  <p class="muted">We write the tune for their tool. Unlocking is theirs, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine.</p>`;
 }
 
 function compactEmailBody(v) {
@@ -266,6 +266,6 @@ function compactEmailBody(v) {
     lines.push(compactReadNote(fam));
     if (fam.warn) lines.push(fam.warn);
   }
-  lines.push("At their own risk.", "", "VIN:");
+  lines.push("We write the tune for their tool. The unlock is theirs. The research notes are research, and using them is at their own risk. We have no part in the unlock.", "", "VIN:");
   return lines.join("\n");
 }
