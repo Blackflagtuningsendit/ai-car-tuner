@@ -1,0 +1,7 @@
+[
+  { "pid": "0C", "name": "Engine rpm", "bytes": 2, "scale": [1, 4], "offset": 0, "unit": "rpm", "min": 0, "max": 16383.75, "priority": 1, "src": "SAE J1979" },
+  { "pid": "0D", "name": "Vehicle speed", "bytes": 1, "scale": [1, 1], "offset": 0, "unit": "km/h", "min": 0, "max": 255, "priority": 2, "src": "SAE J1979" },
+  { "pid": "05", "name": "Coolant temperature", "bytes": 1, "scale": [1, 1], "offset": -40, "unit": "C", "min": -40, "max": 215, "priority": 3, "src": "SAE J1979" },
+  { "pid": "04", "name": "Calculated load", "bytes": 1, "scale": [100, 255], "offset": 0, "unit": "%", "min": 0, "max": 100, "priority": 4, "src": "SAE J1979" },
+  { "pid": "11", "name": "Throttle position", "bytes": 1, "scale": [100, 255], "offset": 0, "unit": "%", "min": 0, "max": 100, "priority": 5, "src": "SAE J1979" }
+]

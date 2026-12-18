@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["req", "name", "proto", "src"],
+    "additionalProperties": false,
+    "properties": {
+      "req": { "type": "string", "pattern": "^[0-9A-F]{3,8}$" },
+      "resp": { "type": "string", "pattern": "^[0-9A-F]{3,8}$" },
+      "name": { "type": "string", "maxLength": 60 },
+      "proto": { "enum": ["can11", "can29", "kwp", "iso9141", "j1850vpw", "j1850pwm"] },
+      "ident": { "type": "array", "items": { "type": "string" } },
+      "dtcModes": { "type": "array", "items": { "enum": ["03", "07", "0A"] } },
+      "src": { "type": "string" }
+    }
+  }
+}
