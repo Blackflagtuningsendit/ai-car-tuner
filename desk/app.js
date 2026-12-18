@@ -489,7 +489,7 @@ function render() {
   conn.textContent = obd.connected ? "Adapter" : "Simulator";
   conn.classList.toggle("on", obd.connected);
   const root = document.getElementById("view");
-  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, guide: viewGuide };
+  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, compacts: viewCompacts, guide: viewGuide };
   root.innerHTML = (views[state.view] || viewGarage)(v, compute(v));
   bind(root);
   if (state.view === "curves") drawCurves();
@@ -572,6 +572,10 @@ const actions = {
     state.activeId = el.value;
     save();
     render();
+  },
+  emailCompact() {
+    const v = active();
+    window.location.href = "mailto:scott@blackflagtuning.com?subject=" + encodeURIComponent("Compacts — " + v.name) + "&body=" + encodeURIComponent(compactEmailBody(v));
   },
   emailUnlock() {
     const v = active();
@@ -1368,6 +1372,10 @@ function famLine(v) {
   return "Family: " + fam.family + "\nRead: " + fam.read + "\n" + readNote(fam);
 }
 
+function viewCompacts(v) {
+  return renderCompactPage(v);
+}
+
 function viewUnlocks(v) {
   const u = unlockFor(v);
   const fam = americanFamily(v);
@@ -1397,7 +1405,7 @@ function viewGuide(v) {
     <li>Log knock, fuel trims, IAT, and a wideband on the same pull.</li>
     <li>Change one thing, log again, and keep the stock file.</li>
   </ol>
-  <p>This app does not flash the controller and never programs an immobilizer.</p></div>
+  <p>This app does not flash the controller and never programs an immobilizer. Sport compacts are a separate line. American trucks stay on Unlocks.</p></div>
   <div class="card" style="margin-top:12px"><h2>Legal</h2>
   <p>In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.</p></div>
   <div class="card" style="margin-top:12px"><h2>Picking a shop</h2>
