@@ -103,7 +103,7 @@ function renderToolMatrix() {
     return `<tr><td>${row.job}</td><td>${tools}${tail}</td></tr>`;
   }).join("");
   return `<h2>Tool matrix</h2>
-  <p class="sub">Honest version. Each name links to that tool. Using one to unlock is their job, and it is at their own risk. We write the tune for the tool. We do not run the unlock. See <a href="../UNLOCKING.md">UNLOCKING.md</a>.</p>
+  <p class="sub">Honest version. Each name links to that tool. Using one to unlock is their job. If they fuck it up, that is on them. We have no liability. We write the tune for the tool. We do not run the unlock. The tune steps are not in <a href="../unlock-yourself.html">Unlock it yourself</a>. Longer notes: <a href="../UNLOCKING.md">UNLOCKING.md</a>.</p>
   <div class="matrix-wrap"><table class="matrix">
     <thead><tr><th>Job</th><th>Tool</th></tr></thead>
     <tbody>${rows}</tbody>
