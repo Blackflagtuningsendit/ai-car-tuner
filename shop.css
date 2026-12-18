@@ -90,7 +90,7 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .pack { margin: 0; color: var(--muted); font-size: 14px; }
 .prices-3 { grid-template-columns: repeat(3, 1fr); }
-#tuners, #partners { margin-top: 40px; }
+#unlocks, #tuners, #partners { margin-top: 40px; }
 #tuners .prices, #partners .prices { margin-top: 12px; }
 .dir-cats {
   display: grid;

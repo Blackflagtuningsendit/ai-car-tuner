@@ -87,6 +87,7 @@ function blankVehicle(p) {
     miles: p.miles,
     oilAt: p.oilAt,
     goal: p.goal,
+    group: p.group || "",
     mods: []
   };
 }
@@ -488,7 +489,7 @@ function render() {
   conn.textContent = obd.connected ? "Adapter" : "Simulator";
   conn.classList.toggle("on", obd.connected);
   const root = document.getElementById("view");
-  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, guide: viewGuide };
+  const views = { garage: viewGarage, live: viewLive, perf: viewPerf, curves: viewCurves, mods: viewMods, tune: viewTune, dream: viewDream, math: viewMath, diag: viewDiag, log: viewLog, builds: viewBuilds, unlocks: viewUnlocks, guide: viewGuide };
   root.innerHTML = (views[state.view] || viewGarage)(v, compute(v));
   bind(root);
   if (state.view === "curves") drawCurves();
@@ -571,6 +572,21 @@ const actions = {
     state.activeId = el.value;
     save();
     render();
+  },
+  emailUnlock() {
+    const v = active();
+    const u = unlockFor(v);
+    const spec = engineOf(v);
+    const body = [
+      "Vehicle: " + v.name,
+      "Year: " + (v.year || ""),
+      "Engine: " + (spec.name || v.engine),
+      "Path: " + u.title,
+      "Tool: " + u.tool,
+      "",
+      "VIN:"
+    ].join("\n");
+    window.location.href = "mailto:scott@blackflagtuning.com?subject=" + encodeURIComponent("Unlock — " + v.name) + "&body=" + encodeURIComponent(body);
   },
   deleteVehicle() {
     if (state.vehicles.length < 2) { toast("Keep at least one vehicle"); return; }
@@ -1342,6 +1358,19 @@ function viewBuilds(v, spec) {
   <label class="field" style="margin-top:8px">Notes<textarea name="note" placeholder="Fuel, boost, what the log showed"></textarea></label>
   <button class="primary" type="button" data-act="addPost" style="margin-top:8px">Save build</button></form>
   <div class="list" style="margin-top:12px">${posts}</div>`;
+}
+
+function viewUnlocks(v) {
+  const u = unlockFor(v);
+  const steps = u.steps.map((s) => `<li>${esc(s)}</li>`).join("");
+  return `<h1>Unlocks</h1>
+  <p class="sub">For ${esc(v.name)}. The desk does not unlock the controller. This is the licensed path for this vehicle.</p>
+  <div class="card"><h2>${esc(u.title)}</h2>
+  <p>${esc(u.summary)}</p>
+  <p><b>Tool.</b> ${esc(u.tool)}</p>
+  <ol>${steps}</ol>
+  <button class="primary" type="button" data-act="emailUnlock">Email this unlock</button></div>
+  <p class="muted">Credits and map licenses are bought from the tool vendor. We do not resell their definitions. If the editor refuses the write and asks for a security unlock, stop — that is the bench path, quoted before the module comes off. Keys and immobilizers stay a locksmith job.</p>`;
 }
 
 function viewGuide(v) {

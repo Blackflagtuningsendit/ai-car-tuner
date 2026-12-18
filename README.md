@@ -6,6 +6,7 @@ Menu on the homepage:
 
 - Desk — $50
 - Log review — $175
+- Unlocks — credits, bench, or map license, quoted from the VIN. The desk picks the path for the active vehicle. Credits and licenses are bought from the tool vendor.
 - Street file — $495
 - Send It — $795
 - Extra revision — $125
