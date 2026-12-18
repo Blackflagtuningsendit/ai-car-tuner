@@ -1,0 +1,4 @@
+[
+  { "req": "7E0", "resp": "7E8", "name": "Engine", "proto": "can11", "dtcModes": ["03", "07", "0A"], "src": "SAE J1979" },
+  { "req": "7E1", "resp": "7E9", "name": "Transmission", "proto": "can11", "dtcModes": ["03", "07", "0A"], "src": "SAE J1979" }
+]
