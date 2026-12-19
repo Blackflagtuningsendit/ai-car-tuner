@@ -14,5 +14,5 @@ export async function onRequestOptions() {
 }
 
 export async function onRequestPost() {
-  return json({ error: "Billing changes are not opened from this page." }, 403);
+  return json({ error: "Sign in to open billing. A typed email is not enough." }, 401);
 }
