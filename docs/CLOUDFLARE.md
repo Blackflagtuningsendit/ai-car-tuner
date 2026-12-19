@@ -7,7 +7,7 @@ Replaces GitHub Pages. Static shop + desk, plus `/api/checkout` and `/api/portal
 | Path | Role |
 |---|---|
 | `functions/api/checkout.js` | Creates Stripe Checkout sessions from `lookup_key` |
-| `functions/api/portal.js` | Customer portal by email |
+| `functions/api/portal.js` | Billing portal is off. A typed email does not open a customer account |
 | `payments.js` | Buy buttons → `POST /api/checkout` |
 | `wrangler.toml` | Pages project name `blackflagtuning` |
 | `_routes.json` | Functions only on `/api/*` |
