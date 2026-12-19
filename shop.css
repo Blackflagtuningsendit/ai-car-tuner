@@ -125,6 +125,7 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .dir-cats .card { gap: 6px; }
 .dir-cats b { font-size: 15px; }
 .dir-cats span { color: var(--muted); font-size: 13px; }
+[hidden] { display: none !important; }
 .card {
   background: var(--panel);
   border: 1px solid var(--line);

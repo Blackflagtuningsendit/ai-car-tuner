@@ -1,6 +1,7 @@
 .cf-out/
 .wrangler/
 node_modules/
+.pglite/
 amplify.yml
 android/.gradle/
 android/build/
