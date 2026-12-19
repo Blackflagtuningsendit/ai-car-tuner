@@ -13,3 +13,7 @@ Knuckle hole spacing is not published for the non-SRT knuckle. It is not the Ram
 Stud holes are not in the blank.
 
 This run has no knuckle spacing. The plate has no holes.
+Rear plates: round single (stock clock) and dual 3/9 replace the stock rear adapter.
+Radial distance follows rotor OD against stock_rotor_od_mm.
+Measure rear.knuckle_spacing_mm on the stock rear adapter. It is not the front spacing.
+
