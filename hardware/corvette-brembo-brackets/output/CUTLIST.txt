@@ -1,0 +1,14 @@
+CUT LIST  CORVETTE-C7  REV A
+
+2014-2019 Corvette C7, Z51 or Z06 brakes on a base Stingray
+
+Hub template: 460 mm OD, 3 mm aluminum,
+5 x 120.65 mm, template bore 71.80 mm
+over hub 70.30 mm.
+
+No steel adapter plate is in this package.
+Best bolt-on: the Z51 caliper and the 345 mm rotor. It is the same 4-piston Brembo as the base car, with longer ears for the larger rotor. Those ears are the adapter. The caliper bolts to the base spindle. No steel plate. Rears on the base and Z51 cars are both about 338 mm. The Z06 6-piston is a different caliper. It is not a published bolt-on for the base spindle, and its ear spacing is not in this file, so that plate is not cut. Carbon-ceramic rotors are a different hat.
+
+Do not put a steel plate under a Z51 caliper. The longer ears are already the spacer.
+A Jeep 5 x 127 rotor does not bolt to this hub.
+
