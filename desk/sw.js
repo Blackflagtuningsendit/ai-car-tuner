@@ -1,4 +1,4 @@
-const CACHE = "tuner-v15";
+const CACHE = "tuner-v16";
 const ASSETS = ["./index.html", "./styles.css", "./app.js", "./data.js", "./platforms.js", "./parts.js", "./unlocks.js", "./compacts.js", "./scan.js", "./isotp.js", "./packs/gm.json", "./physics.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -18,7 +18,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   event.respondWith(
     fetch(req).then((res) => {
-      if (res.ok) {
+      if (res.ok && !res.redirected) {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(req, copy));
       }

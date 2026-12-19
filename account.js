@@ -8,15 +8,30 @@
     status.textContent = message || "";
   }
 
+  function nextPath() {
+    var next = new URLSearchParams(location.search).get("next") || "";
+    if (next.charAt(0) !== "/" || next.charAt(1) === "/" || next.indexOf("\\") !== -1) return "";
+    if (next.indexOf("/account.html") === 0) return "";
+    return next;
+  }
+
   function paint(account) {
+    var title = document.getElementById("account-title");
+    var lede = document.getElementById("account-lede");
     if (!account) {
       signedOut.hidden = false;
       signedIn.hidden = true;
+      title.textContent = "Create a free account to use the shop.";
+      lede.textContent = "The shop, the desk, the parts catalog, and the forum stay closed until you sign in. Use a username or your email. The password needs at least 12 characters, with an uppercase letter, a lowercase letter, a number, and a symbol.";
       return;
     }
     signedOut.hidden = true;
     signedIn.hidden = false;
+    title.textContent = "You are signed in.";
+    lede.textContent = "The shop, the desk, and the forum are open on this account.";
     who.textContent = account.login + " · " + account.email;
+    var next = nextPath();
+    if (next) window.location.replace(next);
   }
 
   async function post(path, body) {
@@ -77,6 +92,14 @@
 
   document.getElementById("logout").addEventListener("click", async function () {
     await post("/api/logout", {});
+    if (navigator.serviceWorker) {
+      var regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+    }
+    if (window.caches) {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (key) { return caches.delete(key); }));
+    }
     paint(null);
     show("Signed out.");
   });
