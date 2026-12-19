@@ -23,7 +23,12 @@
     <a href="./">Home</a>
     <a href="parts/">Parts</a>
     <a href="#prices">Prices</a>
+    <a href="#dreamers">Dreamers</a>
+    <a href="#gauges">Gauges</a>
+    <a href="desk/#diag">Diagnostics</a>
+    <a href="tools.html">Tools</a>
     <a href="#unlocks">Unlocks</a>
+    <a href="unlock-yourself.html">Unlock yourself</a>
     <a href="#compacts">Compacts</a>
     <a href="#tuners">Tuners</a>
     <a href="#partners">Partners</a>
@@ -31,7 +36,6 @@
     <a href="#legal">Legal</a>
     <a href="phone/">App</a>
     <a href="diy.html">DIY scan</a>
-    <a href="unlock-yourself.html">Unlock yourself</a>
     <a class="btn" href="desk/">Open the desk</a>
   </nav>
 </header>
@@ -42,6 +46,7 @@
     <p class="lede">Black Flag writes street calibrations for cars and trucks, gas and diesel, then checks the result against your pull. The garage desk is $50 and runs in the browser.</p>
     <div class="actions">
       <a class="btn" href="desk/">Open the desk</a>
+      <a class="ghost" href="desk/#diag">Car diagnostic</a>
       <a class="ghost" href="parts/">Browse parts</a>
       <a class="ghost" href="#prices">See the menu</a>
       <a class="ghost" href="phone/">Phone app</a>
@@ -51,6 +56,47 @@
     <div><b>Stock file first</b><span>Saved before anything is changed.</span></div>
     <div><b>Wideband and knock</b><span>A revision needs both on the same pull.</span></div>
     <div><b>Emissions stay</b><span>No delete files. Catalysts, DPF, and SCR stay on.</span></div>
+  </section>
+  <section id="dreamers">
+    <h2>Dreamers</h2>
+    <p class="sub">Spend a budget on parts that fit the car, then see the estimated power and the shopping list. Emissions equipment stays on the list.</p>
+    <div class="desk-links">
+      <a class="card" href="desk/#dream"><b>Dreamers</b><span>Budget, goal, and a full parts list for the car in the garage.</span></a>
+      <a class="card" href="desk/#mods"><b>Mods</b><span>Heads, cam, intake, and the rest, priced before you buy.</span></a>
+      <a class="card" href="desk/#builds"><b>Build book</b><span>Saved builds, including the example weekend GT.</span></a>
+    </div>
+  </section>
+  <section id="gauges">
+    <h2>Dyno gauges</h2>
+    <p class="sub">Live rpm, speed, boost, and AFR. The desk runs a simulator, or an adapter on the car. The AFR needle is the tune-sheet target, not a wideband reading.</p>
+    <div class="gauge-row" aria-hidden="true">
+      <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#ff2d2d" stroke-width="8" stroke-linecap="round" stroke-dasharray="120 300" transform="rotate(140 60 64)"/></svg><b>3,200</b><span>rpm</span></div>
+      <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#7fd0ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="70 300" transform="rotate(140 60 64)"/></svg><b>62</b><span>mph</span></div>
+      <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#ffb020" stroke-width="8" stroke-linecap="round" stroke-dasharray="90 300" transform="rotate(140 60 64)"/></svg><b>8.4</b><span>psi</span></div>
+      <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#3ddc97" stroke-width="8" stroke-linecap="round" stroke-dasharray="100 300" transform="rotate(140 60 64)"/></svg><b>12.8</b><span>afr</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="desk/#live">Open the gauges</a>
+      <a class="ghost" href="desk/#perf">Performance</a>
+      <a class="ghost" href="desk/#curves">Power curves</a>
+    </div>
+  </section>
+  <section id="diagnostic">
+    <h2>Car diagnostic</h2>
+    <p class="sub">Read the car. Stored, pending, and permanent codes, plus a plain-language index. The scan is read-only.</p>
+    <div class="desk-links">
+      <a class="card" href="desk/#diag"><b>Diagnostics</b><span>Common powertrain codes, and Mode 03 when an adapter is connected.</span></a>
+      <a class="card" href="desk/#scan"><b>Scan</b><span>Generic OBD scan from the desk.</span></a>
+      <a class="card" href="diy.html"><b>DIY scan</b><span>The steps to read your own car.</span></a>
+    </div>
+  </section>
+  <section id="tools">
+    <h2>Tools by make</h2>
+    <p class="sub">Which tool covers which make. You own the tool. We write the file for it.</p>
+    <div class="actions">
+      <a class="btn" href="tools.html">See the tools</a>
+      <a class="ghost" href="unlock-yourself.html">Unlock your ECM</a>
+    </div>
   </section>
   <section id="prices">
     <h2>Menu</h2>
@@ -400,7 +446,7 @@
 </main>
 <footer>
   <div>Black Flag Tuning · blackflagtuning.com</div>
-  <div><a href="#legal">Legal</a></div>
+  <div><a href="tools.html">Tools</a> · <a href="unlock-yourself.html">Unlock yourself</a> · <a href="desk/#diag">Diagnostics</a> · <a href="#legal">Legal</a></div>
 </footer>
 <script>
 document.addEventListener("click", function (ev) {

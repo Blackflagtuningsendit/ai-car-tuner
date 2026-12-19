@@ -1,4 +1,4 @@
-const CACHE = "tuner-v14";
+const CACHE = "tuner-v15";
 const ASSETS = ["./index.html", "./styles.css", "./app.js", "./data.js", "./platforms.js", "./parts.js", "./unlocks.js", "./compacts.js", "./scan.js", "./isotp.js", "./packs/gm.json", "./physics.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

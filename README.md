@@ -2,6 +2,8 @@
 
 Shop page for [blackflagtuning.com](https://blackflagtuning.com). Calibrations cover cars and trucks. The garage desk lives in `desk/`.
 
+The homepage also links Dreamers, the dyno gauges, car diagnostics, [tools.html](tools.html) for which tool covers which make, and [unlock-yourself.html](unlock-yourself.html) for unlocking a controller.
+
 Menu on the homepage:
 
 - Desk — $50
