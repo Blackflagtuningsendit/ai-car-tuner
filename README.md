@@ -20,6 +20,6 @@ Menu on the homepage:
 
 Partner outreach copy, lead sheet, and Mopar notes live in `outreach/`.
 
-Hosting target: **Cloudflare Pages** (see `docs/CLOUDFLARE.md`). Pay buttons call `/api/checkout` with the **same Stripe account as yournightpages.com** (`STRIPE_SECRET_KEY` on the Pages project).
+Hosting target: **Cloudflare Pages** (see `docs/CLOUDFLARE.md`). Pay buttons call `/api/checkout` with the **same Stripe account as yournightpages.com** (`STRIPE_SECRET_KEY` on the Pages project). A matching test code in `GOD_CODE` grants the menu item and charges nothing.
 
 The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file.

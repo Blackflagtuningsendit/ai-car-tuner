@@ -34,8 +34,28 @@ export async function onRequestOptions() {
   return json({});
 }
 
+function sameCode(left, right) {
+  if (!left || !right || left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
+}
+
 export async function onRequestPost({ request, env }) {
   try {
+    const body = await request.json().catch(() => ({}));
+    const key = String(body.lookup_key || body.plan || "").trim();
+    const plan = PLANS[key];
+    if (!plan) return json({ error: "Unknown plan" }, 400);
+
+    const testCode = String(body.test_code || "").trim();
+    if (testCode) {
+      const expected = String(env.GOD_CODE || "").trim();
+      if (!expected) return json({ error: "Test buys are off until GOD_CODE is saved." }, 503);
+      if (!sameCode(testCode, expected)) return json({ error: "That test code did not match." }, 401);
+      return json({ granted: true, plan: plan.name, charged: false });
+    }
+
     const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
     if (!stripeKey) {
       return json({ error: "Stripe is not configured yet. Set STRIPE_SECRET_KEY on this Pages project." }, 500);
@@ -45,11 +65,6 @@ export async function onRequestPost({ request, env }) {
         error: "Wrong key type. Use the Stripe Secret key (sk_live_… / sk_test_…), same value as yournightpages STRIPE_SECRET_KEY — not a Cloudflare token or publishable pk_ key."
       }, 500);
     }
-
-    const body = await request.json().catch(() => ({}));
-    const key = String(body.lookup_key || body.plan || "").trim();
-    const plan = PLANS[key];
-    if (!plan) return json({ error: "Unknown plan" }, 400);
 
     const origin = new URL(request.url).origin;
     const success = body.success_url || `${origin}/?paid=1`;
