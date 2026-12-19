@@ -26,13 +26,20 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
   padding: 22px 0;
 }
-.mark { display: flex; gap: 12px; align-items: center; text-decoration: none; }
-.flag { width: 8px; height: 36px; background: var(--red); }
-.mark b { display: block; letter-spacing: 0.16em; font-size: 14px; }
-.mark span { color: var(--muted); letter-spacing: 0.12em; font-size: 11px; text-transform: uppercase; }
-nav { display: flex; gap: 18px; align-items: center; }
+.mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.flag {
+  width: 10px;
+  height: 64px;
+  flex: 0 0 auto;
+  background: var(--red);
+}
+.mark b { display: block; letter-spacing: 0.08em; font-size: clamp(32px, 5vw, 52px); line-height: 0.9; font-weight: 800; }
+.mark span { color: var(--muted); letter-spacing: 0.14em; font-size: 14px; text-transform: uppercase; }
+nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
 nav a.btn, a.btn, button.btn {
   background: var(--red);
@@ -91,7 +98,16 @@ h2 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
 .pack { margin: 0; color: var(--muted); font-size: 14px; }
 .prices-3 { grid-template-columns: repeat(3, 1fr); }
 .prices-2 { grid-template-columns: repeat(2, 1fr); }
-#unlocks, #compacts, #tuners, #partners { margin-top: 40px; }
+#prices, #unlocks, #compacts, #tuners, #partners, #dreamers, #gauges, #diagnostic, #tools { margin-top: 40px; }
+.desk-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.desk-links .card { text-decoration: none; }
+.desk-links b { font-size: 20px; }
+.desk-links span { color: var(--muted); font-size: 14px; }
+.gauge-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.gauge-face { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.gauge-face svg { width: 100%; height: auto; }
+.gauge-face b { display: block; font-size: 28px; letter-spacing: -0.04em; }
+.gauge-face span { color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 #unlocks .pack a, #unlocks .matrix a, #unlocks > p a, #compacts .pack a, #compacts .matrix a, #compacts > p a, #ask ol a { color: var(--amber); }
 #unlocks > ul, #compacts > ul { margin: 8px 0 16px; padding-left: 18px; color: var(--muted); }
 #unlocks > ul b, #compacts > ul b { color: var(--text); }
@@ -150,10 +166,11 @@ textarea { min-height: 90px; }
 footer { color: var(--muted); padding: 28px 0 40px; font-size: 13px; border-top: 1px solid var(--line); margin-top: 36px; }
 footer a { color: inherit; }
 @media (max-width: 900px) {
-  .prices, .prices-3, .prices-2, .strip, .split, .dir-cats { grid-template-columns: 1fr 1fr; }
+  .prices, .prices-3, .prices-2, .strip, .split, .dir-cats, .desk-links, .gauge-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .prices, .prices-3, .prices-2, .strip, .split, .dir-cats { grid-template-columns: 1fr; }
+  .prices, .prices-3, .prices-2, .strip, .split, .dir-cats, .desk-links, .gauge-row { grid-template-columns: 1fr; }
+  .flag { width: 10px; height: 56px; }
   header { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
   nav {
     width: 100%;

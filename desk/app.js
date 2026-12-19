@@ -476,8 +476,14 @@ function gauge(arcId, valueId, label, color) {
   </svg><div class="num" id="${valueId}">—</div><div class="unit">${label}</div></div>`;
 }
 
+const DESK_VIEWS = { garage: 1, live: 1, perf: 1, curves: 1, mods: 1, tune: 1, dream: 1, math: 1, diag: 1, scan: 1, log: 1, builds: 1, unlocks: 1, compacts: 1, guide: 1 };
+function viewFromHash() {
+  const id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  return DESK_VIEWS[id] ? id : "";
+}
 function go(view) {
   state.view = view;
+  if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
   save();
   render();
 }
@@ -1177,7 +1183,7 @@ function viewDream(v) {
     <button class="primary" type="button" data-act="applyDream" style="margin:12px 0">Put these parts on ${esc(v.name)}</button>
     <div class="card" style="margin:12px 0"><h2>Full parts list</h2><p class="muted" style="margin:0 0 8px">Brand options for ${esc(v.name)}. Opens Summit / vendor search with the engine in the query.</p>${lists}</div>`;
   }
-  return `<h1>Dream build</h1><p class="sub">Spends the budget on parts that fit ${esc(engineOf(v).name)}, then builds a full shopping list with manufacturers and street prices. Emissions equipment stays on the list.</p>
+  return `<h1>Dreamers</h1><p class="sub">Spends the budget on parts that fit ${esc(engineOf(v).name)}, then builds a full shopping list with manufacturers and street prices. Emissions equipment stays on the list.</p>
   <div class="row" style="margin:0 0 12px">${catalogLink(v)}</div>
   <form class="card noprint"><div class="grid g2">
     <label class="field">Budget, USD<input name="budget" type="number" min="0" step="100" value="${budget}"></label>
@@ -1663,6 +1669,11 @@ document.getElementById("connect").addEventListener("click", connectAdapter);
 
 load();
 state.source = "sim";
+if (viewFromHash()) state.view = viewFromHash();
+window.addEventListener("hashchange", () => {
+  const view = viewFromHash();
+  if (view && view !== state.view) go(view);
+});
 render();
 requestAnimationFrame(tick);
 
