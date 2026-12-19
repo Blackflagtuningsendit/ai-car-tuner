@@ -16,11 +16,18 @@ import {
   readCookie,
   sessionCookie,
 } from "./lib/accounts.mjs";
+import { createReply, createThread, getThread, listThreads } from "./lib/forum.mjs";
 import { onRequestPost as checkoutPost, onRequestOptions as checkoutOptions } from "./functions/api/checkout.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT || 8780);
 const host = process.env.HOST || "0.0.0.0";
+const publicFiles = new Set([
+  join(root, "account.html"),
+  join(root, "account.js"),
+  join(root, "shop.css"),
+  join(root, "desk/icon.svg"),
+]);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -55,6 +62,22 @@ async function currentAccount(req) {
   return accountForToken(readCookie(req.headers.cookie, "bf_session"));
 }
 
+function loginLocation(req) {
+  const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
+  const next = `${url.pathname}${url.search}`;
+  return `/account.html?next=${encodeURIComponent(next)}`;
+}
+
+function sendLogin(req, res, file) {
+  if (file.endsWith(".html") || req.headers["sec-fetch-dest"] === "document") {
+    res.writeHead(302, { location: loginLocation(req), "cache-control": "no-store" });
+    res.end();
+    return;
+  }
+  res.writeHead(401, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
+  res.end("Sign in first.");
+}
+
 async function stripePortal(email, origin) {
   const stripeKey = process.env.STRIPE_SECRET_KEY || "";
   if (!stripeKey) return { error: "Stripe is not configured yet.", status: 500 };
@@ -81,9 +104,22 @@ async function stripePortal(email, origin) {
   return { url: data.url, status: 200 };
 }
 
+async function requireAccount(req, res) {
+  const account = await currentAccount(req);
+  if (!account) {
+    send(res, 401, { error: "Create a free account to use the shop." });
+    return null;
+  }
+  return account;
+}
+
 async function handleApi(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "127.0.0.1"}`);
   if (url.pathname === "/api/checkout") {
+    if (req.method !== "OPTIONS") {
+      const account = await requireAccount(req, res);
+      if (!account) return;
+    }
     const request = await toRequest(req);
     const handler = req.method === "OPTIONS" ? checkoutOptions : checkoutPost;
     const response = await handler({ request, env: process.env });
@@ -133,6 +169,30 @@ async function handleApi(req, res) {
     const result = await stripePortal(account.email, origin);
     return send(res, result.status, result.url ? { url: result.url } : { error: result.error });
   }
+  if (url.pathname === "/api/forum" || url.pathname.startsWith("/api/forum/")) {
+    const account = await requireAccount(req, res);
+    if (!account) return;
+    if (req.method === "GET" && url.pathname === "/api/forum") {
+      return send(res, 200, { threads: await listThreads(url.searchParams.get("kind") || "") });
+    }
+    if (req.method === "POST" && url.pathname === "/api/forum") {
+      const created = await createThread(account.id, await readJson(req));
+      if (created.error) return send(res, 400, { error: created.error });
+      return send(res, 200, created);
+    }
+    const match = url.pathname.match(/^\/api\/forum\/([a-f0-9]+)(?:\/(replies))?$/);
+    if (!match) return send(res, 404, { error: "Not found" });
+    if (req.method === "GET" && !match[2]) {
+      const thread = await getThread(match[1]);
+      if (!thread) return send(res, 404, { error: "That post is gone." });
+      return send(res, 200, thread);
+    }
+    if (req.method === "POST" && match[2] === "replies") {
+      const updated = await createReply(account.id, match[1], await readJson(req));
+      if (updated.error) return send(res, updated.status || 400, { error: updated.error });
+      return send(res, 200, updated);
+    }
+  }
   send(res, 404, { error: "Not found" });
 }
 
@@ -173,6 +233,13 @@ createServer(async (req, res) => {
       res.writeHead(404, { "content-type": "text/plain" });
       res.end("not found");
       return;
+    }
+    if (!publicFiles.has(file)) {
+      const account = await currentAccount(req);
+      if (!account) {
+        sendLogin(req, res, file);
+        return;
+      }
     }
     res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
     createReadStream(file).pipe(res);

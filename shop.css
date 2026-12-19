@@ -51,12 +51,33 @@ nav a.btn, a.btn, button.btn {
   font-weight: 700;
   cursor: pointer;
 }
-a.ghost {
+a.ghost, button.ghost {
+  background: transparent;
+  color: var(--text);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 14px;
   text-decoration: none;
+  font: inherit;
+  cursor: pointer;
 }
+.forum-filters { margin: 18px 0; }
+.forum-threads { display: grid; gap: 12px; margin-top: 18px; }
+.forum-kind { color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.forum-open {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: inherit;
+}
+.forum-body { white-space: pre-wrap; margin: 0; }
+#new-thread, #forum-thread, #new-reply { margin-top: 18px; }
 /* Street file "Pay $495" is the pay control: filled brand red.
    Any data-pay / data-buy button picks this up, including ones still marked ghost.
    Inline price links in .note are not buttons and are left alone. */
