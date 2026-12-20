@@ -63,8 +63,8 @@ header {
 }
 .mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
 .flag {
-  width: clamp(64px, 8vw, 92px);
-  height: clamp(64px, 8vw, 92px);
+  width: clamp(88px, 11vw, 128px);
+  height: clamp(58px, 7.4vw, 86px);
   flex: 0 0 auto;
   background: url("desk/logo.svg") center / contain no-repeat;
 }
@@ -130,7 +130,7 @@ main:has(.hero) { padding-top: 0; }
   gap: clamp(1rem, 3vw, 2rem);
   margin-bottom: 1.8rem;
 }
-.hero-flag { width: clamp(120px, 22vw, 220px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 12px 28px rgba(200, 16, 46, .35)); }
+.hero-flag { width: clamp(160px, 28vw, 280px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 12px 28px rgba(200, 16, 46, .35)); }
 .wordmark {
   margin: 0;
   font-size: clamp(2.6rem, 8vw, 5.6rem);
@@ -331,7 +331,7 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 640px) {
   .prices, .prices-3, .prices-2, .strip, .split, .dir-cats, .desk-links, .gauge-row { grid-template-columns: 1fr; }
   .hero-brand { align-items: flex-start; flex-wrap: wrap; }
-  .flag { width: 64px; height: 64px; }
+  .flag { width: 84px; height: 56px; }
   .maker-script { font-size: 1.7rem; }
   header { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
   nav {
