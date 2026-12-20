@@ -4,3 +4,8 @@ pages_build_output_dir = "."
 
 # Secrets (set in dashboard or: npx wrangler pages secret put STRIPE_SECRET_KEY)
 # STRIPE_SECRET_KEY = sk_live_...   # same key as yournightpages.com
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blackflag-shop"
+database_id = "4360c057-c18e-4574-b369-d3ab8410b128"

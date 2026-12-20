@@ -69,6 +69,12 @@ function sameCode(left, right) {
 
 export async function onRequestPost({ request, env }) {
   try {
+    if (env.DB) {
+      const { accountFromRequest, ensureSchema } = await import("../_lib/shop.js");
+      await ensureSchema(env.DB);
+      const account = await accountFromRequest(request, env.DB);
+      if (!account) return json({ error: "Create a free account to use the shop." }, 401);
+    }
     const body = await request.json().catch(() => ({}));
     const key = String(body.lookup_key || body.plan || "").trim();
     const plan = PLANS[key];
@@ -81,6 +87,7 @@ export async function onRequestPost({ request, env }) {
       if (!sameCode(testCode, expected)) return json({ error: "That test code did not match." }, 401);
       return json({ granted: true, plan: plan.name, charged: false });
     }
+
 
     const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
     const originForErrors = new URL(request.url).origin;

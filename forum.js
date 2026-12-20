@@ -27,7 +27,7 @@
     var data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
     if (res.status === 401) {
-      window.location.href = "/account.html?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
+      window.location.href = "/account?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
       throw new Error("Sign in first.");
     }
     if (!res.ok) throw new Error(data.error || "That did not work.");

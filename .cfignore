@@ -1,0 +1,6 @@
+.git
+.pglite
+.wrangler
+.cf-out
+node_modules
+*.swift

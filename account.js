@@ -11,7 +11,7 @@
   function nextPath() {
     var next = new URLSearchParams(location.search).get("next") || "";
     if (next.charAt(0) !== "/" || next.charAt(1) === "/" || next.indexOf("\\") !== -1) return "";
-    if (next.indexOf("/account.html") === 0) return "";
+    if (next === "/account" || next.indexOf("/account.html") === 0 || next.indexOf("/account?") === 0) return "";
     return next;
   }
 
