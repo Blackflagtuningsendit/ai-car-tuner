@@ -27,6 +27,9 @@ const publicFiles = new Set([
   join(root, "account.js"),
   join(root, "shop.css"),
   join(root, "desk/icon.svg"),
+  join(root, "desk/logo.svg"),
+  join(root, "desk/blue-eye-wolf.png"),
+  join(root, "desk/fonts/GreatVibes-Regular.ttf"),
 ]);
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -35,6 +38,7 @@ const types = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".ttf": "font/ttf",
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".md": "text/plain; charset=utf-8",

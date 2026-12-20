@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Black Flag Tuning pirate flag with crossed wrenches">
+  <rect width="160" height="160" rx="8" fill="#0a0a0b"/>
+  <rect x="18" y="14" width="6" height="132" rx="2" fill="#c8102e"/>
+  <path fill="#111114" stroke="#ececed" stroke-width="3" d="M28 28h108c-6 10-6 18 0 28-6 10-6 18 0 28-6 10-6 18 0 28H28V28z"/>
+  <g fill="none" stroke="#ececed" stroke-width="5.5" stroke-linecap="round">
+    <path d="M50 110 L110 50"/>
+    <path d="M110 110 L50 50"/>
+  </g>
+  <g fill="#ececed">
+    <path d="M42 42c-7 1-11 6-10 12 1 4 4 6 7 7l-4 7 9-3c2 3 5 5 8 4 5-1 8-6 7-11l-6 3-5-4 2-7c-2-5-5-8-8-8z"/>
+    <path d="M118 42c7 1 11 6 10 12-1 4-4 6-7 7l4 7-9-3c-2 3-5 5-8 4-5-1-8-6-7-11l6 3 5-4-2-7c2-5 5-8 8-8z"/>
+    <path d="M42 118c-7-1-11-6-10-12 1-4 4-6 7-7l-4-7 9 3c2-3 5-5 8-4 5 1 8 6 7 11l-6-3-5 4 2 7c-2 5-5 8-8 8z"/>
+    <path d="M118 118c7-1 11-6 10-12-1-4-4-6-7-7l4-7-9 3c-2-3-5-5-8-4-5 1-8 6-7 11l6-3 5 4-2 7c2 5 5 8 8 8z"/>
+  </g>
+  <g fill="#ececed">
+    <ellipse cx="80" cy="62" rx="22" ry="20"/>
+    <path d="M64 74c2 10 8 16 16 16s14-6 16-16c-4 4-10 6-16 6s-12-2-16-6z"/>
+  </g>
+  <g fill="#0a0a0b">
+    <ellipse cx="72" cy="60" rx="5" ry="6"/>
+    <ellipse cx="88" cy="60" rx="5" ry="6"/>
+    <path d="M80 66 l-3 6 h6 z"/>
+    <rect x="72" y="76" width="3" height="6"/>
+    <rect x="78.5" y="76" width="3" height="6"/>
+    <rect x="85" y="76" width="3" height="6"/>
+  </g>
+  <path d="M68 52 l8 4" stroke="#c8102e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M92 52 l-8 4" stroke="#c8102e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
