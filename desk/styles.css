@@ -118,9 +118,10 @@ input[type="range"] { padding: 0; accent-color: var(--red); }
   border: 1px solid transparent;
   font-weight: 700;
 }
-a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
+a { color: inherit; }
+a.ghost { text-decoration: none; display: inline-flex; align-items: center; color: var(--text); }
 .primary { background: var(--red); color: white; }
-.ghost { background: transparent; border-color: var(--line); }
+.ghost { background: transparent; border-color: var(--line); color: var(--text); }
 .danger { background: transparent; border-color: #6a2424; color: #ff8d8d; }
 .primary:disabled, .ghost:disabled { opacity: 0.45; cursor: default; }
 .mods { display: flex; flex-direction: column; gap: 8px; }
