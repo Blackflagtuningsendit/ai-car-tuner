@@ -43,8 +43,8 @@ header {
 main, footer { width: min(1180px, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem))); margin: 0 auto; }
 .mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
 .flag {
-  width: clamp(64px, 8vw, 92px);
-  height: clamp(64px, 8vw, 92px);
+  width: clamp(88px, 11vw, 128px);
+  height: clamp(58px, 7.4vw, 86px);
   flex: 0 0 auto;
   display: block;
   background: url("../desk/logo.svg") center / contain no-repeat;
