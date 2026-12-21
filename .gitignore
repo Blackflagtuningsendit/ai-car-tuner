@@ -1,5 +1,6 @@
 .cf-out/
 .wrangler/
+.dev.vars
 node_modules/
 .pglite/
 amplify.yml
