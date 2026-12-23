@@ -33,6 +33,8 @@ const publicFiles = new Set([
   join(root, "tools.html"),
   join(root, "unlock-yourself.html"),
   join(root, "diy.html"),
+  join(root, "diagnostics.html"),
+  join(root, "diagnostics.js"),
   join(root, "desk/icon.svg"),
   join(root, "desk/icon.png"),
   join(root, "desk/logo.svg"),

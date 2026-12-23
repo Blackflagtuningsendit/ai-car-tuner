@@ -17,6 +17,8 @@ const PUBLIC_PATHS = new Set([
   "/tools.html",
   "/unlock-yourself.html",
   "/diy.html",
+  "/diagnostics.html",
+  "/diagnostics.js",
   "/desk/icon.svg",
   "/desk/icon.png",
   "/desk/logo.svg",

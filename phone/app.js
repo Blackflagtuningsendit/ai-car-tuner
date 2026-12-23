@@ -184,6 +184,7 @@ function viewHome() {
     <div class="stack">
       <button class="btn" type="button" data-tab="menu">See the menu</button>
       <button class="ghost" type="button" data-tab="garage">Open the garage</button>
+      <a class="ghost" href="../diagnostics.html">Car diagnostic</a>
       <a class="ghost" href="https://blackflagtuning.com/desk/">Full desk in the browser</a>
     </div>
     <p class="sub" style="margin-top:16px">The phone does not flash an ECU. Keys and immobilizers are not part of this shop.</p>
