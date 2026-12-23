@@ -23,6 +23,12 @@ struct ContentView: View {
             
             LegalTuningGuideView()
                 .tabItem { Label("Guide", systemImage: "checkmark.shield") }
+
+            ECUUnlockView()
+                .tabItem { Label("Unlock", systemImage: "lock.open") }
+
+            SportCompactView()
+                .tabItem { Label("Compacts", systemImage: "car.fill") }
             
             AdvancedDiagnosticsView()
                 .tabItem { Label("Diag", systemImage: "wrench.and.screwdriver") }
