@@ -63,10 +63,10 @@ header {
 }
 .mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
 .flag {
-  width: clamp(88px, 11vw, 128px);
-  height: clamp(58px, 7.4vw, 86px);
+  width: clamp(96px, 12vw, 140px);
+  height: clamp(55px, 6.8vw, 80px);
   flex: 0 0 auto;
-  background: url("desk/logo.svg") center / contain no-repeat;
+  background: url("desk/logo.png") center / contain no-repeat;
 }
 .mark b { display: block; letter-spacing: .08em; font-size: clamp(42px, 7vw, 76px); line-height: .86; font-weight: 800; }
 .mark span { color: var(--acc); letter-spacing: .28em; font-size: clamp(14px, 2vw, 20px); text-transform: uppercase; font-weight: 700; }
@@ -331,7 +331,7 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 640px) {
   .prices, .prices-3, .prices-2, .strip, .split, .dir-cats, .desk-links, .gauge-row { grid-template-columns: 1fr; }
   .hero-brand { align-items: flex-start; flex-wrap: wrap; }
-  .flag { width: 84px; height: 56px; }
+  .flag { width: 92px; height: 52px; }
   .maker-script { font-size: 1.7rem; }
   header { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
   nav {

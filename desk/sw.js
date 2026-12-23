@@ -1,5 +1,5 @@
-const CACHE = "tuner-v20";
-const ASSETS = ["./index.html", "./styles.css", "./app.js", "./data.js", "./platforms.js", "./parts.js", "./unlocks.js", "./compacts.js", "./scan.js", "./isotp.js", "./packs/gm.json", "./physics.js", "./manifest.json", "./icon.svg", "./logo.svg"];
+const CACHE = "tuner-v21";
+const ASSETS = ["./index.html", "./styles.css", "./app.js", "./data.js", "./platforms.js", "./parts.js", "./unlocks.js", "./compacts.js", "./scan.js", "./isotp.js", "./packs/gm.json", "./physics.js", "./manifest.json", "./icon.svg", "./icon.png", "./logo.svg", "./logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));

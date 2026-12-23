@@ -43,11 +43,11 @@ header {
 main, footer { width: min(1180px, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem))); margin: 0 auto; }
 .mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
 .flag {
-  width: clamp(88px, 11vw, 128px);
-  height: clamp(58px, 7.4vw, 86px);
+  width: clamp(96px, 12vw, 140px);
+  height: clamp(55px, 6.8vw, 80px);
   flex: 0 0 auto;
   display: block;
-  background: url("../desk/logo.svg") center / contain no-repeat;
+  background: url("../desk/logo.png") center / contain no-repeat;
 }
 .mark b { display: block; letter-spacing: 0.08em; font-size: clamp(42px, 7vw, 76px); line-height: 0.86; font-weight: 800; }
 .mark span { color: var(--red); letter-spacing: 0.28em; font-size: clamp(14px, 2vw, 20px); text-transform: uppercase; font-weight: 700; }
