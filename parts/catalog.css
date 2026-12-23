@@ -1,39 +1,56 @@
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../desk/fonts/GreatVibes-Regular.ttf") format("truetype");
+  font-display: swap;
+}
 :root {
-  --bg: #090a0c;
-  --panel: #121418;
-  --panel-2: #191c22;
-  --line: #2a2f38;
-  --text: #f3f5f7;
-  --muted: #9aa3af;
-  --red: #ff2d2d;
-  --amber: #ffb020;
-  --green: #3ddc97;
-  /* Same pay/buy tokens as shop.css. White on --red is 3.71:1; #090a0c is 5.34:1. */
-  --pay-text: #090a0c;
-  --pay-hover: #ff1414;
-  --pay-focus: #f3f5f7;
+  --bg: #0a0a0b;
+  --panel: #101012;
+  --panel-2: #16161a;
+  --line: #1e1e22;
+  --text: #ececed;
+  --muted: #9a9aa2;
+  --red: #c8102e;
+  --amber: #d29922;
+  --green: #3fb950;
+  --pay-text: #fff;
+  --pay-hover: #e6193a;
+  --pay-focus: #ececed;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", "Avenir Next", sans-serif;
+  font-family: var(--sans);
   line-height: 1.45;
 }
 a { color: inherit; }
-header, main, footer { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 0;
+  padding: 10px clamp(1.25rem, 5vw, 4rem);
   gap: 16px;
+  background: rgba(10, 10, 11, .82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
-.mark { display: flex; gap: 12px; align-items: center; text-decoration: none; }
-.flag { width: 8px; height: 36px; background: var(--red); display: block; }
-.mark b { display: block; letter-spacing: 0.16em; font-size: 14px; }
-.mark span { color: var(--muted); letter-spacing: 0.12em; font-size: 11px; text-transform: uppercase; }
+main, footer { width: min(1180px, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem))); margin: 0 auto; }
+.mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.flag {
+  width: clamp(88px, 11vw, 128px);
+  height: clamp(58px, 7.4vw, 86px);
+  flex: 0 0 auto;
+  display: block;
+  background: url("../desk/logo.svg") center / contain no-repeat;
+}
+.mark b { display: block; letter-spacing: 0.08em; font-size: clamp(42px, 7vw, 76px); line-height: 0.86; font-weight: 800; }
+.mark span { color: var(--red); letter-spacing: 0.28em; font-size: clamp(14px, 2vw, 20px); text-transform: uppercase; font-weight: 700; }
 nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
 nav a[aria-current="page"] { color: var(--text); }
@@ -42,13 +59,13 @@ nav a.btn, a.btn {
   color: white;
   text-decoration: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 10px 14px;
   font-weight: 700;
 }
 a.ghost, button.ghost {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 10px 14px;
   text-decoration: none;
   background: transparent;
@@ -94,7 +111,7 @@ input, select {
   background: #0c0e12;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 10px 12px;
   width: 100%;
 }
@@ -124,7 +141,7 @@ a.part {
   gap: 8px;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 3px;
   padding: 14px 16px;
   text-decoration: none;
   min-height: 200px;
@@ -170,7 +187,7 @@ button.more {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 10px 16px;
   cursor: pointer;
 }
@@ -179,7 +196,7 @@ button.more {
   color: var(--muted);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 3px;
   padding: 18px;
 }
 .crumb { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
@@ -195,7 +212,7 @@ h1.part-title { font-size: clamp(30px, 4vw, 46px); }
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 3px;
   padding: 16px;
 }
 .card h2 {
@@ -232,7 +249,7 @@ a.buy {
   color: var(--pay-text);
   text-decoration: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 10px 14px;
   font-weight: 700;
   cursor: pointer;
@@ -286,6 +303,19 @@ footer {
   font-size: 13px;
   border-top: 1px solid var(--line);
   margin-top: 28px;
+}
+.maker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: .8rem 0 0;
+}
+.maker img { width: 36px; height: auto; }
+.maker-script {
+  font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #8fd0ff;
 }
 footer p { margin: 0 0 8px; }
 @media (max-width: 900px) {

@@ -33,8 +33,13 @@ window.BF_PAY_LABELS = {
       var res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
+        credentials: "same-origin",
         body: JSON.stringify({ lookup_key: key, test_code: testCode })
       });
+      if (res.status === 401) {
+        window.location.href = "/account?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
+        return;
+      }
       var data = {};
       try { data = await res.json(); } catch (e) { data = {}; }
       if (res.ok && data.granted) {

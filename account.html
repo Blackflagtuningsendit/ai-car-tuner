@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>Account — Black Flag Tuning</title>
+<meta name="description" content="Create a free Black Flag account to use the shop, the desk, and the forum.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="forum.html">Forum</a>
+    <a href="account.html" aria-current="page">Account</a>
+    <a class="btn" href="desk/">Open the desk</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Your account</p>
+  <h1 id="account-title">Create a free account to use the shop.</h1>
+  <p class="lede" id="account-lede">The shop, the desk, the parts catalog, and the forum stay closed until you sign in. Use a username or your email. The password needs at least 12 characters, with an uppercase letter, a lowercase letter, a number, and a symbol.</p>
+  <p id="account-status" class="note"></p>
+
+  <section id="signed-out" class="split">
+    <form id="signup" class="card">
+      <h2>Create an account</h2>
+      <label>Username or email<input name="login" autocomplete="username" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="Needed if the username is not an email"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required></label>
+      <label>Password again<input name="confirm" type="password" autocomplete="new-password" required></label>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <form id="login" class="card">
+      <h2>Sign in</h2>
+      <label>Username or email<input name="login" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="signed-in" class="card" hidden>
+    <h2>Signed in</h2>
+    <p id="who"></p>
+    <div class="actions">
+      <a class="btn" href="./">Open the shop</a>
+      <a class="ghost" href="forum.html">Open the forum</a>
+      <button class="btn" type="button" id="billing">Open billing</button>
+      <button class="ghost" type="button" id="logout">Sign out</button>
+    </div>
+  </section>
+  <p class="maker">
+    <img src="desk/blue-eye-wolf.png" width="72" height="73" alt="Blue Eye Wolf logo">
+    <span class="maker-script">A blueIWolf Creation</span>
+  </p>
+</main>
+<script src="account.js"></script>
+</body>
+</html>

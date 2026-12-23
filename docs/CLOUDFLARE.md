@@ -7,10 +7,12 @@ Replaces GitHub Pages. Static shop + desk, plus `/api/checkout` and `/api/portal
 | Path | Role |
 |---|---|
 | `functions/api/checkout.js` | Creates Stripe Checkout sessions from `lookup_key` |
-| `functions/api/portal.js` | Customer portal by email |
+| `functions/api/portal.js` | Opens Stripe billing for the signed-in account email |
+| `functions/api/signup.js` and the other account routes | Free accounts, sessions, and the forum |
+| `functions/_middleware.js` | Shop pages stay closed until the visitor signs in |
 | `payments.js` | Buy buttons → `POST /api/checkout` |
-| `wrangler.toml` | Pages project name `blackflagtuning` |
-| `_routes.json` | Functions only on `/api/*` |
+| `wrangler.toml` | Pages project name `blackflagtuning`, D1 binding `DB` |
+| `_routes.json` | Functions run on every path so the sign-in gate can check the session |
 
 ## Deploy (Git → Cloudflare Pages)
 

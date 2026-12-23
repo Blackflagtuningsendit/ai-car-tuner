@@ -69,6 +69,14 @@ function sameCode(left, right) {
 
 export async function onRequestPost({ request, env }) {
   try {
+    let accountEmail = "";
+    if (env.DB) {
+      const { accountFromRequest, ensureSchema } = await import("../_lib/shop.js");
+      await ensureSchema(env.DB);
+      const account = await accountFromRequest(request, env.DB);
+      if (!account) return json({ error: "Create a free account to use the shop." }, 401);
+      accountEmail = account.email || "";
+    }
     const body = await request.json().catch(() => ({}));
     const key = String(body.lookup_key || body.plan || "").trim();
     const plan = PLANS[key];
@@ -81,6 +89,7 @@ export async function onRequestPost({ request, env }) {
       if (!sameCode(testCode, expected)) return json({ error: "That test code did not match." }, 401);
       return json({ granted: true, plan: plan.name, charged: false });
     }
+
 
     const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
     const originForErrors = new URL(request.url).origin;
@@ -103,7 +112,7 @@ export async function onRequestPost({ request, env }) {
     params.set("mode", plan.mode);
     params.set("success_url", success);
     params.set("cancel_url", cancel);
-    params.set("customer_email", body.email || "");
+    params.set("customer_email", accountEmail || body.email || "");
     params.set("billing_address_collection", "auto");
     params.set("allow_promotion_codes", "true");
     // Account has Managed Payments on by default; disable for simple one-time shop checkouts
@@ -118,7 +127,7 @@ export async function onRequestPost({ request, env }) {
     if (body.listing_name) params.set("metadata[listing_name]", String(body.listing_name).slice(0, 200));
 
     // Stripe rejects empty customer_email — drop it if blank
-    if (!body.email) params.delete("customer_email");
+    if (!accountEmail && !body.email) params.delete("customer_email");
 
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",

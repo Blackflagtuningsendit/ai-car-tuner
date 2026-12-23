@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>Forum — Black Flag Tuning</title>
+<meta name="description" content="Post a build or ask a general question. A free account is required.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="forum.html" aria-current="page">Forum</a>
+    <a href="account.html">Account</a>
+    <a class="btn" href="desk/">Open the desk</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Shop talk</p>
+  <h1>Builds and questions.</h1>
+  <p class="lede">Post the car you are building, or ask a general question. You need a free account to read or write here.</p>
+  <p id="forum-status" class="note"></p>
+
+  <section id="forum-list">
+    <div class="actions forum-filters">
+      <button class="ghost" type="button" data-kind="">All</button>
+      <button class="ghost" type="button" data-kind="build">Builds</button>
+      <button class="ghost" type="button" data-kind="question">Questions</button>
+    </div>
+    <form id="new-thread" class="card">
+      <h2>Start a post</h2>
+      <label>Board
+        <select name="kind">
+          <option value="build">Build</option>
+          <option value="question">Question</option>
+        </select>
+      </label>
+      <label>Title<input name="title" maxlength="120" required></label>
+      <label>Post<textarea name="body" maxlength="4000" required></textarea></label>
+      <button class="btn" type="submit">Post it</button>
+    </form>
+    <div id="threads" class="forum-threads"></div>
+  </section>
+
+  <section id="forum-thread" hidden>
+    <p><button class="ghost" type="button" id="back">Back to the forum</button></p>
+    <article id="thread" class="card"></article>
+    <div id="replies" class="forum-threads"></div>
+    <form id="new-reply" class="card">
+      <h2>Reply</h2>
+      <label>Reply<textarea name="body" maxlength="4000" required></textarea></label>
+      <button class="btn" type="submit">Reply</button>
+    </form>
+  </section>
+</main>
+<footer>
+  <div>Black Flag Tuning · blackflagtuning.com<br>John Paul Jones was an American hero. In England, he was a pirate. Send it.
+    <span class="maker maker-foot"><img src="desk/blue-eye-wolf.png" width="36" height="37" alt="Blue Eye Wolf logo"> <span class="maker-script">A blueIWolf Creation</span></span>
+  </div>
+  <div><a href="./">Home</a> · <a href="account.html">Account</a></div>
+</footer>
+<script src="forum.js"></script>
+</body>
+</html>
