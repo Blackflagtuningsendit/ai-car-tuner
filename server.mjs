@@ -27,7 +27,9 @@ const publicFiles = new Set([
   join(root, "account.js"),
   join(root, "shop.css"),
   join(root, "desk/icon.svg"),
+  join(root, "desk/icon.png"),
   join(root, "desk/logo.svg"),
+  join(root, "desk/logo.png"),
   join(root, "desk/blue-eye-wolf.png"),
   join(root, "desk/fonts/GreatVibes-Regular.ttf"),
 ]);
