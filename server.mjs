@@ -25,9 +25,14 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT || 8780);
 const host = process.env.HOST || "0.0.0.0";
 const publicFiles = new Set([
+  join(root, "index.html"),
   join(root, "account.html"),
   join(root, "account.js"),
   join(root, "shop.css"),
+  join(root, "payments.js"),
+  join(root, "tools.html"),
+  join(root, "unlock-yourself.html"),
+  join(root, "diy.html"),
   join(root, "desk/icon.svg"),
   join(root, "desk/icon.png"),
   join(root, "desk/logo.svg"),
