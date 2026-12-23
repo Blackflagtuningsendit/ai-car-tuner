@@ -2,6 +2,9 @@
  * Stripe Checkout for Black Flag — same Stripe account as YourNightPages.
  * Set STRIPE_SECRET_KEY in Cloudflare Pages → Settings → Environment variables.
  */
+import { customerForAccount } from "../_lib/billing.js";
+import { accountFromRequest, ensureSchema, setStripeCustomer } from "../_lib/shop.js";
+
 const PLANS = {
   desk: { name: "Black Flag — Desk", amount: 5000, mode: "payment" },
   log: { name: "Black Flag — Log review", amount: 17500, mode: "payment" },
@@ -67,16 +70,17 @@ function sameCode(left, right) {
   return diff === 0;
 }
 
+async function signedInAccount(request, env) {
+  if (env.ACCOUNT && env.ACCOUNT.id) return env.ACCOUNT;
+  if (!env.DB) return null;
+  await ensureSchema(env.DB);
+  return accountFromRequest(request, env.DB);
+}
+
 export async function onRequestPost({ request, env }) {
   try {
-    let accountEmail = "";
-    if (env.DB) {
-      const { accountFromRequest, ensureSchema } = await import("../_lib/shop.js");
-      await ensureSchema(env.DB);
-      const account = await accountFromRequest(request, env.DB);
-      if (!account) return json({ error: "Create a free account to use the shop." }, 401);
-      accountEmail = account.email || "";
-    }
+    const account = await signedInAccount(request, env);
+    if (!account) return json({ error: "Create a free account to use the shop." }, 401);
     const body = await request.json().catch(() => ({}));
     const key = String(body.lookup_key || body.plan || "").trim();
     const plan = PLANS[key];
@@ -112,7 +116,15 @@ export async function onRequestPost({ request, env }) {
     params.set("mode", plan.mode);
     params.set("success_url", success);
     params.set("cancel_url", cancel);
-    params.set("customer_email", accountEmail || body.email || "");
+    const customer = await customerForAccount(stripeKey, account, async (customerId) => {
+      if (typeof env.saveStripeCustomer === "function") return env.saveStripeCustomer(customerId);
+      if (env.DB) return setStripeCustomer(env.DB, account.id, customerId);
+      return null;
+    });
+    if (customer.error) {
+      return json({ error: customer.error }, 502, corsOrigin);
+    }
+    params.set("customer", customer.id);
     params.set("billing_address_collection", "auto");
     params.set("allow_promotion_codes", "true");
     // Account has Managed Payments on by default; disable for simple one-time shop checkouts
@@ -125,9 +137,6 @@ export async function onRequestPost({ request, env }) {
     params.set("metadata[lookup_key]", key);
     params.set("metadata[source]", "blackflagtuning.com");
     if (body.listing_name) params.set("metadata[listing_name]", String(body.listing_name).slice(0, 200));
-
-    // Stripe rejects empty customer_email — drop it if blank
-    if (!accountEmail && !body.email) params.delete("customer_email");
 
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
