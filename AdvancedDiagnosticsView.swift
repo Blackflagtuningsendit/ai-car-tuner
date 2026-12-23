@@ -19,15 +19,9 @@ struct AdvancedDiagnosticsView: View {
     @State private var baselineSnapshot: DiagnosticSnapshot?
     @State private var scanning = false
     @State private var showComparison = false
+    @State private var note = "Read-only. This screen does not invent a fault. Stored, pending, and permanent codes come from an adapter. Clear, Mode 05, and Mode 08 stay behind a confirmation."
     
-    private let defaultModules = [
-        ModuleStatus(name: "PCM", codes: 0, status: "OK"),
-        ModuleStatus(name: "TCM", codes: 0, status: "OK"),
-        ModuleStatus(name: "ABS", codes: 1, status: "Warning"),
-        ModuleStatus(name: "BCM", codes: 0, status: "OK"),
-        ModuleStatus(name: "Airbag", codes: 0, status: "OK"),
-        ModuleStatus(name: "Instrument Cluster", codes: 0, status: "OK")
-    ]
+    private let defaultModules: [ModuleStatus] = []
     
     var body: some View {
         NavigationStack {
@@ -44,7 +38,7 @@ struct AdvancedDiagnosticsView: View {
                                 .foregroundColor(.white)
                         }
                         Spacer()
-                        Button(scanning ? "Scanning..." : "Full Scan") {
+                        Button(scanning ? "Reading..." : "Read") {
                             runScan()
                         }
                         .buttonStyle(.borderedProminent)
@@ -59,6 +53,11 @@ struct AdvancedDiagnosticsView: View {
                             .font(.headline)
                             .foregroundColor(.white)
                         
+                        if (currentSnapshot?.modules ?? defaultModules).isEmpty {
+                            Text(note)
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
+                        }
                         ForEach(currentSnapshot?.modules ?? defaultModules) { module in
                             ModuleRow(module: module, isBaseline: false)
                         }
@@ -109,17 +108,10 @@ struct AdvancedDiagnosticsView: View {
                     }
                     .padding(.horizontal)
                     
-                    // Quick actions
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Quick Actions")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                        
-                        ActionButton(title: "Read All Codes", icon: "list.bullet.rectangle")
-                        ActionButton(title: "Clear Codes", icon: "trash")
-                        ActionButton(title: "Actuator Tests", icon: "bolt.fill")
-                        ActionButton(title: "Module Info", icon: "info.circle")
-                    }
+                    Text("Clearing codes resets readiness. This screen does not send Mode 04, Mode 05, or Mode 08.")
+                        .font(.footnote)
+                        .foregroundColor(.gray)
+                        .padding(.horizontal)
                     .padding()
                     .background(Color.white.opacity(0.05))
                     .cornerRadius(16)
@@ -136,11 +128,9 @@ struct AdvancedDiagnosticsView: View {
     
     private func runScan() {
         scanning = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
-            currentSnapshot = DiagnosticSnapshot(
-                timestamp: Date(),
-                modules: defaultModules
-            )
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            currentSnapshot = DiagnosticSnapshot(timestamp: Date(), modules: [])
+            note = "No adapter is connected, so nothing was read and nothing was written."
             scanning = false
         }
     }
