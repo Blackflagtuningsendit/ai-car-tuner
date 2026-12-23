@@ -158,7 +158,7 @@
 
   function card(row) {
     var bits = [
-      '<a class="part" href="' + esc(row.id) + '/">',
+      '<a class="part" href="' + esc(row.id) + '/index.html">',
       '<span class="brand">' + esc(row.brand) + "</span>",
       '<span class="name">' + esc(row.name) + "</span>"
     ];

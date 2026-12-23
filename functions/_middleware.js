@@ -25,7 +25,7 @@ export async function onRequest(context) {
   }
   if (wantsHtml(context.request, pathname)) {
     const next = `${pathname}${url.search}`;
-    return Response.redirect(`${url.origin}/account?next=${encodeURIComponent(next)}`, 302);
+    return Response.redirect(`${url.origin}/account.html?next=${encodeURIComponent(next)}`, 302);
   }
   return new Response("Sign in first.", {
     status: 401,

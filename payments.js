@@ -37,7 +37,7 @@ window.BF_PAY_LABELS = {
         body: JSON.stringify({ lookup_key: key, test_code: testCode })
       });
       if (res.status === 401) {
-        window.location.href = "/account?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
+        window.location.href = "/account.html?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
         return;
       }
       var data = {};

@@ -218,12 +218,17 @@ async function toRequest(req) {
 
 function safeFile(urlPath) {
   let path = decodeURIComponent(urlPath.split("?")[0]);
-  if (path === "/") path = "/index.html";
+  if (path === "/" || path === "") path = "/index.html";
   if (path.endsWith("/")) path += "index.html";
-  const file = normalize(join(root, path.replace(/^\/+/, "")));
+  let file = normalize(join(root, path.replace(/^\/+/, "")));
   if (!file.startsWith(root)) return "";
   if (file.includes(`${join(root, ".git")}`) || file.includes(`${join(root, ".pglite")}`) || file.includes(`${join(root, "node_modules")}`)) return "";
-  if (!existsSync(file) || !statSync(file).isFile()) return "";
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if ((!existsSync(file) || !statSync(file).isFile()) && !extname(file)) {
+    const html = `${file}.html`;
+    if (html.startsWith(root) && existsSync(html) && statSync(html).isFile()) file = html;
+  }
+  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return "";
   return file;
 }
 
