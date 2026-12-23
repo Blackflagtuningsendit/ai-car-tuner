@@ -27,13 +27,25 @@ window.BF_PAY_LABELS = {
       if ("textContent" in el) el.textContent = "Starting checkout…";
     }
     try {
+      var codeEl = document.getElementById("test-code");
+      var typed = codeEl && "value" in codeEl ? String(codeEl.value || "").trim() : "";
+      var testCode = typed || sessionStorage.getItem("bf_test_code") || "";
       var res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lookup_key: key })
+        body: JSON.stringify({ lookup_key: key, test_code: testCode })
       });
       var data = {};
       try { data = await res.json(); } catch (e) { data = {}; }
+      if (res.ok && data.granted) {
+        if (testCode) sessionStorage.setItem("bf_test_code", testCode);
+        var granted = document.createElement("div");
+        granted.className = "paid-banner";
+        granted.innerHTML = "<b>" + (data.plan || label) + " is yours.</b> The test code granted it. Nothing was charged.";
+        var host = document.querySelector("main");
+        if (host) host.insertBefore(granted, host.firstChild);
+        return;
+      }
       if (res.ok && data.url) {
         window.location.href = data.url;
         return;

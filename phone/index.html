@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Black Flag">
+<title>Black Flag Tuning</title>
+<meta name="description" content="Phone app for Black Flag Tuning. Menu, garage estimates, and a simulator for cars and trucks.">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <i class="flag" aria-hidden="true"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span id="context">Tuning</span>
+    </div>
+  </header>
+  <main id="screen"></main>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M7 10.5V20h10v-9.5"/></svg>
+      Home
+    </button>
+    <button type="button" data-tab="menu">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h10"/></svg>
+      Menu
+    </button>
+    <button type="button" data-tab="garage">
+      <svg viewBox="0 0 24 24"><path d="M4 16h16M6 16l2-6h8l2 6"/><circle cx="8" cy="16.5" r="1.4"/><circle cx="16" cy="16.5" r="1.4"/></svg>
+      Garage
+    </button>
+    <button type="button" data-tab="gauges">
+      <svg viewBox="0 0 24 24"><path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l4-5"/></svg>
+      Gauges
+    </button>
+    <button type="button" data-tab="ask">
+      <svg viewBox="0 0 24 24"><path d="M5 6h14v9H8l-3 3z"/></svg>
+      Ask
+    </button>
+  </nav>
+</div>
+<div id="toast" role="status"></div>
+<script src="physics.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
