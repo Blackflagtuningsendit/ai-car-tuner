@@ -15,6 +15,18 @@ struct LegalTuningGuideView: View {
                     
                     Text("Use licensed tools only. This app never flashes your ECU.")
                         .foregroundColor(.gray)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Legal")
+                            .font(.headline)
+                            .foregroundColor(.red)
+                        Text("In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is only in redistributing vendor definitions and in warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.")
+                            .foregroundColor(.white)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.white.opacity(0.06))
+                    .cornerRadius(12)
                     
                     Picker("Platform", selection: $selectedPlatform) {
                         ForEach(platforms, id: \.self) { Text($0) }
