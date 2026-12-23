@@ -5,12 +5,18 @@ const KINDS = new Set(["build", "question"]);
 const encoder = new TextEncoder();
 
 const PUBLIC_PATHS = new Set([
+  "/",
+  "/index.html",
   "/404",
   "/404.html",
   "/account",
   "/account.html",
   "/account.js",
   "/shop.css",
+  "/payments.js",
+  "/tools.html",
+  "/unlock-yourself.html",
+  "/diy.html",
   "/desk/icon.svg",
   "/desk/icon.png",
   "/desk/logo.svg",
