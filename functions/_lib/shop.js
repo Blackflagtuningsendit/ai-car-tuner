@@ -132,6 +132,7 @@ export async function ensureSchema(db) {
       login text not null unique,
       email text not null unique,
       password_hash text not null,
+      stripe_customer_id text,
       created_at text not null
     )`),
     db.prepare(`create table if not exists sessions (
@@ -157,13 +158,21 @@ export async function ensureSchema(db) {
     db.prepare("create index if not exists forum_threads_created_idx on forum_threads (created_at desc)"),
     db.prepare("create index if not exists forum_replies_thread_idx on forum_replies (thread_id, created_at)"),
   ]);
+  try {
+    await db.prepare("alter table accounts add column stripe_customer_id text").run();
+  } catch (error) {
+    if (!String(error.message || error).toLowerCase().includes("duplicate column")) throw error;
+  }
+  await db.prepare(
+    "create unique index if not exists accounts_stripe_customer_id_idx on accounts (stripe_customer_id)",
+  ).run();
 }
 
 export async function accountFromRequest(request, db) {
   const token = readCookie(request.headers.get("cookie"), "bf_session");
   if (!token) return null;
   const row = await db.prepare(
-    `select accounts.id, accounts.login, accounts.email
+    `select accounts.id, accounts.login, accounts.email, accounts.stripe_customer_id
      from sessions join accounts on accounts.id = sessions.account_id
      where sessions.token_hash = ? and sessions.expires_at > ?`,
   ).bind(await sha256Hex(token), new Date().toISOString()).first();
@@ -187,8 +196,21 @@ export async function createAccount(db, { login, email, password }) {
 
 export async function findAccount(db, login) {
   return db.prepare(
-    "select id, login, email, password_hash from accounts where login = ? or email = ?",
+    "select id, login, email, password_hash, stripe_customer_id from accounts where login = ? or email = ?",
   ).bind(login, login).first();
+}
+
+export async function setStripeCustomer(db, accountId, customerId) {
+  try {
+    await db.prepare(
+      "update accounts set stripe_customer_id = ? where id = ? and stripe_customer_id is null",
+    ).bind(customerId, accountId).run();
+  } catch (error) {
+    if (!String(error.message || error).toLowerCase().includes("unique")) throw error;
+  }
+  return db.prepare(
+    "select id, login, email, stripe_customer_id from accounts where id = ?",
+  ).bind(accountId).first();
 }
 
 export async function checkPassword(account, password) {

@@ -15,7 +15,9 @@ import {
   passwordProblem,
   readCookie,
   sessionCookie,
+  setStripeCustomer,
 } from "./lib/accounts.mjs";
+import { openStripePortal } from "./functions/_lib/billing.js";
 import { createReply, createThread, getThread, listThreads } from "./lib/forum.mjs";
 import { onRequestPost as checkoutPost, onRequestOptions as checkoutOptions } from "./functions/api/checkout.js";
 
@@ -84,30 +86,13 @@ function sendLogin(req, res, file) {
   res.end("Sign in first.");
 }
 
-async function stripePortal(email, origin) {
+async function stripePortal(account, origin) {
+  if (!account.stripe_customer_id) {
+    return { error: "No billing record for this account yet.", status: 404 };
+  }
   const stripeKey = process.env.STRIPE_SECRET_KEY || "";
   if (!stripeKey) return { error: "Stripe is not configured yet.", status: 500 };
-  const list = await fetch(
-    `https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`,
-    { headers: { Authorization: `Bearer ${stripeKey}` } },
-  );
-  const listed = await list.json();
-  const customer = listed.data && listed.data[0];
-  if (!customer) return { error: "No Stripe customer found for this account.", status: 404 };
-  const params = new URLSearchParams();
-  params.set("customer", customer.id);
-  params.set("return_url", `${origin}/account.html`);
-  const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${stripeKey}`,
-      "content-type": "application/x-www-form-urlencoded",
-    },
-    body: params,
-  });
-  const data = await res.json();
-  if (!res.ok) return { error: data.error?.message || "Portal failed", status: 502 };
-  return { url: data.url, status: 200 };
+  return openStripePortal(stripeKey, account.stripe_customer_id, `${origin}/account.html`);
 }
 
 async function requireAccount(req, res) {
@@ -122,13 +107,20 @@ async function requireAccount(req, res) {
 async function handleApi(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "127.0.0.1"}`);
   if (url.pathname === "/api/checkout") {
+    let account = null;
     if (req.method !== "OPTIONS") {
-      const account = await requireAccount(req, res);
+      account = await requireAccount(req, res);
       if (!account) return;
     }
     const request = await toRequest(req);
     const handler = req.method === "OPTIONS" ? checkoutOptions : checkoutPost;
-    const response = await handler({ request, env: process.env });
+    const response = await handler({
+      request,
+      env: Object.assign({}, process.env, {
+        ACCOUNT: account,
+        saveStripeCustomer: account ? (customerId) => setStripeCustomer(account.id, customerId) : undefined,
+      }),
+    });
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));
     return;
@@ -172,7 +164,7 @@ async function handleApi(req, res) {
     const account = await currentAccount(req);
     if (!account) return send(res, 401, { error: "Sign in to open billing." });
     const origin = `${secure(req) ? "https" : "http"}://${req.headers.host}`;
-    const result = await stripePortal(account.email, origin);
+    const result = await stripePortal(account, origin);
     return send(res, result.status, result.url ? { url: result.url } : { error: result.error });
   }
   if (url.pathname === "/api/forum" || url.pathname.startsWith("/api/forum/")) {

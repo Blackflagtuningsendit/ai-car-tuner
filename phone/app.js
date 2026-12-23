@@ -431,6 +431,7 @@ async function startCheckout(key, el) {
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
+      credentials: "same-origin",
       body: JSON.stringify({ lookup_key: key })
     });
     const data = await res.json().catch(() => ({}));
