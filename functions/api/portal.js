@@ -1,3 +1,4 @@
+import { openStripePortal } from "../_lib/billing.js";
 import { accountFromRequest, ensureSchema, json } from "../_lib/shop.js";
 
 export async function onRequestOptions() {
@@ -9,31 +10,15 @@ export async function onRequestPost({ request, env }) {
   await ensureSchema(env.DB);
   const account = await accountFromRequest(request, env.DB);
   if (!account) return json({ error: "Sign in to open billing." }, 401);
+  if (!account.stripe_customer_id) {
+    return json({ error: "No billing record for this account yet." }, 404);
+  }
 
   const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE_KEY || "";
   if (!stripeKey) return json({ error: "Stripe is not configured yet." }, 500);
 
-  const list = await fetch(
-    `https://api.stripe.com/v1/customers?email=${encodeURIComponent(account.email)}&limit=1`,
-    { headers: { Authorization: `Bearer ${stripeKey}` } },
-  );
-  const listed = await list.json();
-  const customer = listed.data && listed.data[0];
-  if (!customer) return json({ error: "No Stripe customer found for this account." }, 404);
-
   const origin = new URL(request.url).origin;
-  const params = new URLSearchParams();
-  params.set("customer", customer.id);
-  params.set("return_url", `${origin}/account.html`);
-  const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${stripeKey}`,
-      "content-type": "application/x-www-form-urlencoded",
-    },
-    body: params,
-  });
-  const data = await res.json();
-  if (!res.ok) return json({ error: data.error?.message || "Portal failed" }, 502);
-  return json({ url: data.url });
+  const result = await openStripePortal(stripeKey, account.stripe_customer_id, `${origin}/account.html`);
+  if (result.error) return json({ error: result.error }, result.status || 502);
+  return json({ url: result.url });
 }
