@@ -31,7 +31,43 @@ header {
   gap: 16px;
 }
 .mark { display: flex; gap: 12px; align-items: center; text-decoration: none; }
-.flag { width: 8px; height: 36px; background: var(--red); display: block; }
+.flag {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 118px;
+  height: 46px;
+  background: transparent;
+}
+.flag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 46px;
+  border-radius: 1px;
+  background: #f3f5f7;
+}
+.flag::after {
+  content: "Send it!";
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  width: 115px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px 0 4px;
+  background: var(--red);
+  color: #090a0c;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 6%, 94% 50%, 100% 94%, 0 100%);
+}
 .mark b { display: block; letter-spacing: 0.16em; font-size: 14px; }
 .mark span { color: var(--muted); letter-spacing: 0.12em; font-size: 11px; text-transform: uppercase; }
 nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
