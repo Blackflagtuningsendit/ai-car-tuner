@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Flag Tuning API</title>
+<link rel="stylesheet" href="/shop.css">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<link rel="service-desc" type="application/json" href="/openapi.json">
+</head>
+<body>
+<header><nav><a href="/">Home</a> <a href="/account.html">Account</a> <a href="/forum.html">Forum</a></nav></header>
+<main>
+<h1>Black Flag Tuning API</h1>
+<p>The Black Flag Tuning shop exposes a small JSON API for accounts, the forum, checkout, and billing. The machine-readable description is the <a href="/openapi.json">OpenAPI 3.1 spec</a>, and the <a href="/.well-known/api-catalog">API catalog</a> (RFC 9727) lists it for automated discovery.</p>
+<h2>Sessions</h2>
+<p>Sign-up and login set an HttpOnly <code>bf_session</code> cookie. Send it with requests (<code>credentials: "same-origin"</code> in the browser). All requests and responses use <code>application/json</code>.</p>
+<h2>Endpoints</h2>
+<table>
+<thead><tr><th>Method</th><th>Path</th><th>Sign-in</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/status</code></td><td>No</td><td>API status</td></tr>
+<tr><td>POST</td><td><code>/api/signup</code></td><td>No</td><td>Create a free account</td></tr>
+<tr><td>POST</td><td><code>/api/login</code></td><td>No</td><td>Sign in</td></tr>
+<tr><td>POST</td><td><code>/api/logout</code></td><td>No</td><td>Sign out</td></tr>
+<tr><td>GET</td><td><code>/api/me</code></td><td>No (401 if signed out)</td><td>Current account</td></tr>
+<tr><td>GET</td><td><code>/api/forum</code></td><td>Yes</td><td>List threads (<code>?kind=build|question</code>)</td></tr>
+<tr><td>POST</td><td><code>/api/forum</code></td><td>Yes</td><td>Create a thread</td></tr>
+<tr><td>GET</td><td><code>/api/forum/{id}</code></td><td>Yes</td><td>Read a thread and replies</td></tr>
+<tr><td>POST</td><td><code>/api/forum/{id}/replies</code></td><td>Yes</td><td>Reply to a thread</td></tr>
+<tr><td>POST</td><td><code>/api/checkout</code></td><td>Yes</td><td>Start Stripe Checkout for a shop item</td></tr>
+<tr><td>POST</td><td><code>/api/portal</code></td><td>Yes</td><td>Open the Stripe billing portal</td></tr>
+</tbody>
+</table>
+<p>Questions: <a href="mailto:scott@blackflagtuning.com">scott@blackflagtuning.com</a></p>
+</main>
+</body>
+</html>

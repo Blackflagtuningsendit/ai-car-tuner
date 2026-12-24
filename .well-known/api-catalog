@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://blackflagtuning.com/api/",
+      "service-desc": [
+        {
+          "href": "https://blackflagtuning.com/openapi.json",
+          "type": "application/json",
+          "title": "Black Flag Tuning API - OpenAPI 3.1 description"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://blackflagtuning.com/api-docs",
+          "type": "text/html",
+          "title": "Black Flag Tuning API documentation"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://blackflagtuning.com/api/status",
+          "type": "application/json",
+          "title": "Black Flag Tuning API status"
+        }
+      ]
+    }
+  ]
+}

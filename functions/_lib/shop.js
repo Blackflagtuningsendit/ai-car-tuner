@@ -34,6 +34,11 @@ const PUBLIC_PATHS = new Set([
   "/desk/blue-eye-wolf.png",
   "/desk/fonts/GreatVibes-Regular.ttf",
   "/robots.txt",
+  "/.well-known/api-catalog",
+  "/openapi.json",
+  "/api-docs",
+  "/api-docs.html",
+  "/api/status",
 ]);
 
 const PUBLIC_API = new Set([
