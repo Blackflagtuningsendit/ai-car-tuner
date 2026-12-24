@@ -1,0 +1,27 @@
+CUT LIST  RAM1500-SRT-BREMBO  REV A
+
+Front locating blank. Two per truck. Left and right are the same plate until the studs go in.
+Material: ASTM A572 Grade 50, 15.875 mm (5/8 in) plate.
+Finished profile: 140.0 x 210.0 mm, corner radius 18 mm.
+Order size per plate: 6 x 9 in (152 x 229 mm), which leaves about 6 mm of stock around the profile.
+Or one bar for the pair: 6 x 18 in.
+Approximate mass, square blank before the corner relief and the holes: 3.66 kg each, 7.33 kg the pair.
+Knuckle holes: 2 x 15.50 mm diameter, 145.85 mm apart, on the long centerline.
+
+Hub template, one: 430 mm diameter, 3 mm 5052 or 6061 aluminum. Cut hub-template.dxf.
+Front studs, after the mock-up, not in this blank: 4 x M12x1.75 x 80 mm class 10.9 fully threaded.
+Front knuckle bolts: 4 x M14x2.0 class 10.9, bring 60 mm and 70 mm lengths. Torque 176 N.m.
+
+Front rotor this package is drawn around: Raybestos 780217, 2004-2006 Ram SRT-10.
+  380.0 mm diameter, 35.5 mm nominal thickness, discard 33.9 mm.
+  5 x 139.7 mm, center bore 78.5 mm, overall height 76.5 mm.
+  Disc midplane is 58.75 mm outboard of that rotor's own hub face.
+  The SRT Brembo was designed around a 34 mm rotor. This rotor is 1.5 mm thicker.
+  Do not machine a spacer from a hat-height comparison. Measure knuckle face to hub flange on this truck.
+
+Files a shop cuts from:
+  front-locating-blank.dxf       CUT layer is the profile and the two holes
+  front-blank-drawing.dxf        dimensions, tolerances, material
+  front-locating-blank.step      same solid, millimetres, faceted
+The DXF CUT layer is the profile authority. The STEP is the same shape for a CAM preview.
+
