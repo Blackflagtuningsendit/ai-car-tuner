@@ -283,8 +283,12 @@
     $("results").innerHTML = '<p class="empty">' + esc(message) + "</p>";
   }
 
-  fetch("data/catalog.json")
+  fetch("data/catalog.json", { credentials: "same-origin" })
     .then(function (response) {
+      if (response.status === 401) {
+        window.location.href = "/account.html?next=" + encodeURIComponent(location.pathname + location.search + location.hash);
+        throw new Error("Sign in first.");
+      }
       if (!response.ok) throw new Error("The parts index did not load.");
       return response.json();
     })
