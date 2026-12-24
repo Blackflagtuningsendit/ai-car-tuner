@@ -39,6 +39,12 @@ const PUBLIC_PATHS = new Set([
   "/api-docs",
   "/api-docs.html",
   "/api/status",
+  "/sitemap.xml",
+  "/.well-known/oauth-authorization-server",
+  "/.well-known/openid-configuration",
+  "/.well-known/jwks.json",
+  "/.well-known/oauth-protected-resource",
+  "/.well-known/agent-card.json",
 ]);
 
 const PUBLIC_API = new Set([
