@@ -10,7 +10,8 @@ const BODY = {
     {
       "url": "https://blackflagtuning.com/api/",
       "protocolBinding": "JSONRPC",
-      "transport": "JSONRPC"
+      "transport": "JSONRPC",
+      "protocolVersion": "0.3.0"
     }
   ],
   "provider": {
@@ -99,6 +100,18 @@ const BODY = {
       "examples": [
         "Show recent forum builds"
       ]
+    }
+  ],
+  "extensions": [
+    {
+      "uri": "https://github.com/google-agentic-commerce/AP2/tree/v0.1.0",
+      "description": "Agent Payments Protocol merchant support",
+      "required": true,
+      "params": {
+        "roles": [
+          "merchant"
+        ]
+      }
     }
   ]
 };
