@@ -185,7 +185,7 @@ function viewHome() {
       <button class="btn" type="button" data-tab="menu">See the menu</button>
       <button class="ghost" type="button" data-tab="garage">Open the garage</button>
       <a class="ghost" href="../diagnostics.html">Car diagnostic</a>
-      <a class="ghost" href="https://blackflagtuning.com/desk/">Full desk in the browser</a>
+      <a class="ghost" href="../desk/index.html">Full desk in the browser</a>
     </div>
     <p class="sub" style="margin-top:16px">The phone does not flash an ECU. Keys and immobilizers are not part of this shop.</p>
   `;
@@ -271,12 +271,12 @@ function partsHref(name) {
   for (const rule of rules) {
     if (rule[0].test(name)) {
       return {
-        href: "https://blackflagtuning.com/parts/?make=" + encodeURIComponent(rule[1]) + "&model=" + encodeURIComponent(rule[2]),
+        href: "../parts/index.html?make=" + encodeURIComponent(rule[1]) + "&model=" + encodeURIComponent(rule[2]),
         label: "Parts for " + rule[1] + " " + rule[2]
       };
     }
   }
-  return { href: "https://blackflagtuning.com/parts/", label: "Browse the parts catalog" };
+  return { href: "../parts/index.html", label: "Browse the parts catalog" };
 }
 
 function viewGauges() {

@@ -40,17 +40,17 @@ function catalogLink(v) {
     [/f-?150/i, "Ford", "F-150"],
     [/ram\s*1500/i, "Ram", "Ram 1500"]
   ];
-  let href = "../parts/";
+  let href = "../parts/index.html";
   let label = "Browse the parts catalog";
   for (let i = 0; i < rules.length; i++) {
     if (rules[i][0].test(name)) {
-      href = "../parts/?make=" + encodeURIComponent(rules[i][1]) + "&model=" + encodeURIComponent(rules[i][2]);
+      href = "../parts/index.html?make=" + encodeURIComponent(rules[i][1]) + "&model=" + encodeURIComponent(rules[i][2]);
       label = "Browse the parts catalog for " + rules[i][1] + " " + rules[i][2];
       break;
     }
   }
-  if (href === "../parts/" && name) {
-    href = "../parts/?q=" + encodeURIComponent(name);
+  if (href === "../parts/index.html" && name) {
+    href = "../parts/index.html?q=" + encodeURIComponent(name);
     label = "Search the parts catalog for this vehicle";
   }
   return `<a class="ghost" href="${esc(href)}">${esc(label)}</a>`;

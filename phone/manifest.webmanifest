@@ -2,7 +2,7 @@
   "name": "Black Flag Tuning",
   "short_name": "Black Flag",
   "description": "Phone app for Black Flag Tuning. Menu, garage estimates, and a simulator. It does not flash a controller.",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
