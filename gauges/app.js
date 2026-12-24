@@ -749,7 +749,15 @@
     saveState();
   }
 
+  async function liveAllowed() {
+    if (window.BFTWorkbench && typeof window.BFTWorkbench.ensureLive === "function") {
+      return window.BFTWorkbench.ensureLive();
+    }
+    return true;
+  }
+
   async function connectBle() {
+    if (!(await liveAllowed())) return;
     try {
       elm.stopPolling();
       await elm.connectBluetooth();
@@ -771,6 +779,7 @@
   }
 
   async function connectSerial() {
+    if (!(await liveAllowed())) return;
     try {
       elm.stopPolling();
       await elm.connectSerial();
@@ -904,6 +913,16 @@
     });
     setInterval(captureLog, 250);
   }
+
+  window.BFTDash = {
+    elm: elm,
+    sim: sim,
+    toast: toast,
+    isDemo: function () { return state.demo; },
+    getLive: function () { return live; },
+    connectBle: connectBle,
+    connectSerial: connectSerial
+  };
 
   bind();
   requestAnimationFrame(tick);

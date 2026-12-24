@@ -3,6 +3,42 @@ body.gauges-page main {
   padding-bottom: 3rem;
 }
 .gauges-page h1 { margin-bottom: .4rem; }
+.work-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 0; }
+.work-tabs button {
+  background: transparent;
+  color: var(--dim);
+  border: 1px solid var(--line-hi);
+  border-radius: 3px;
+  padding: .55rem .85rem;
+  cursor: pointer;
+}
+.work-tabs button.on { color: var(--fg); border-color: var(--acc); }
+.work-tabs button.locked::after { content: " · locked"; color: var(--warn); font-size: .75rem; }
+.lock-card { margin-top: 1rem; }
+.card label.check, .lock-card label.check, #panel-diagnostics label.check {
+  flex-direction: row;
+  align-items: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .92rem;
+  color: var(--fg);
+  gap: .45rem;
+}
+.card label.check input, #panel-diagnostics label.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  min-width: 0;
+}
+.lock-card ul { color: var(--dim); }
+.lock-actions { margin-top: 1rem; }
+.perf-panel { margin-top: 1.2rem; }
+.perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 1rem; }
+.perf-stat { background: #0d0e11; border: 1px solid var(--line); padding: .7rem; }
+.perf-stat span { display: block; color: var(--dim); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.perf-stat b { font-size: 1.2rem; }
+.perf-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .88rem; }
+.perf-table th, .perf-table td { border-bottom: 1px solid var(--line); text-align: left; padding: .4rem; }
+#log-chart { width: 100%; height: auto; margin-top: 1rem; background: #0d0e11; border: 1px solid var(--line); }
 .toolbar, .toolbar-2 {
   display: flex;
   flex-wrap: wrap;

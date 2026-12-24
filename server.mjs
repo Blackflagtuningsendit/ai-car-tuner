@@ -55,6 +55,9 @@ const publicFiles = new Set([
   join(root, "gauges/sim.js"),
   join(root, "gauges/elm.js"),
   join(root, "gauges/app.js"),
+  join(root, "gauges/obd.js"),
+  join(root, "gauges/perf.js"),
+  join(root, "gauges/workbench.js"),
 ]);
 const types = {
   ".html": "text/html; charset=utf-8",

@@ -1,6 +1,10 @@
 /* Black Flag checkout — posts to Cloudflare Pages Function /api/checkout
    (same Stripe account as yournightpages.com via STRIPE_SECRET_KEY). */
 window.BF_PAY_LABELS = {
+  gauges_pro: "Live gauges and timers — $10",
+  obd_diagnostics: "OBD-II diagnostics — $20",
+  obd_datalogging: "Cloud datalogging — $20",
+  obd_tunes: "Tune management — $20",
   desk: "Desk — $50",
   log: "Log review — $175",
   street: "Street file — $495",

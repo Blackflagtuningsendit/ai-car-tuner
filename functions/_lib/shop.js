@@ -58,6 +58,9 @@ const PUBLIC_PATHS = new Set([
   "/gauges/sim.js",
   "/gauges/elm.js",
   "/gauges/app.js",
+  "/gauges/obd.js",
+  "/gauges/workbench.js",
+  "/gauges/perf.js",
 ]);
 
 const PUBLIC_API = new Set([
@@ -65,6 +68,8 @@ const PUBLIC_API = new Set([
   "/api/login",
   "/api/logout",
   "/api/me",
+  "/api/stripe-webhook",
+  "/api/entitlements",
 ]);
 
 export function json(body, status = 200, headers = {}) {
@@ -197,6 +202,61 @@ export async function ensureSchema(db) {
     )`),
     db.prepare("create index if not exists forum_threads_created_idx on forum_threads (created_at desc)"),
     db.prepare("create index if not exists forum_replies_thread_idx on forum_replies (thread_id, created_at)"),
+    db.prepare(`create table if not exists account_entitlements (
+      id text primary key,
+      account_id text not null,
+      stripe_session_id text not null unique,
+      plan_key text not null,
+      amount_cents integer not null,
+      status text not null,
+      created_at text not null,
+      expires_at text
+    )`),
+    db.prepare("create index if not exists account_entitlements_account_idx on account_entitlements (account_id, created_at desc)"),
+    db.prepare(`create table if not exists obd_diagnostic_reports (
+      id text primary key,
+      account_id text not null,
+      title text,
+      vin text,
+      payload text not null,
+      created_at text not null
+    )`),
+    db.prepare("create index if not exists obd_diagnostic_reports_account_idx on obd_diagnostic_reports (account_id, created_at desc)"),
+    db.prepare(`create table if not exists obd_datalogs (
+      id text primary key,
+      account_id text not null,
+      name text not null,
+      vehicle text,
+      payload text not null,
+      notes text,
+      created_at text not null
+    )`),
+    db.prepare("create index if not exists obd_datalogs_account_idx on obd_datalogs (account_id, created_at desc)"),
+    db.prepare(`create table if not exists tune_vehicles (
+      id text primary key,
+      account_id text not null,
+      name text not null,
+      vin text,
+      ecu text,
+      mods text,
+      created_at text not null
+    )`),
+    db.prepare("create index if not exists tune_vehicles_account_idx on tune_vehicles (account_id, created_at desc)"),
+    db.prepare(`create table if not exists tune_revisions (
+      id text primary key,
+      account_id text not null,
+      vehicle_id text,
+      status text not null,
+      title text not null,
+      notes text,
+      filename text,
+      file_b64 text,
+      file_bytes integer,
+      datalog_id text,
+      created_at text not null,
+      updated_at text not null
+    )`),
+    db.prepare("create index if not exists tune_revisions_account_idx on tune_revisions (account_id, updated_at desc)"),
   ]);
   try {
     await db.prepare("alter table accounts add column stripe_customer_id text").run();
@@ -339,6 +399,7 @@ export async function createReply(db, accountId, threadId, input) {
 export function isPublicPath(pathname) {
   if (PUBLIC_PATHS.has(pathname) || PUBLIC_API.has(pathname)) return true;
   if (pathname === "/gauges" || pathname.startsWith("/gauges/")) return true;
+  if (pathname === "/diagnostics" || pathname === "/diy" || pathname === "/tools" || pathname === "/unlock-yourself") return true;
   if (pathname === "/api/checkout" || pathname.startsWith("/api/")) return false;
   return false;
 }

@@ -34,8 +34,17 @@
 <main>
   <p class="eyebrow">Live PIDs</p>
   <h1>Custom gauge dash.</h1>
-  <p class="lede">Connect a Bluetooth ELM327 the way Torque does, or leave demo mode on and lay the dash out before the adapter is in the port. Standard Mode 01 PIDs, boost from MAP, and your own formulas.</p>
+  <p class="lede">Demo mode is free: custom gauges, layouts, and simulated performance runs. Live Bluetooth or serial connect unlocks for $10, and any paid plan includes it. Diagnostics, cloud logs, and the tune vault sit on the tabs below.</p>
 
+  <div class="work-tabs" id="work-tabs">
+    <button type="button" data-tab="live" class="on">Live Gauges</button>
+    <button type="button" data-tab="diagnostics">Diagnostics</button>
+    <button type="button" data-tab="datalog">Datalogger</button>
+    <button type="button" data-tab="tunes">Tune Manager</button>
+  </div>
+
+  <div id="panel-live">
+  <div id="live-lock" class="lock-card card" hidden></div>
   <div class="toolbar">
     <span id="conn" class="pill demo">Demo</span>
     <label class="check"><input id="demo" type="checkbox" checked> Live demo</label>
@@ -75,6 +84,24 @@
   </div>
 
   <div id="grid" class="dash" aria-live="polite"></div>
+
+  <section class="card perf-panel">
+    <h2>Performance timers / dyno</h2>
+    <p class="sub">0–60, 0–100, 60-ft, 1/8 and 1/4 mile, plus estimated wheel horsepower and torque from weight and OBD speed, RPM, MAF, and load. Demo pass works before you buy. Live timing uses the adapter after unlock.</p>
+    <div class="toolbar-2">
+      <label>Weight, lb<input id="perf-weight" type="number" value="3800"></label>
+      <button class="btn" type="button" id="btn-perf-start">Start run</button>
+      <button class="ghost" type="button" id="btn-perf-sim">Demo pass</button>
+      <button class="ghost" type="button" id="btn-perf-save">Save best run</button>
+    </div>
+    <div id="perf-readout" class="perf-grid"></div>
+    <table class="perf-table"><thead><tr><th>When</th><th>0-60</th><th>1/4 ET</th><th>Trap</th><th>Peak whp</th></tr></thead><tbody id="perf-history"></tbody></table>
+  </section>
+  </div>
+
+  <div id="panel-diagnostics" hidden></div>
+  <div id="panel-datalog" hidden></div>
+  <div id="panel-tunes" hidden></div>
 </main>
 <footer>
   <div>Black Flag Tuning · blackflagtuning.com<br>John Paul Jones was an American hero. In England, he was a pirate. Send it.
@@ -98,5 +125,8 @@
 <script src="sim.js"></script>
 <script src="elm.js"></script>
 <script src="app.js"></script>
+<script src="obd.js"></script>
+<script src="perf.js"></script>
+<script src="workbench.js"></script>
 </body>
 </html>
