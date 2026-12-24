@@ -50,6 +50,14 @@ const PUBLIC_PATHS = new Set([
   "/.well-known/acp.json",
   "/.well-known/ucp",
   "/webmcp.js",
+  "/gauges",
+  "/gauges/",
+  "/gauges/index.html",
+  "/gauges/gauges.css",
+  "/gauges/pids.js",
+  "/gauges/sim.js",
+  "/gauges/elm.js",
+  "/gauges/app.js",
 ]);
 
 const PUBLIC_API = new Set([
@@ -330,6 +338,7 @@ export async function createReply(db, accountId, threadId, input) {
 
 export function isPublicPath(pathname) {
   if (PUBLIC_PATHS.has(pathname) || PUBLIC_API.has(pathname)) return true;
+  if (pathname === "/gauges" || pathname.startsWith("/gauges/")) return true;
   if (pathname === "/api/checkout" || pathname.startsWith("/api/")) return false;
   return false;
 }

@@ -25,7 +25,7 @@
     <a href="parts/">Parts</a>
     <a href="#prices">Prices</a>
     <a href="#dreamers">Dreamers</a>
-    <a href="#gauges">Gauges</a>
+    <a href="gauges/">Gauges</a>
     <a href="diagnostics.html">Diagnostics</a>
     <a href="tools.html">Tools</a>
     <a href="#unlocks">Unlocks</a>
@@ -60,6 +60,7 @@
     <p class="lede">Black Flag writes street calibrations for cars and trucks, gas and diesel, then checks the result against your pull. The garage desk is $50 and runs in the browser.</p>
     <div class="actions">
       <a class="btn" href="desk/">Open the desk</a>
+      <a class="ghost" href="gauges/">Live gauges</a>
       <a class="ghost" href="diagnostics.html">Car diagnostic</a>
       <a class="ghost" href="parts/">Browse parts</a>
       <a class="ghost" href="#prices">See the menu</a>
@@ -82,7 +83,7 @@
   </section>
   <section id="gauges">
     <h2>Dyno gauges</h2>
-    <p class="sub">Live rpm, speed, boost, and AFR. The desk runs a simulator, or an adapter on the car. The AFR needle is the tune-sheet target, not a wideband reading.</p>
+    <p class="sub">Live rpm, speed, boost, AFR, and the rest of the Mode 01 PIDs. Open the custom dash, pair a Bluetooth ELM327, or preview the layout in demo mode. The desk still runs its own simulator.</p>
     <div class="gauge-row" aria-hidden="true">
       <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#ff2d2d" stroke-width="8" stroke-linecap="round" stroke-dasharray="120 300" transform="rotate(140 60 64)"/></svg><b>3,200</b><span>rpm</span></div>
       <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#7fd0ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="70 300" transform="rotate(140 60 64)"/></svg><b>62</b><span>mph</span></div>
@@ -90,7 +91,8 @@
       <div class="gauge-face"><svg viewBox="0 0 120 86"><circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round" stroke-dasharray="193 300" transform="rotate(140 60 64)"/><circle cx="60" cy="64" r="46" fill="none" stroke="#3ddc97" stroke-width="8" stroke-linecap="round" stroke-dasharray="100 300" transform="rotate(140 60 64)"/></svg><b>12.8</b><span>afr</span></div>
     </div>
     <div class="actions">
-      <a class="btn" href="desk/#live">Open the gauges</a>
+      <a class="btn" href="gauges/">Open the gauges</a>
+      <a class="ghost" href="desk/#live">Desk live view</a>
       <a class="ghost" href="desk/#perf">Performance</a>
       <a class="ghost" href="desk/#curves">Power curves</a>
     </div>
