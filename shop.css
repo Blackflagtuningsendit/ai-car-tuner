@@ -53,24 +53,24 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
   min-height: 72px;
   margin: 0;
   padding: 10px var(--pad);
-  background: rgba(10, 10, 11, .82);
+  background: rgba(10, 10, 11, .88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.mark { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.mark { display: flex; gap: 12px; align-items: center; text-decoration: none; flex: 0 0 auto; }
 .flag {
-  width: clamp(96px, 12vw, 140px);
-  height: clamp(55px, 6.8vw, 80px);
+  width: 78px;
+  height: 44px;
   flex: 0 0 auto;
   background: url("desk/logo.png") center / contain no-repeat;
 }
-.mark b { display: block; letter-spacing: .08em; font-size: clamp(42px, 7vw, 76px); line-height: .86; font-weight: 800; }
-.mark span { color: var(--acc); letter-spacing: .28em; font-size: clamp(14px, 2vw, 20px); text-transform: uppercase; font-weight: 700; }
-nav { display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; margin-left: auto; }
+.mark b { display: block; letter-spacing: .14em; font-size: 1.05rem; line-height: 1; font-weight: 800; }
+.mark span { color: var(--acc); letter-spacing: .28em; font-size: .68rem; text-transform: uppercase; font-weight: 700; }
+nav { display: flex; gap: .85rem 1rem; align-items: center; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
 nav a { color: var(--dim); text-decoration: none; font-size: .86rem; }
 nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: var(--fg); }
 nav a.btn, a.btn, button.btn, .btn-p {
@@ -181,7 +181,7 @@ h1 em { color: var(--acc); font-style: normal; }
 .lede { max-width: 56ch; color: var(--dim); font-size: clamp(1rem, 1.6vw, 1.15rem); margin: 1.4rem 0 0; }
 .actions, .acts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
-section { padding: clamp(2.4rem, 6vh, 4.5rem) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 7.5rem; }
+section { padding: clamp(2.4rem, 6vh, 4.5rem) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6.5rem; }
 section.strip { padding: 0; }
 h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); letter-spacing: -.025em; margin: .4rem 0 0; font-weight: 750; line-height: 1.15; }
 .sub { color: var(--dim); max-width: 62ch; margin: .9rem 0 0; }
@@ -331,7 +331,8 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 640px) {
   .prices, .prices-3, .prices-2, .strip, .split, .dir-cats, .desk-links, .gauge-row { grid-template-columns: 1fr; }
   .hero-brand { align-items: flex-start; flex-wrap: wrap; }
-  .flag { width: 92px; height: 52px; }
+  .flag { width: 72px; height: 41px; }
+  .mark b { font-size: .98rem; }
   .maker-script { font-size: 1.7rem; }
   header { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
   nav {
