@@ -715,6 +715,119 @@
               }
             }
           }
+        },
+        "x-payment-info": {
+          "intent": "charge",
+          "method": "stripe",
+          "amount": null,
+          "currency": "USD",
+          "description": "Stripe Checkout for a Black Flag Tuning item; the amount depends on lookup_key.",
+          "offers": [
+            {
+              "id": "desk",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "5000",
+              "currency": "USD",
+              "description": "Garage desk: live simulator, OBD gauges, and tune sheets"
+            },
+            {
+              "id": "log",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "17500",
+              "currency": "USD",
+              "description": "Log review of one pull"
+            },
+            {
+              "id": "street",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "49500",
+              "currency": "USD",
+              "description": "Street file: pump-gas calibration"
+            },
+            {
+              "id": "sendit",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "79500",
+              "currency": "USD",
+              "description": "Send It: E85, flex, or boosted calibration"
+            },
+            {
+              "id": "revision",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "12500",
+              "currency": "USD",
+              "description": "Extra revision"
+            },
+            {
+              "id": "shopday",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "115000",
+              "currency": "USD",
+              "description": "Shop day with the vehicle, plus travel"
+            },
+            {
+              "id": "pack50",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "1750000",
+              "currency": "USD",
+              "description": "50-file remote calibration pack"
+            },
+            {
+              "id": "pack100",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "2750000",
+              "currency": "USD",
+              "description": "100-file remote calibration pack"
+            },
+            {
+              "id": "pack250",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "4950000",
+              "currency": "USD",
+              "description": "250-file remote calibration pack"
+            },
+            {
+              "id": "unlimited",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "750000",
+              "currency": "USD",
+              "description": "Unlimited remote files for 1 year, one tuner seat"
+            },
+            {
+              "id": "partner_standard",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "29500",
+              "currency": "USD",
+              "description": "Partner Standard listing, 1 year"
+            },
+            {
+              "id": "partner_premium",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "79500",
+              "currency": "USD",
+              "description": "Partner Premium listing, 1 year"
+            },
+            {
+              "id": "manufacturer",
+              "intent": "charge",
+              "method": "stripe",
+              "amount": "450000",
+              "currency": "USD",
+              "description": "Manufacturer sponsor, 1 year"
+            }
+          ]
         }
       },
       "options": {
@@ -843,5 +956,15 @@
     {
       "sessionCookie": []
     }
-  ]
+  ],
+  "x-service-info": {
+    "name": "Black Flag Tuning",
+    "categories": [
+      "tuning",
+      "performance-parts",
+      "diagnostics",
+      "automotive"
+    ],
+    "description": "Remote calibrations, log reviews, tuning desk access, and partner listings paid through Stripe Checkout."
+  }
 }

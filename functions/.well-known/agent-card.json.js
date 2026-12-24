@@ -21,7 +21,19 @@ const BODY = {
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "stateTransitionHistory": false
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/AP2/tree/v0.1.0",
+        "description": "Agent Payments Protocol merchant support",
+        "required": true,
+        "params": {
+          "roles": [
+            "merchant"
+          ]
+        }
+      }
+    ]
   },
   "defaultInputModes": [
     "text/plain",

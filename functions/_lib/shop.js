@@ -45,6 +45,11 @@ const PUBLIC_PATHS = new Set([
   "/.well-known/jwks.json",
   "/.well-known/oauth-protected-resource",
   "/.well-known/agent-card.json",
+  "/.well-known/mcp/server-card.json",
+  "/.well-known/http-message-signatures-directory",
+  "/.well-known/acp.json",
+  "/.well-known/ucp",
+  "/webmcp.js",
 ]);
 
 const PUBLIC_API = new Set([
