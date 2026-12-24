@@ -20,6 +20,7 @@ import {
 import { openStripePortal } from "./functions/_lib/billing.js";
 import { createReply, createThread, getThread, listThreads } from "./lib/forum.mjs";
 import { onRequestPost as checkoutPost, onRequestOptions as checkoutOptions } from "./functions/api/checkout.js";
+import { migrate } from "./scripts/migrate.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT || 8780);
@@ -35,6 +36,12 @@ const publicFiles = new Set([
   join(root, "diy.html"),
   join(root, "diagnostics.html"),
   join(root, "diagnostics.js"),
+  join(root, "forum.html"),
+  join(root, "forum.js"),
+  join(root, "parts/index.html"),
+  join(root, "parts/catalog.css"),
+  join(root, "parts/catalog.js"),
+  join(root, "parts/affiliate.js"),
   join(root, "desk/icon.svg"),
   join(root, "desk/icon.png"),
   join(root, "desk/logo.svg"),
@@ -81,6 +88,33 @@ function loginLocation(req) {
   const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
   const next = `${url.pathname}${url.search}`;
   return `/account.html?next=${encodeURIComponent(next)}`;
+}
+
+function wantsDocument(req, file) {
+  if (file && file.endsWith(".html")) return true;
+  const dest = req.headers["sec-fetch-dest"];
+  return dest === "document" || dest === "iframe";
+}
+
+function sendPageError(res) {
+  res.writeHead(500, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+  res.end(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop unavailable — Black Flag Tuning</title>
+<link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">Shop</p>
+  <h1>This page could not load.</h1>
+  <p class="lede">The account service failed. Refresh the page, or open Account and try again.</p>
+  <p><a class="btn" href="/account.html">Account</a> · <a href="/">Home</a></p>
+</main>
+</body>
+</html>`);
 }
 
 function sendLogin(req, res, file) {
@@ -218,16 +252,21 @@ async function toRequest(req) {
 
 function safeFile(urlPath) {
   let path = decodeURIComponent(urlPath.split("?")[0]);
-  if (path === "/") path = "/index.html";
+  if (path === "/" || path === "") path = "/index.html";
   if (path.endsWith("/")) path += "index.html";
-  const file = normalize(join(root, path.replace(/^\/+/, "")));
+  let file = normalize(join(root, path.replace(/^\/+/, "")));
   if (!file.startsWith(root)) return "";
   if (file.includes(`${join(root, ".git")}`) || file.includes(`${join(root, ".pglite")}`) || file.includes(`${join(root, "node_modules")}`)) return "";
-  if (!existsSync(file) || !statSync(file).isFile()) return "";
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if ((!existsSync(file) || !statSync(file).isFile()) && !extname(file)) {
+    const html = `${file}.html`;
+    if (html.startsWith(root) && existsSync(html) && statSync(html).isFile()) file = html;
+  }
+  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return "";
   return file;
 }
 
-createServer(async (req, res) => {
+async function handler(req, res) {
   try {
     if ((req.url || "").startsWith("/api/")) {
       await handleApi(req, res);
@@ -249,6 +288,28 @@ createServer(async (req, res) => {
     res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
     createReadStream(file).pipe(res);
   } catch (error) {
-    send(res, 500, { error: "Account service failed." });
+    let file = "";
+    try { file = safeFile(req.url || "/"); } catch { file = ""; }
+    if ((req.url || "").startsWith("/api/")) {
+      send(res, 500, { error: "Account service failed." });
+      return;
+    }
+    if (wantsDocument(req, file) || !file) {
+      sendPageError(res);
+      return;
+    }
+    res.writeHead(500, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
+    res.end("This file could not load.");
   }
-}).listen(port, host, () => console.log(`listening on ${host}:${port}`));
+}
+
+async function start() {
+  try {
+    await migrate();
+  } catch {
+    console.error("Database migrate failed.");
+  }
+  createServer(handler).listen(port, host, () => console.log(`listening on ${host}:${port}`));
+}
+
+start();
