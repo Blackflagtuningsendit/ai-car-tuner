@@ -43,6 +43,16 @@ const BODY = {
             "merchant"
           ]
         }
+      },
+      {
+        "uri": "https://github.com/google-agentic-commerce/ap2/v1",
+        "description": "Agent Payments Protocol (AP2) merchant role",
+        "required": false,
+        "params": {
+          "roles": [
+            "merchant"
+          ]
+        }
       }
     ]
   },
@@ -131,6 +141,16 @@ const BODY = {
       "uri": "https://github.com/google-agentic-commerce/AP2/tree/v0.1.0",
       "description": "Agent Payments Protocol merchant support",
       "required": true,
+      "params": {
+        "roles": [
+          "merchant"
+        ]
+      }
+    },
+    {
+      "uri": "https://github.com/google-agentic-commerce/ap2/v1",
+      "description": "Agent Payments Protocol (AP2) merchant role",
+      "required": false,
       "params": {
         "roles": [
           "merchant"
