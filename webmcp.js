@@ -11,7 +11,8 @@
     { name: "open_tuning_desk", description: "Open the Black Flag Tuning garage desk: live simulator, OBD gauges, read-only scan, parts math, and tune sheets.", inputSchema: { type: "object", properties: {} }, execute: async function () { return go("/desk/"); } },
     { name: "browse_parts", description: "Browse the Black Flag Tuning performance parts catalog.", inputSchema: { type: "object", properties: { query: { type: "string", description: "Optional part or vehicle search." } } }, execute: async function (input) { var q = input && input.query ? "?q=" + encodeURIComponent(input.query) : ""; return go("/parts/" + q); } },
     { name: "open_forum", description: "Open the Black Flag Tuning forum for builds and tuning questions (free account required).", inputSchema: { type: "object", properties: {} }, execute: async function () { return go("/forum"); } },
-    { name: "view_diagnostics", description: "Open the Black Flag Tuning diagnostics page with common powertrain codes.", inputSchema: { type: "object", properties: {} }, execute: async function () { return go("/diagnostics.html"); } }
+    { name: "view_diagnostics", description: "Open the Black Flag Tuning diagnostics page with common powertrain codes.", inputSchema: { type: "object", properties: {} }, execute: async function () { return go("/diagnostics.html"); } },
+    { name: "open_live_gauges", description: "Open the Black Flag Tuning live OBD-II gauge dashboard. Demo mode runs without an adapter; Bluetooth or serial can connect a real ELM327.", inputSchema: { type: "object", properties: {} }, execute: async function () { return go("/gauges/"); } }
   ];
   tools.forEach(function (tool) {
     try {

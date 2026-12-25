@@ -3,9 +3,14 @@
  * Set STRIPE_SECRET_KEY in Cloudflare Pages → Settings → Environment variables.
  */
 import { customerForAccount } from "../_lib/billing.js";
+import { grantGodCode } from "../_lib/entitlements.js";
 import { accountFromRequest, ensureSchema, setStripeCustomer } from "../_lib/shop.js";
 
 const PLANS = {
+  gauges_pro: { name: "Black Flag — Live gauges and timers", amount: 1000, mode: "payment" },
+  obd_diagnostics: { name: "Black Flag — OBD-II diagnostics", amount: 2000, mode: "payment" },
+  obd_datalogging: { name: "Black Flag — Cloud datalogging", amount: 2000, mode: "payment" },
+  obd_tunes: { name: "Black Flag — Tune management", amount: 2000, mode: "payment" },
   desk: { name: "Black Flag — Desk", amount: 5000, mode: "payment" },
   log: { name: "Black Flag — Log review", amount: 17500, mode: "payment" },
   street: { name: "Black Flag — Street file", amount: 49500, mode: "payment" },
@@ -40,11 +45,17 @@ function shopOrigin(value, requestOrigin) {
 
 function shopUrl(value, requestOrigin, fallback) {
   if (!value) return fallback;
-  const origin = shopOrigin(value, requestOrigin);
+  let url;
+  try { url = new URL(value, requestOrigin); } catch { return fallback; }
+  const origin = shopOrigin(url.origin, requestOrigin);
   if (!origin) return fallback;
-  const url = new URL(value);
   if (url.origin !== origin) return fallback;
   return url.toString();
+}
+
+function withCheckoutSession(url) {
+  if (!url || url.includes("session_id=")) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}session_id={CHECKOUT_SESSION_ID}`;
 }
 
 function json(body, status, corsOrigin) {
@@ -91,7 +102,11 @@ export async function onRequestPost({ request, env }) {
       const expected = String(env.GOD_CODE || "").trim();
       if (!expected) return json({ error: "Test buys are off until GOD_CODE is saved." }, 503);
       if (!sameCode(testCode, expected)) return json({ error: "That test code did not match." }, 401);
-      return json({ granted: true, plan: plan.name, charged: false });
+      if (env.DB) {
+        const granted = await grantGodCode(env.DB, env, account, key, testCode);
+        if (granted.error) return json({ error: granted.error }, granted.status || 400);
+      }
+      return json({ granted: true, plan: plan.name, charged: false, lookup_key: key });
     }
 
 
@@ -109,8 +124,9 @@ export async function onRequestPost({ request, env }) {
 
     const origin = new URL(request.url).origin;
     const corsOrigin = shopOrigin(request.headers.get("origin"), origin);
-    const success = shopUrl(body.success_url, origin, `${origin}/?paid=1`);
-    const cancel = shopUrl(body.cancel_url, origin, `${origin}/#prices`);
+    const returned = shopUrl(body.return_to, origin, "");
+    const success = withCheckoutSession(returned || shopUrl(body.success_url, origin, `${origin}/?paid=1`));
+    const cancel = shopUrl(body.cancel_url, origin, returned || `${origin}/#prices`);
 
     const params = new URLSearchParams();
     params.set("mode", plan.mode);
@@ -135,6 +151,8 @@ export async function onRequestPost({ request, env }) {
     params.set("line_items[0][price_data][product_data][name]", plan.name);
     params.set("line_items[0][price_data][product_data][tax_code]", "txcd_10000000");
     params.set("metadata[lookup_key]", key);
+    params.set("metadata[account_id]", account.id);
+    params.set("client_reference_id", account.id);
     params.set("metadata[source]", "blackflagtuning.com");
     if (body.listing_name) params.set("metadata[listing_name]", String(body.listing_name).slice(0, 200));
 

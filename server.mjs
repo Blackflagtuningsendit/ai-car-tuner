@@ -48,6 +48,16 @@ const publicFiles = new Set([
   join(root, "desk/logo.png"),
   join(root, "desk/blue-eye-wolf.png"),
   join(root, "desk/fonts/GreatVibes-Regular.ttf"),
+  join(root, "webmcp.js"),
+  join(root, "gauges/index.html"),
+  join(root, "gauges/gauges.css"),
+  join(root, "gauges/pids.js"),
+  join(root, "gauges/sim.js"),
+  join(root, "gauges/elm.js"),
+  join(root, "gauges/app.js"),
+  join(root, "gauges/obd.js"),
+  join(root, "gauges/perf.js"),
+  join(root, "gauges/workbench.js"),
 ]);
 const types = {
   ".html": "text/html; charset=utf-8",

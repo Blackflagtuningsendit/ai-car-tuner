@@ -604,6 +604,10 @@
                   "lookup_key": {
                     "type": "string",
                     "enum": [
+                      "gauges_pro",
+                      "obd_diagnostics",
+                      "obd_datalogging",
+                      "obd_tunes",
                       "desk",
                       "log",
                       "street",
@@ -622,6 +626,10 @@
                   "plan": {
                     "type": "string",
                     "enum": [
+                      "gauges_pro",
+                      "obd_diagnostics",
+                      "obd_datalogging",
+                      "obd_tunes",
                       "desk",
                       "log",
                       "street",

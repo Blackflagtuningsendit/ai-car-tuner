@@ -98,6 +98,20 @@ const BODY = {
       ]
     },
     {
+      "id": "live-gauges",
+      "name": "Live OBD gauges",
+      "description": "Open the customizable live gauge dashboard. Demo mode runs without an adapter; Bluetooth or serial can connect an ELM327.",
+      "tags": [
+        "gauges",
+        "obd",
+        "bluetooth",
+        "pids"
+      ],
+      "examples": [
+        "Open the live gauges"
+      ]
+    },
+    {
       "id": "forum",
       "name": "Forum",
       "description": "Signed-in members share builds and ask tuning questions in the Black Flag Tuning forum.",

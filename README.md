@@ -2,7 +2,7 @@
 
 Shop page for [blackflagtuning.com](https://blackflagtuning.com). Calibrations cover cars and trucks. The garage desk lives in `desk/`.
 
-The homepage also links Dreamers, the dyno gauges, car diagnostics, [tools.html](tools.html) for which tool covers which make, and [unlock-yourself.html](unlock-yourself.html) for unlocking a controller.
+The homepage also links Dreamers, the [live gauges](gauges/), car diagnostics, [tools.html](tools.html) for which tool covers which make, and [unlock-yourself.html](unlock-yourself.html) for unlocking a controller. The gauge dash is Torque-style: demo mode without an adapter, Web Bluetooth for BLE ELM327 dongles, and Web Serial for USB or classic-Bluetooth serial. Live connect and performance timers unlock with the $10 gauges plan or any paid plan. Diagnostics, cloud datalogging, and the tune vault unlock with the $20 modules or the matching Desk, Log, or Tune plan.
 
 A free account is required before the shop, desk, parts catalog, or [forum.html](forum.html) will open. The forum is for builds and general questions. Accounts and posts live in the app database.
 
