@@ -1,5 +1,9 @@
 const STORE = "blackflag.phone.v1";
 const MAIL = "scott@blackflagtuning.com";
+// The Play and App Store builds load from file:. Store billing rules cover the Desk (software in the browser),
+// so those builds leave it out. Calibration work, packs, and listings are services used outside the app.
+const STORE_BUILD = location.protocol === "file:";
+const STORE_HIDDEN = new Set(["desk"]);
 
 const sim = { throttle: 0.18, speed: 0, rpm: 750, boost: -6, afr: 14.7, gear: 1 };
 let raf = 0;
@@ -184,11 +188,16 @@ function viewHome() {
     <div class="stack">
       <button class="btn" type="button" data-tab="menu">See the menu</button>
       <button class="ghost" type="button" data-tab="garage">Open the garage</button>
-      <a class="ghost" href="../diagnostics.html">Car diagnostic</a>
-      <a class="ghost" href="https://blackflagtuning.com/desk/">Full desk in the browser</a>
+      <a class="ghost" href="https://blackflagtuning.com/diagnostics">Car diagnostic</a>
+      ${STORE_BUILD ? "" : `<a class="ghost" href="https://blackflagtuning.com/desk/">Full desk in the browser</a>`}
     </div>
     <p class="sub" style="margin-top:16px">The phone does not flash an ECU. Keys and immobilizers are not part of this shop.</p>
+    <p class="sub"><a href="https://blackflagtuning.com/privacy">Privacy</a></p>
   `;
+}
+
+function menuItems(group) {
+  return STORE_BUILD ? group.items.filter((item) => !STORE_HIDDEN.has(item.key)) : group.items;
 }
 
 function viewMenu() {
@@ -196,7 +205,7 @@ function viewMenu() {
     <h2>${esc(group.title)}</h2>
     <p class="sub">${esc(group.note)}</p>
     <div class="stack">
-      ${group.items.map((item) => `
+      ${menuItems(group).map((item) => `
         <article class="card">
           <div class="eyebrow">${esc(item.name)}</div>
           <div class="price">${esc(item.price)}</div>
@@ -304,7 +313,8 @@ function viewGauges() {
 }
 
 function viewAsk() {
-  const options = LINES.map((line, i) => `<option${i === 2 ? " selected" : ""}>${esc(line)}</option>`).join("");
+  const lines = STORE_BUILD ? LINES.filter((line) => !line.startsWith("Desk ")) : LINES;
+  const options = lines.map((line) => `<option${line.startsWith("Street file") ? " selected" : ""}>${esc(line)}</option>`).join("");
   return `
     <h1>Tell us the vehicle</h1>
     <p class="lede">This opens an email to Black Flag. Include the year, engine, fuel, and mods.</p>
