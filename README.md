@@ -31,7 +31,8 @@ Hosting target: **Cloudflare Pages** (see `docs/CLOUDFLARE.md`). Pay buttons cal
 
 The phone app is `phone/`. On a phone, open [blackflagtuning.com/phone](https://blackflagtuning.com/phone/) and add it to the home screen (Android install, or Safari Share → Add to Home Screen). The same UI is the store project:
 
-- `android/` — Android Studio. Application id `com.blackflagtuning.app`. Open the folder and run on a phone. Pay links open the site in the browser.
+- `android/` — Android Studio. Application id `com.blackflagtuning.app`, target SDK 36. Open the folder and run on a phone. Pay links open the site in the browser. The Play bundle is `cd android && ./gradlew bundleRelease`, signed with the upload key from `android/keystore.properties` (not in git) or the `BFT_UPLOAD_*` environment variables. Raise `versionCode` in `android/app/build.gradle` for every upload.
+- The store builds load `phone/` from `file:` and leave out the Desk ($50 browser software), because Play and App Store billing rules cover it. Calibration work, packs, and listings stay. The privacy policy is [privacy.html](privacy.html).
 - `ios/` — Xcode. Bundle id `com.blackflagtuning.app`, iPhone. Open `ios/BlackFlagTuning.xcodeproj`, set your team, and run.
 
 The phone does not flash a controller and does not program keys. Estimates are a conversation for HP Tuners, EFI Live, or MHD.

@@ -19,6 +19,8 @@ const PUBLIC_PATHS = new Set([
   "/diy.html",
   "/diagnostics.html",
   "/diagnostics.js",
+  "/privacy",
+  "/privacy.html",
   "/forum.html",
   "/forum.js",
   "/parts",

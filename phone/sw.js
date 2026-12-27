@@ -1,4 +1,4 @@
-const CACHE = "blackflag-phone-1";
+const CACHE = "blackflag-phone-2";
 const FILES = [
   "./",
   "./index.html",
