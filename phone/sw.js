@@ -1,4 +1,4 @@
-const CACHE = "blackflag-phone-2";
+const CACHE = "blackflag-phone-3";
 const FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const FILES = [
   "./app.js",
   "./catalog.js",
   "./physics.js",
+  "./premium.js",
+  "./premium.css",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

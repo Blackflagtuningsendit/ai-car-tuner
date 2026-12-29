@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Braking test — Black Flag Tuning</title>
+<link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shop.css">
+<link rel="stylesheet" href="track.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../"><i class="flag"></i><div><b>BLACK FLAG</b><span>Tuning</span></div></a>
+  <nav>
+    <a href="./">Track tools</a>
+    <a href="timer.html">0–60</a>
+    <a href="braking.html" aria-current="page">Braking</a>
+    <a href="gforce.html">G-force</a>
+    <a href="../phone/">App</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Stopping test</p>
+  <h1>Braking.</h1>
+  <p class="lede">60–0 or a custom start speed. GPS distance and time, plus accelerometer brake g. Demo mode works on a desktop.</p>
+  <div class="safety"><b>Closed course only.</b> Use this test on a closed course or track. Obey traffic laws. Leave room to stop.</div>
+  <div class="toolbar-2">
+    <label>Start mph<input id="start-mph" type="number" min="20" max="150" value="60"></label>
+    <label class="check"><input id="demo" type="checkbox" checked> Demo / simulated</label>
+    <button class="btn" type="button" id="arm">Arm stop</button>
+    <button class="ghost" type="button" id="reset">Reset</button>
+    <button class="ghost" type="button" id="save">Save run</button>
+  </div>
+  <p id="status" class="sub">Get to the start speed, arm, then brake hard in a straight line.</p>
+  <div class="speed-xl"><span id="mph">0</span> <small>mph</small></div>
+  <div class="track-readout">
+    <div class="track-stat"><span>Time</span><b id="etime">—</b></div>
+    <div class="track-stat"><span>Distance</span><b id="dist">—</b></div>
+    <div class="track-stat"><span>Peak brake</span><b id="bg">—</b></div>
+  </div>
+  <div id="lock"></div>
+  <table class="hist"><thead><tr><th>When</th><th>From</th><th>Time</th><th>Feet</th><th>Peak g</th></tr></thead><tbody id="hist"></tbody></table>
+</main>
+<script src="gate.js"></script>
+<script src="sensors.js"></script>
+<script src="braking.js"></script>
+</body>
+</html>

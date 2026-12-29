@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>G-force meter — Black Flag Tuning</title>
+<link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shop.css">
+<link rel="stylesheet" href="track.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../"><i class="flag"></i><div><b>BLACK FLAG</b><span>Tuning</span></div></a>
+  <nav>
+    <a href="./">Track tools</a>
+    <a href="timer.html">0–60</a>
+    <a href="braking.html">Braking</a>
+    <a href="gforce.html" aria-current="page">G-force</a>
+    <a href="../phone/">App</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Friction circle</p>
+  <h1>G-force.</h1>
+  <p class="lede">Live lateral, accel, and brake g. Peak hold and a recorded session. Demo mode draws a sample lap on a desktop.</p>
+  <div class="safety"><b>Closed course only.</b> Mount the phone. Use this meter on a closed course or track. Obey traffic laws.</div>
+  <div class="toolbar-2">
+    <label class="check"><input id="demo" type="checkbox" checked> Demo / simulated</label>
+    <button class="btn" type="button" id="start">Start meter</button>
+    <button class="ghost" type="button" id="record">Record session</button>
+    <button class="ghost" type="button" id="stop">Stop</button>
+    <button class="ghost" type="button" id="save">Save session</button>
+  </div>
+  <p id="status" class="sub">Start the meter. Demo runs a sample friction circle.</p>
+  <div class="g-wrap">
+    <canvas id="circle" width="320" height="320" aria-label="Friction circle"></canvas>
+    <div class="track-readout">
+      <div class="track-stat"><span>Lateral</span><b id="lat">0.00</b></div>
+      <div class="track-stat"><span>Accel</span><b id="acc">0.00</b></div>
+      <div class="track-stat"><span>Brake</span><b id="brk">0.00</b></div>
+      <div class="track-stat"><span>Peak lat</span><b id="plat">0.00</b></div>
+      <div class="track-stat"><span>Peak accel</span><b id="pacc">0.00</b></div>
+      <div class="track-stat"><span>Peak brake</span><b id="pbrk">0.00</b></div>
+    </div>
+  </div>
+  <div id="lock"></div>
+  <table class="hist"><thead><tr><th>When</th><th>Peak lat</th><th>Peak accel</th><th>Peak brake</th><th>Samples</th></tr></thead><tbody id="hist"></tbody></table>
+</main>
+<script src="gate.js"></script>
+<script src="sensors.js"></script>
+<script src="gforce.js"></script>
+</body>
+</html>

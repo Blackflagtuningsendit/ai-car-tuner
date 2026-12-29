@@ -55,7 +55,7 @@ a { color: inherit; }
 .tabs {
   flex: 0 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--line);
   background: #0c0d10;
   padding-bottom: env(safe-area-inset-bottom);
@@ -163,10 +163,9 @@ h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: 
 }
 .sheet { font-size: 14px; color: var(--muted); white-space: pre-wrap; }
 .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.gauge { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: center; }
+.gauge { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; }
 .gauge svg { width: 100%; height: auto; display: block; }
-.gauge .num { font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; margin-top: -8px; }
-.gauge .unit { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.gauge .pg { margin: 0 auto; }
 .speed { text-align: center; padding: 8px 0 4px; }
 .speed b { font-size: 72px; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 0.9; }
 .speed span { color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }

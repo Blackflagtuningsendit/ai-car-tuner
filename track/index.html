@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Track tools — Black Flag Tuning</title>
+<meta name="description" content="Phone GPS 0-60, braking, and G-force tools. Demo mode is free. Live sensors unlock with the existing gauges plan.">
+<link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shop.css">
+<link rel="stylesheet" href="track.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../">
+    <i class="flag"></i>
+    <div><b>BLACK FLAG</b><span>Tuning</span></div>
+  </a>
+  <nav>
+    <a href="../">Home</a>
+    <a href="../gauges/">Gauges</a>
+    <a href="../repair.html">Repair</a>
+    <a href="./" aria-current="page">Track tools</a>
+    <a href="../phone/">App</a>
+    <a href="../account.html">Account</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Pay to play</p>
+  <h1>Track tools.</h1>
+  <p class="lede">Phone GPS and motion sensors for launch, braking, and G-force. Demo mode works on a desktop. Live sensors unlock with the existing $10 gauges plan, or any paid plan.</p>
+  <div class="safety"><b>Closed course only.</b> Use these timers on a closed course or track. Obey traffic laws. Do not watch the phone while driving on public roads.</div>
+  <div id="hub-lock"></div>
+  <div class="module-grid">
+    <a class="card" href="timer.html"><b>0–60 timer</b><span>Launch detect, 0–30, 0–60, 60–130, saved runs.</span></a>
+    <a class="card" href="braking.html"><b>Braking test</b><span>60–0 or a custom speed. Distance, time, history.</span></a>
+    <a class="card" href="gforce.html"><b>G-force meter</b><span>Friction circle, peak lateral, accel, and brake g.</span></a>
+    <a class="card" href="../repair.html"><b>Auto repair</b><span>Code lookup to causes, steps, tools, and catalog parts.</span></a>
+    <a class="card" href="../gauges/"><b>Custom gauges</b><span>Already on the gauge dash. Layouts can save to your account.</span></a>
+  </div>
+  <p class="sub" id="hub-status" style="margin-top:1rem"></p>
+</main>
+<footer>
+  <div>Black Flag Tuning · blackflagtuning.com</div>
+  <div><a href="../">Home</a> · <a href="../phone/">Phone app</a></div>
+</footer>
+<script src="gate.js"></script>
+<script>
+  BFTGate.refresh().then(function (state) {
+    var paid = !!(state.capabilities && state.capabilities.gauges);
+    document.getElementById("hub-status").textContent = paid
+      ? "Live GPS and motion sensors are unlocked on this account."
+      : "Demo mode is free. Live phone sensors unlock with Live gauges and timers — $10.";
+    if (!paid) {
+      document.getElementById("hub-lock").innerHTML = BFTGate.lockCard({
+        title: "Live track sensors",
+        blurb: "Demo runs stay free. Unlock live GPS, DeviceMotion, and saved account history with the existing gauges plan.",
+        items: ["0–60 with launch detect", "60–0 braking", "G-force friction circle"],
+        plan: "gauges_pro",
+        planLabel: "Unlock live gauges and timers — $10",
+        next: "/track/"
+      });
+    }
+  });
+</script>
+</body>
+</html>

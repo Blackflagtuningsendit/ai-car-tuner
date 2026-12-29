@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>Auto repair — Black Flag Tuning</title>
+<meta name="description" content="Look up a diagnostic code, then follow likely causes, repair steps, tools, and parts from the catalog.">
+<link rel="icon" href="desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="track/track.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="./">
+    <i class="flag"></i>
+    <div>
+      <b>BLACK FLAG</b>
+      <span>Tuning</span>
+    </div>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="gauges/">Gauges</a>
+    <a href="diagnostics.html">Diagnostics</a>
+    <a href="repair.html" aria-current="page">Repair</a>
+    <a href="track/">Track tools</a>
+    <a href="parts/">Parts</a>
+    <a href="account.html">Account</a>
+    <a class="btn" href="desk/#diag">Open the desk</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Pay to play</p>
+  <h1>Auto repair.</h1>
+  <p class="lede">Start from a diagnostic code. The guide lists likely causes, repair steps, difficulty, tools, and matching parts from the catalog. Three full guides are free. After that, unlock diagnostics for $20, or use Desk, Log, or a Tune plan.</p>
+  <p class="note">This is guided help, not a factory manual. Confirm the chassis procedure before you buy parts. Catalysts, DPF, and SCR stay on the vehicle.</p>
+
+  <form id="repair-form" class="card">
+    <label>Code or symptom<input id="repair-q" name="q" autocomplete="off" placeholder="P0300 or misfire"></label>
+    <p><button class="btn" type="submit">Open repair guide</button></p>
+  </form>
+  <p id="repair-quota" class="sub"></p>
+  <div id="repair-lock"></div>
+  <div id="repair-guide"></div>
+  <div id="repair-parts"></div>
+</main>
+<footer>
+  <div>Black Flag Tuning · blackflagtuning.com<br>John Paul Jones was an American hero. In England, he was a pirate. Send it.</div>
+  <div><a href="diagnostics.html">Diagnostics</a> · <a href="parts/">Parts</a> · <a href="./">Home</a></div>
+</footer>
+<script src="diagnostics.js"></script>
+<script src="repair-data.js"></script>
+<script src="track/gate.js"></script>
+<script src="repair.js"></script>
+</body>
+</html>

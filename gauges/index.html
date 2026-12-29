@@ -9,6 +9,7 @@
 <link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shop.css">
 <link rel="stylesheet" href="gauges.css">
+<link rel="stylesheet" href="premium.css">
 <script src="../webmcp.js" defer></script>
 </head>
 <body class="gauges-page">
@@ -24,6 +25,8 @@
     <a href="../">Home</a>
     <a href="./" aria-current="page">Gauges</a>
     <a href="../diagnostics.html">Diagnostics</a>
+    <a href="../repair.html">Repair</a>
+    <a href="../track/">Track</a>
     <a href="../diy.html">DIY scan</a>
     <a href="../tools.html">Tools</a>
     <a href="../forum.html">Forum</a>
@@ -74,8 +77,19 @@
         <option value="metric">Metric</option>
       </select>
     </label>
+    <label>Theme
+      <select id="theme">
+        <option value="blackflag">Black Flag</option>
+        <option value="night">Night glow</option>
+        <option value="ice">Ice</option>
+        <option value="amber">Amber</option>
+        <option value="steel">Brushed steel</option>
+      </select>
+    </label>
     <button class="btn" type="button" id="btn-add">Add gauge</button>
     <button class="ghost" type="button" id="btn-save">Save layout</button>
+    <button class="ghost" type="button" id="btn-account">Save to account</button>
+    <button class="ghost" type="button" id="btn-load-account">Load account layout</button>
     <button class="ghost" type="button" id="btn-export">Export JSON</button>
     <label class="ghost" style="padding:.7rem 1.1rem; cursor:pointer">Import JSON<input id="import-file" type="file" accept="application/json" hidden></label>
     <button class="ghost" type="button" id="btn-log">Start log</button>
@@ -122,6 +136,7 @@
 </div>
 <div id="toast" role="status"></div>
 <script src="pids.js"></script>
+<script src="premium.js"></script>
 <script src="sim.js"></script>
 <script src="elm.js"></script>
 <script src="app.js"></script>

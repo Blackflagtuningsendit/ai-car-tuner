@@ -29,6 +29,7 @@ const PUBLIC_PATHS = new Set([
   "/parts/catalog.css",
   "/parts/catalog.js",
   "/parts/affiliate.js",
+  "/parts/data/catalog.json",
   "/desk/icon.svg",
   "/desk/icon.png",
   "/desk/logo.svg",
@@ -63,6 +64,24 @@ const PUBLIC_PATHS = new Set([
   "/gauges/obd.js",
   "/gauges/workbench.js",
   "/gauges/perf.js",
+  "/gauges/premium.js",
+  "/gauges/premium.css",
+  "/repair",
+  "/repair.html",
+  "/repair.js",
+  "/repair-data.js",
+  "/track",
+  "/track/",
+  "/track/index.html",
+  "/track/track.css",
+  "/track/gate.js",
+  "/track/sensors.js",
+  "/track/timer.html",
+  "/track/timer.js",
+  "/track/braking.html",
+  "/track/braking.js",
+  "/track/gforce.html",
+  "/track/gforce.js",
 ]);
 
 const PUBLIC_API = new Set([
@@ -259,6 +278,19 @@ export async function ensureSchema(db) {
       updated_at text not null
     )`),
     db.prepare("create index if not exists tune_revisions_account_idx on tune_revisions (account_id, updated_at desc)"),
+    db.prepare(`create table if not exists gauge_layouts (
+      account_id text primary key,
+      payload text not null,
+      updated_at text not null
+    )`),
+    db.prepare(`create table if not exists track_runs (
+      id text primary key,
+      account_id text not null,
+      kind text not null,
+      payload text not null,
+      created_at text not null
+    )`),
+    db.prepare("create index if not exists track_runs_account_idx on track_runs (account_id, kind, created_at desc)"),
   ]);
   try {
     await db.prepare("alter table accounts add column stripe_customer_id text").run();
@@ -402,6 +434,9 @@ export function isPublicPath(pathname) {
   if (PUBLIC_PATHS.has(pathname) || PUBLIC_API.has(pathname)) return true;
   if (pathname === "/gauges" || pathname.startsWith("/gauges/")) return true;
   if (pathname === "/diagnostics" || pathname === "/diy" || pathname === "/tools" || pathname === "/unlock-yourself") return true;
+  if (pathname === "/repair" || pathname.startsWith("/repair.")) return true;
+  if (pathname === "/parts/data/catalog.json") return true;
+  if (pathname === "/track" || pathname.startsWith("/track/")) return true;
   if (pathname === "/api/checkout" || pathname.startsWith("/api/")) return false;
   return false;
 }
