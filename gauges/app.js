@@ -18,6 +18,20 @@
   var toastTimer = 0;
   var editingId = "";
 
+  var THEMES = {
+    blackflag: { name: "Black Flag", face: "carbon", needle: "#ff2d2d", glow: "#c8102e", faceColor: "#101114", font: "condensed" },
+    night: { name: "Night glow", face: "carbon", needle: "#3ddc97", glow: "#3ddc97", faceColor: "#07140f", font: "mono" },
+    ice: { name: "Ice", face: "metal", needle: "#7fd0ff", glow: "#7fd0ff", faceColor: "#10161c", font: "sans" },
+    amber: { name: "Amber", face: "carbon", needle: "#ffb020", glow: "#ffb020", faceColor: "#16120a", font: "condensed" },
+    steel: { name: "Brushed steel", face: "metal", needle: "#ececed", glow: "#c8102e", faceColor: "#1a1c20", font: "sans" }
+  };
+
+  var FONTS = {
+    condensed: '"Arial Narrow", "Segoe UI", sans-serif',
+    sans: "ui-sans-serif, system-ui, sans-serif",
+    mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace'
+  };
+
   var PRESETS = {
     street: {
       name: "Street / Daily",
@@ -57,13 +71,26 @@
         g("map", "spark", "medium", "MAP", "#ffb020"),
         g("rpm", "spark", "large", "RPM", "#ff2d2d")
       ]
+    },
+    showcase: {
+      name: "Style showcase",
+      gauges: [
+        g("rpm", "radial", "large", "RPM", "#ff2d2d"),
+        g("speed", "glow", "large", "Speed", "#7fd0ff"),
+        g("boost", "bar", "medium", "Boost", "#ffb020"),
+        g("throttle", "barv", "medium", "Throttle", "#c8102e"),
+        g("afr", "digital", "medium", "AFR", "#3ddc97"),
+        g("coolant", "tile", "compact", "Coolant", "#ffb020"),
+        g("timing", "spark", "medium", "Timing", "#ececed"),
+        g("rpm", "shift", "medium", "Shift", "#ff2d2d")
+      ]
     }
   };
 
   function g(pidId, style, size, label, accent) {
     var def = P.catalogById(pidId);
     var range = P.defaultRangeForUnits(def, "imperial");
-    return {
+    return decorate({
       id: uid(),
       pidId: pidId,
       custom: null,
@@ -76,7 +103,18 @@
       danger: range.danger,
       accent: accent || "#c8102e",
       invertWarn: !!def.invertWarn
-    };
+    });
+  }
+
+  function decorate(gauge) {
+    var theme = THEMES[state && state.theme] || THEMES.blackflag;
+    gauge.face = gauge.face || theme.face;
+    gauge.faceColor = gauge.faceColor || theme.faceColor;
+    gauge.needle = gauge.needle || gauge.accent || theme.needle;
+    gauge.glow = gauge.glow || theme.glow;
+    gauge.font = gauge.font || theme.font;
+    gauge.unit = gauge.unit || "";
+    return gauge;
   }
 
   function uid() {
@@ -93,7 +131,9 @@
       demoMode: "auto",
       gauges: PRESETS.street.gauges.map(cloneGauge),
       customPids: [],
-      saved: {}
+      saved: {},
+      theme: "blackflag",
+      supported: []
     };
   }
 
@@ -115,6 +155,9 @@
       base.gauges = parsed.gauges;
       base.customPids = Array.isArray(parsed.customPids) ? parsed.customPids : [];
       base.saved = parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {};
+      base.theme = THEMES[parsed.theme] ? parsed.theme : "blackflag";
+      base.supported = Array.isArray(parsed.supported) ? parsed.supported : [];
+      base.gauges = base.gauges.map(decorate);
       return base;
     } catch (e) {
       return defaultState();
@@ -129,7 +172,9 @@
       demoMode: state.demoMode,
       gauges: state.gauges,
       customPids: state.customPids,
-      saved: state.saved
+      saved: state.saved,
+      theme: state.theme,
+      supported: state.supported
     }));
   }
 
@@ -158,9 +203,16 @@
   }
 
   function unitFor(gauge) {
+    if (gauge.unit) return gauge.unit;
     var meta = pidMeta(gauge);
     if (meta.kind === "custom") return meta.unit || "";
     return P.displayUnit(meta.kind, state.units) || meta.unit;
+  }
+
+  function pidAllowed(def) {
+    if (state.demo || !state.supported || !state.supported.length) return true;
+    var hex = String(def.pid || "").slice(-2).toUpperCase();
+    return state.supported.indexOf(hex) !== -1 || def.pid === "ATRV";
   }
 
   function siValue(gauge) {
@@ -254,6 +306,10 @@
     };
     var key = map[cmd];
     if (key) live[key] = decoded.value;
+    else {
+      live.custom = live.custom || {};
+      live.custom[cmd] = decoded.value;
+    }
     if (key === "lambda") live.afr = decoded.value * P.STOICH_GAS;
     if (key === "map") live.boost = P.boostFromMap(decoded.value, live.baro);
   }
@@ -311,32 +367,22 @@
     return "M " + s.x + " " + s.y + " A " + r + " " + r + " 0 " + large + " 0 " + e.x + " " + e.y;
   }
 
-  function renderRadial(gauge, value) {
+  function redlineT(gauge) {
     var min = Number(gauge.min);
     var max = Number(gauge.max);
-    var t = Number.isFinite(value) ? P.clamp((value - min) / (max - min || 1), 0, 1) : 0;
-    var start = -120;
-    var sweep = 240;
-    var angle = start + sweep * t;
-    var redT = gauge.danger != null ? P.clamp((gauge.danger - min) / (max - min || 1), 0, 1) : 1;
-    var redStart = start + sweep * redT;
-    var ticks = "";
-    var n = gauge.size === "compact" ? 5 : 9;
-    for (var i = 0; i <= n; i += 1) {
-      var a = start + sweep * (i / n);
-      var p1 = polar(60, 64, 46, a);
-      var p2 = polar(60, 64, i % 2 === 0 ? 38 : 41, a);
-      ticks += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#6a6a72" stroke-width="1.4"/>';
-    }
-    var needle = polar(60, 64, 34, angle);
-    return '<svg viewBox="0 0 120 92" class="dial" aria-hidden="true">' +
-      '<path d="' + arcPath(60, 64, 46, start, start + sweep) + '" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round"/>' +
-      '<path d="' + arcPath(60, 64, 46, start, angle) + '" fill="none" stroke="' + gauge.accent + '" stroke-width="8" stroke-linecap="round"/>' +
-      (redT < 1 ? '<path d="' + arcPath(60, 64, 46, redStart, start + sweep) + '" fill="none" stroke="#c8102e" stroke-width="8" stroke-linecap="round" opacity=".85"/>' : "") +
-      ticks +
-      '<line class="needle" x1="60" y1="64" x2="' + needle.x + '" y2="' + needle.y + '" stroke="#f3f5f7" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<circle cx="60" cy="64" r="3.4" fill="' + gauge.accent + '"/>' +
-      "</svg>";
+    if (gauge.danger == null) return 0.84;
+    return P.clamp((gauge.danger - min) / (max - min || 1), 0, 1);
+  }
+
+  function renderRadial(gauge, value) {
+    return window.BFTPremium.markup("dash-" + gauge.id, {
+      face: gauge.face,
+      glow: gauge.glow || gauge.accent,
+      needle: gauge.needle || gauge.accent,
+      unit: unitFor(gauge),
+      redline: redlineT(gauge),
+      ticks: gauge.size === "compact" ? 8 : 10
+    });
   }
 
   function renderBar(gauge, value) {
@@ -344,8 +390,23 @@
     var max = Number(gauge.max);
     var t = Number.isFinite(value) ? P.clamp((value - min) / (max - min || 1), 0, 1) : 0;
     var warnT = gauge.warn != null ? P.clamp((gauge.warn - min) / (max - min || 1), 0, 1) : 1;
-    return '<div class="bar-track"><i class="bar-fill" style="width:' + (t * 100).toFixed(1) + "%;background:" + gauge.accent + '"></i>' +
-      '<b class="bar-warn" style="left:' + (warnT * 100).toFixed(1) + '%"></b></div>';
+    var vertical = gauge.style === "barv";
+    return '<div class="bar-track' + (vertical ? " vertical" : "") + '"><i class="bar-fill" style="' +
+      (vertical ? "height:" : "width:") + (t * 100).toFixed(1) + "%;background:" + (gauge.needle || gauge.accent) + '"></i>' +
+      '<b class="bar-warn" style="' + (vertical ? "bottom:" : "left:") + (warnT * 100).toFixed(1) + '%"></b></div>';
+  }
+
+  function renderShift(gauge, value) {
+    var min = Number(gauge.min);
+    var max = Number(gauge.max);
+    var t = Number.isFinite(value) ? P.clamp((value - min) / (max - min || 1), 0, 1) : 0;
+    var html = '<div class="shift-row">';
+    for (var i = 0; i < 12; i += 1) {
+      var on = t >= (i + 1) / 12;
+      var hot = i > 8;
+      html += '<i class="shift-led' + (on ? " on" : "") + (hot ? " hot" : "") + '" style="--led:' + (hot ? "#ff2d2d" : (gauge.glow || gauge.accent)) + '"></i>';
+    }
+    return html + "</div>";
   }
 
   function renderSpark(gauge) {
@@ -369,9 +430,10 @@
     var level = alertLevel(gauge, value);
     var peak = peaks[gauge.id] || {};
     var body = "";
-    if (gauge.style === "radial") body = renderRadial(gauge, value);
-    else if (gauge.style === "bar") body = renderBar(gauge, value);
+    if (gauge.style === "radial" || gauge.style === "glow") body = renderRadial(gauge, value);
+    else if (gauge.style === "bar" || gauge.style === "barv") body = renderBar(gauge, value);
     else if (gauge.style === "spark") body = renderSpark(gauge);
+    else if (gauge.style === "shift") body = renderShift(gauge, value);
     var extra = "";
     if (meta.kind === "boost" && state.units !== "metric" && Number.isFinite(value) && value < 0) {
       extra = '<span class="vac">' + P.vacuumInHg(P.fromDisplay("boost", value, state.units)).toFixed(1) + " inHg vac</span>";
@@ -379,7 +441,7 @@
     var peakLine = gauge.style === "digital"
       ? '<span class="peaks">min ' + P.formatValue(peak.min, meta.decimals) + " · max " + P.formatValue(peak.max, meta.decimals) + "</span>"
       : "";
-    return '<article class="gauge size-' + gauge.size + " style-" + gauge.style + (level ? " alert-" + level : "") + '" data-id="' + gauge.id + '" style="--accent:' + gauge.accent + '">' +
+    return '<article class="gauge size-' + gauge.size + " style-" + gauge.style + " face-" + (gauge.face || "carbon") + (level ? " alert-" + level : "") + '" data-id="' + gauge.id + '" style="--accent:' + (gauge.needle || gauge.accent) + ";--glow:" + (gauge.glow || gauge.accent) + ";--face:" + (gauge.faceColor || "#101114") + ";font-family:" + (FONTS[gauge.font] || FONTS.sans) + '">' +
       '<header><b>' + esc(gauge.label) + "</b><span>" + esc(unit) + "</span></header>" +
       body +
       '<div class="readout"><strong>' + text + "</strong>" + extra + peakLine + "</div>" +
@@ -413,17 +475,20 @@
       var level = alertLevel(gauge, value);
       card.classList.toggle("alert-warn", level === "warn");
       card.classList.toggle("alert-danger", level === "danger");
-      if (gauge.style === "radial") {
-        var wrap = document.createElement("div");
-        wrap.innerHTML = renderRadial(gauge, value);
-        var old = card.querySelector("svg.dial");
-        if (old) old.replaceWith(wrap.firstChild);
-      } else if (gauge.style === "bar") {
+      if (gauge.style === "radial" || gauge.style === "glow") {
+        var peak = peaks[gauge.id] && peaks[gauge.id].max;
+        if (window.BFTPremium) BFTPremium.set("dash-" + gauge.id, value, gauge.min, gauge.max, peak);
+      } else if (gauge.style === "bar" || gauge.style === "barv") {
         var fill = card.querySelector(".bar-fill");
         if (fill && Number.isFinite(value)) {
           var t = P.clamp((value - gauge.min) / (gauge.max - gauge.min || 1), 0, 1);
-          fill.style.width = (t * 100).toFixed(1) + "%";
+          if (gauge.style === "barv") fill.style.height = (t * 100).toFixed(1) + "%";
+          else fill.style.width = (t * 100).toFixed(1) + "%";
         }
+      } else if (gauge.style === "shift") {
+        var leds = card.querySelectorAll(".shift-led");
+        var st = Number.isFinite(value) ? P.clamp((value - gauge.min) / (gauge.max - gauge.min || 1), 0, 1) : 0;
+        leds.forEach(function (led, i) { led.classList.toggle("on", st >= (i + 1) / 12); });
       } else if (gauge.style === "spark") {
         var spark = card.querySelector("svg.spark");
         if (spark) {
@@ -481,13 +546,79 @@
 
   function fillPresetSelect() {
     var sel = document.getElementById("preset");
-    var html = '<option value="street">Street / Daily</option><option value="track">Track / WOT Pull</option><option value="tuning">Tuning &amp; Fuel Trims</option>';
+    var html = '<option value="street">Street / Daily</option><option value="track">Track / WOT Pull</option><option value="tuning">Tuning &amp; Fuel Trims</option><option value="showcase">Style showcase</option>';
     Object.keys(state.saved).forEach(function (name) {
       html += '<option value="saved:' + esc(name) + '">' + esc(name) + "</option>";
     });
     html += '<option value="custom">Custom layout</option>';
     sel.innerHTML = html;
     sel.value = state.preset.indexOf("saved:") === 0 || PRESETS[state.preset] ? state.preset : "custom";
+  }
+
+  function applyTheme(key) {
+    var theme = THEMES[key] || THEMES.blackflag;
+    state.theme = THEMES[key] ? key : "blackflag";
+    state.gauges = state.gauges.map(function (gauge) {
+      gauge.face = theme.face;
+      gauge.faceColor = theme.faceColor;
+      gauge.needle = theme.needle;
+      gauge.glow = theme.glow;
+      gauge.font = theme.font;
+      gauge.accent = theme.needle;
+      return gauge;
+    });
+    saveState();
+    renderGrid();
+    toast(theme.name + " theme applied");
+  }
+
+  async function saveAccountLayout() {
+    var res = await fetch("/api/gauge-layout", {
+      method: "PUT",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        layout: {
+          units: state.units,
+          preset: state.preset,
+          gauges: state.gauges,
+          customPids: state.customPids,
+          saved: state.saved,
+          theme: state.theme
+        }
+      })
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (res.status === 401) {
+      location.href = "/account?next=" + encodeURIComponent("/gauges/");
+      return;
+    }
+    toast(res.ok ? "Layout saved to your account" : (data.error || "Could not save layout"));
+  }
+
+  async function loadAccountLayout() {
+    var res = await fetch("/api/gauge-layout", { credentials: "same-origin" });
+    var data = await res.json().catch(function () { return {}; });
+    if (res.status === 401) {
+      location.href = "/account?next=" + encodeURIComponent("/gauges/");
+      return;
+    }
+    if (!data.layout || !Array.isArray(data.layout.gauges)) {
+      toast("No account layout saved yet");
+      return;
+    }
+    state.gauges = data.layout.gauges.map(decorate);
+    state.customPids = Array.isArray(data.layout.customPids) ? data.layout.customPids : state.customPids;
+    state.saved = data.layout.saved && typeof data.layout.saved === "object" ? data.layout.saved : state.saved;
+    if (data.layout.units === "metric" || data.layout.units === "imperial") state.units = data.layout.units;
+    if (THEMES[data.layout.theme]) state.theme = data.layout.theme;
+    state.preset = data.layout.preset || "custom";
+    saveState();
+    document.getElementById("units").value = state.units;
+    document.getElementById("theme").value = state.theme;
+    fillPresetSelect();
+    renderGrid();
+    toast("Account layout loaded");
   }
 
   function applyPreset(key) {
@@ -530,7 +661,7 @@
     var modal = document.getElementById("modal");
     var gauge = state.gauges.filter(function (x) { return x.id === editingId; })[0];
     document.getElementById("modal-title").textContent = gauge ? "Customize gauge" : "Add gauge";
-    var pidOptions = P.CATALOG.map(function (p) {
+    var pidOptions = P.CATALOG.filter(pidAllowed).map(function (p) {
       return '<option value="' + p.id + '"' + (gauge && gauge.pidId === p.id ? " selected" : "") + ">" + esc(p.name) + " · " + p.pid + "</option>";
     }).join("");
     state.customPids.forEach(function (c) {
@@ -540,10 +671,14 @@
       '<label>PID<select id="f-pid">' + pidOptions + "</select></label>" +
       '<label>Label<input id="f-label" value="' + esc(gauge ? gauge.label : "") + '"></label>' +
       '<label>Style<select id="f-style">' +
-        opt("radial", "Radial analog", gauge && gauge.style) +
-        opt("bar", "Linear / boost bar", gauge && gauge.style) +
-        opt("digital", "Digital + peak hold", gauge && gauge.style) +
-        opt("spark", "Live sparkline", gauge && gauge.style) +
+        opt("radial", "Analog sweep dial", gauge && gauge.style) +
+        opt("glow", "White-face glow", gauge && gauge.style) +
+        opt("bar", "Horizontal bar", gauge && gauge.style) +
+        opt("barv", "Vertical bar", gauge && gauge.style) +
+        opt("digital", "Digital readout", gauge && gauge.style) +
+        opt("tile", "Big-number tile", gauge && gauge.style) +
+        opt("spark", "Sparkline / trend", gauge && gauge.style) +
+        opt("shift", "LED shift light", gauge && gauge.style) +
       "</select></label>" +
       '<label>Size<select id="f-size">' +
         opt("compact", "Compact", gauge && gauge.size) +
@@ -554,9 +689,12 @@
       '<label>Max<input id="f-max" type="number" step="any" value="' + (gauge ? gauge.max : 100) + '"></label></div>' +
       '<div class="pair"><label>Warning<input id="f-warn" type="number" step="any" value="' + (gauge && gauge.warn != null ? gauge.warn : "") + '"></label>' +
       '<label>Redline / danger<input id="f-danger" type="number" step="any" value="' + (gauge && gauge.danger != null ? gauge.danger : "") + '"></label></div>' +
-      '<label>Accent<select id="f-accent">' + ACCENTS.map(function (c) {
-        return '<option value="' + c + '"' + (gauge && gauge.accent === c ? " selected" : "") + ">" + c + "</option>";
-      }).join("") + "</select></label>" +
+      '<div class="pair"><label>Face color<input id="f-face" type="color" value="' + esc((gauge && gauge.faceColor) || "#101114") + '"></label>' +
+      '<label>Needle color<input id="f-needle" type="color" value="' + esc((gauge && (gauge.needle || gauge.accent)) || "#ff2d2d") + '"></label></div>' +
+      '<div class="pair"><label>Glow / backlight<input id="f-glow" type="color" value="' + esc((gauge && gauge.glow) || "#c8102e") + '"></label>' +
+      '<label>Face<select id="f-material">' + opt("carbon", "Dark carbon", gauge && gauge.face) + opt("metal", "Brushed metal", gauge && gauge.face) + "</select></label></div>" +
+      '<div class="pair"><label>Font<select id="f-font">' + opt("condensed", "Condensed", gauge && gauge.font) + opt("sans", "Sans", gauge && gauge.font) + opt("mono", "Mono", gauge && gauge.font) + "</select></label>" +
+      '<label>Units<input id="f-unit" value="' + esc(gauge && gauge.unit ? gauge.unit : "") + '" placeholder="mph, psi, °F"></label></div>' +
       '<details class="custom-pid"><summary>Custom user PID</summary>' +
       '<div class="pair"><label>Mode<input id="f-mode" value="01" maxlength="2"></label><label>PID hex<input id="f-pidhex" placeholder="0C" maxlength="2"></label></div>' +
       '<label>Name<input id="f-cname" placeholder="Custom PID"></label>' +
@@ -630,7 +768,13 @@
       max: Number(document.getElementById("f-max").value),
       warn: numOrNull(document.getElementById("f-warn").value),
       danger: numOrNull(document.getElementById("f-danger").value),
-      accent: document.getElementById("f-accent").value,
+      accent: document.getElementById("f-needle").value,
+      needle: document.getElementById("f-needle").value,
+      glow: document.getElementById("f-glow").value,
+      face: document.getElementById("f-material").value === "metal" ? "metal" : "carbon",
+      faceColor: document.getElementById("f-face").value,
+      font: document.getElementById("f-font").value,
+      unit: document.getElementById("f-unit").value.trim(),
       invertWarn: !custom && !!(P.catalogById(pidId) && P.catalogById(pidId).invertWarn)
     };
     if (editingId) {
@@ -680,7 +824,7 @@
       try {
         var data = JSON.parse(String(reader.result));
         if (!data || !Array.isArray(data.gauges)) throw new Error("That file is not a gauge layout.");
-        state.gauges = data.gauges;
+        state.gauges = data.gauges.map(decorate);
         state.customPids = Array.isArray(data.customPids) ? data.customPids : state.customPids;
         state.saved = data.saved && typeof data.saved === "object" ? data.saved : state.saved;
         if (data.units === "metric" || data.units === "imperial") state.units = data.units;
@@ -756,6 +900,20 @@
     return true;
   }
 
+  async function scanSupported() {
+    var found = [];
+    var bases = ["00", "20", "40", "60"];
+    for (var i = 0; i < bases.length; i += 1) {
+      try {
+        var raw = await elm.send("01" + bases[i], 2000);
+        found = found.concat(P.parseSupported(raw, bases[i]));
+      } catch (e) { /* a missing bank just ends the list */ }
+    }
+    state.supported = found;
+    saveState();
+    if (found.length) toast(found.length + " PIDs reported by the ECU");
+  }
+
   async function connectBle() {
     if (!(await liveAllowed())) return;
     try {
@@ -766,6 +924,7 @@
       saveState();
       updateConnectionUi();
       toast("Adapter ready");
+      await scanSupported();
       elm.startPolling(neededCommands, function (cmd, raw) { applyDecoded(cmd, raw); });
     } catch (e) {
       resumeDemoIfIdle();
@@ -788,6 +947,7 @@
       saveState();
       updateConnectionUi();
       toast("Serial adapter ready");
+      await scanSupported();
       elm.startPolling(neededCommands, function (cmd, raw) { applyDecoded(cmd, raw); });
     } catch (e) {
       resumeDemoIfIdle();
@@ -839,6 +999,7 @@
     document.getElementById("demo").checked = state.demo;
     document.getElementById("demo-mode").value = state.demoMode;
     document.getElementById("units").value = state.units;
+    if (document.getElementById("theme")) document.getElementById("theme").value = state.theme || "blackflag";
     fillPresetSelect();
     renderGrid();
     updateConnectionUi();
@@ -867,6 +1028,11 @@
     document.getElementById("preset").addEventListener("change", function (ev) {
       applyPreset(ev.target.value);
     });
+    document.getElementById("theme").addEventListener("change", function (ev) {
+      applyTheme(ev.target.value);
+    });
+    document.getElementById("btn-account").addEventListener("click", saveAccountLayout);
+    document.getElementById("btn-load-account").addEventListener("click", loadAccountLayout);
     document.getElementById("btn-add").addEventListener("click", function () { openModal(""); });
     document.getElementById("btn-ble").addEventListener("click", connectBle);
     document.getElementById("btn-serial").addEventListener("click", connectSerial);

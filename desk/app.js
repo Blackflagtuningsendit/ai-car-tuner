@@ -434,15 +434,17 @@ function paintDynamic(spec) {
   const speed = src ? (src.speed || 0) : sim.speed;
   const boost = src ? (src.boost || 0) : sim.boost;
   const afr = src ? (src.afr || 0) : sim.afr;
-  setText("g-rpm", Math.round(rpm));
-  setText("g-spd", fmt(speed, 1));
-  setText("g-boost", fmt(boost, 1));
-  setText("g-afr", fmt(afr, 2));
-  setArc("a-rpm", rpm, 0, spec.engine.redline);
-  setArc("a-spd", speed, 0, 160);
-  setArc("a-boost", boost, -10, Math.max(20, spec.boost + 6));
+  deskPeaks.rpm = Math.max(deskPeaks.rpm, rpm);
+  deskPeaks.spd = Math.max(deskPeaks.spd, speed);
+  deskPeaks.boost = Math.max(deskPeaks.boost, boost);
+  deskPeaks.afr = Math.max(deskPeaks.afr, afr || 0);
   const sto = STOICH[spec.fuel] || 14.7;
-  setArc("a-afr", afr, sto * 0.75, sto * 1.08);
+  if (window.BFTPremium) {
+    BFTPremium.set("a-rpm", rpm, 0, spec.engine.redline, deskPeaks.rpm);
+    BFTPremium.set("a-spd", speed, 0, 160, deskPeaks.spd);
+    BFTPremium.set("a-boost", boost, -10, Math.max(20, spec.boost + 6), deskPeaks.boost);
+    BFTPremium.set("a-afr", afr, sto * 0.75, sto * 1.08, deskPeaks.afr);
+  }
   setText("s-cool", Math.round(src ? (src.coolant || 0) : sim.coolant) + "°F");
   setText("s-iat", Math.round(src ? (src.iat || 0) : sim.iat) + "°F");
   setText("s-load", Math.round(src ? (src.load || 0) : sim.load) + "%");
@@ -467,13 +469,10 @@ function setArc(id, value, min, max) {
   n.setAttribute("stroke-dasharray", (t * 193).toFixed(1) + " 300");
 }
 
+const deskPeaks = { rpm: 0, spd: 0, boost: -10, afr: 0 };
+
 function gauge(arcId, valueId, label, color) {
-  return `<div class="gauge card"><svg viewBox="0 0 120 86">
-    <circle cx="60" cy="64" r="46" fill="none" stroke="#23262e" stroke-width="8" stroke-linecap="round"
-      stroke-dasharray="193 300" transform="rotate(140 60 64)"/>
-    <circle id="${arcId}" cx="60" cy="64" r="46" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"
-      stroke-dasharray="0 300" transform="rotate(140 60 64)"/>
-  </svg><div class="num" id="${valueId}">—</div><div class="unit">${label}</div></div>`;
+  return `<div class="gauge card">${BFTPremium.markup(arcId, { face: "carbon", glow: color, needle: color, unit: label, redline: 0.84 })}</div>`;
 }
 
 const DESK_VIEWS = { garage: 1, live: 1, perf: 1, curves: 1, mods: 1, tune: 1, dream: 1, math: 1, diag: 1, scan: 1, log: 1, builds: 1, unlocks: 1, compacts: 1, guide: 1 };

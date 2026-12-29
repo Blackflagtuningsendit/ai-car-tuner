@@ -309,6 +309,18 @@
     return kpaToInHg(-boostKpa);
   }
 
+  function parseSupported(raw, pidHex) {
+    var bytes = extractMode01(raw, pidHex);
+    if (!bytes || bytes.length < 4) return [];
+    var base = parseInt(pidHex, 16);
+    var out = [];
+    for (var i = 0; i < 32; i += 1) {
+      var bit = (bytes[Math.floor(i / 8)] >> (7 - (i % 8))) & 1;
+      if (bit) out.push(hexByte(base + i + 1));
+    }
+    return out;
+  }
+
   var api = {
     CATALOG: CATALOG,
     STOICH_GAS: STOICH_GAS,
@@ -326,6 +338,7 @@
     defaultRangeForUnits: defaultRangeForUnits,
     formatValue: formatValue,
     vacuumInHg: vacuumInHg,
+    parseSupported: parseSupported,
     hexByte: hexByte,
     clamp: clamp,
     cToF: cToF,

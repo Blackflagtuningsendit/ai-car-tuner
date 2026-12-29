@@ -38,6 +38,7 @@ assert.equal(P.normalizePid("1", "c"), "010C");
 assert.equal(Math.round(P.toDisplay("speed", 100, "imperial")), 62);
 assert.equal(Math.round(P.toDisplay("temp", 100, "imperial")), 212);
 assert.equal(P.displayUnit("speed", "imperial"), "mph");
+assert.ok(P.parseSupported("41 00 BE 1F A8 13", "00").includes("0C"));
 assert.equal(P.displayUnit("temp", "metric"), "°C");
 
 const sim = createSim();

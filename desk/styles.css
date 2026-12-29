@@ -143,10 +143,9 @@ th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: rig
 th:first-child, td:first-child { text-align: left; }
 th { color: var(--muted); font-weight: 600; }
 .gauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.gauge { text-align: center; padding-bottom: 8px; }
+.gauge { text-align: center; padding: 10px 8px 12px; }
 .gauge svg { width: 100%; height: auto; }
-.gauge .num { font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; margin-top: -18px; }
-.gauge .unit { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.gauge .pg { max-width: 210px; margin: 0 auto; }
 .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; }
 .strip div { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
 .strip b { display: block; font-variant-numeric: tabular-nums; }

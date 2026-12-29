@@ -85,14 +85,19 @@ function render(query) {
   }</tbody></table>`;
 }
 
-const params = new URLSearchParams(location.search);
+window.BFT_CODES = CODES;
+
 const input = document.getElementById("code-q");
-input.value = params.get("q") || "";
-render(input.value);
-document.getElementById("code-form").addEventListener("submit", (ev) => {
-  ev.preventDefault();
-  const q = input.value.trim();
-  const next = q ? `diagnostics.html?q=${encodeURIComponent(q)}` : "diagnostics.html";
-  history.replaceState(null, "", next);
-  render(q);
-});
+const form = document.getElementById("code-form");
+if (input && form) {
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") || "";
+  render(input.value);
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const q = input.value.trim();
+    const next = q ? `diagnostics.html?q=${encodeURIComponent(q)}` : "diagnostics.html";
+    history.replaceState(null, "", next);
+    render(q);
+  });
+}

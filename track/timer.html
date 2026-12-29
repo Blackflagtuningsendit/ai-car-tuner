@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>0–60 timer — Black Flag Tuning</title>
+<link rel="icon" href="../desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shop.css">
+<link rel="stylesheet" href="track.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="../"><i class="flag"></i><div><b>BLACK FLAG</b><span>Tuning</span></div></a>
+  <nav>
+    <a href="./">Track tools</a>
+    <a href="timer.html" aria-current="page">0–60</a>
+    <a href="braking.html">Braking</a>
+    <a href="gforce.html">G-force</a>
+    <a href="../phone/">App</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Phone timer</p>
+  <h1>0–60.</h1>
+  <p class="lede">GPS speed plus motion launch detect. Splits at 0–30, 0–60, and 60–130. Desktop demo needs no sensors.</p>
+  <div class="safety"><b>Closed course only.</b> Use this timer on a closed course or track. Obey traffic laws.</div>
+  <div class="toolbar-2">
+    <label class="check"><input id="demo" type="checkbox" checked> Demo / simulated</label>
+    <button class="btn" type="button" id="arm">Arm launch</button>
+    <button class="ghost" type="button" id="reset">Reset</button>
+    <button class="ghost" type="button" id="save">Save run</button>
+  </div>
+  <p id="status" class="sub">Arm, then launch. Demo starts a simulated pull.</p>
+  <div class="speed-xl"><span id="mph">0</span> <small>mph</small></div>
+  <div class="track-readout">
+    <div class="track-stat"><span>0–30</span><b id="t30">—</b></div>
+    <div class="track-stat"><span>0–60</span><b id="t60">—</b></div>
+    <div class="track-stat"><span>60–130</span><b id="t130">—</b></div>
+    <div class="track-stat"><span>Launch g</span><b id="lg">—</b></div>
+  </div>
+  <div id="lock"></div>
+  <table class="hist"><thead><tr><th>When</th><th>0–30</th><th>0–60</th><th>60–130</th><th>Mode</th></tr></thead><tbody id="hist"></tbody></table>
+</main>
+<script src="gate.js"></script>
+<script src="sensors.js"></script>
+<script src="timer.js"></script>
+</body>
+</html>

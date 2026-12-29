@@ -18,7 +18,7 @@ function loadState() {
     const saved = JSON.parse(localStorage.getItem(STORE) || "null");
     if (!saved || typeof saved !== "object") return blank;
     return {
-      tab: ["home", "menu", "garage", "gauges", "ask"].includes(saved.tab) ? saved.tab : "home",
+      tab: ["home", "menu", "garage", "gauges", "track", "ask"].includes(saved.tab) ? saved.tab : "home",
       preset: clamp(saved.preset | 0, 0, DATA.presets.length - 1),
       mods: Array.isArray(saved.mods) ? saved.mods.filter((id) => modById(id)) : [],
       fuel: saved.fuel || null,
@@ -148,31 +148,10 @@ function loop(now) {
   raf = requestAnimationFrame(loop);
 }
 
-function arc(value, min, max) {
-  const t = clamp((value - min) / (max - min), 0, 1);
-  const start = Math.PI * 0.75;
-  const sweep = Math.PI * 1.5 * t;
-  const r = 42;
-  const cx = 60;
-  const cy = 58;
-  const a0 = start;
-  const a1 = start + sweep;
-  const large = sweep > Math.PI ? 1 : 0;
-  const x0 = cx + r * Math.cos(a0);
-  const y0 = cy + r * Math.sin(a0);
-  const x1 = cx + r * Math.cos(a1);
-  const y1 = cy + r * Math.sin(a1);
-  const track = describe(cx, cy, r, start, start + Math.PI * 1.5);
-  const val = t < 0.01 ? "" : `<path d="M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}" stroke="#ff2d2d" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 120 100" aria-hidden="true">${track}${val}</svg>`;
-}
+const phonePeaks = { rpm: 0, boost: -8, afr: 0, load: 0 };
 
-function describe(cx, cy, r, a0, a1) {
-  const x0 = cx + r * Math.cos(a0);
-  const y0 = cy + r * Math.sin(a0);
-  const x1 = cx + r * Math.cos(a1);
-  const y1 = cy + r * Math.sin(a1);
-  return `<path d="M ${x0} ${y0} A ${r} ${r} 0 1 1 ${x1} ${y1}" stroke="#2a2f38" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+function premiumGauge(id, unit, glow) {
+  return BFTPremium.markup(id, { face: "carbon", glow: glow || "#c8102e", needle: "#ff2d2d", unit: unit, redline: 0.84 });
 }
 
 function viewHome() {
@@ -188,7 +167,9 @@ function viewHome() {
     <div class="stack">
       <button class="btn" type="button" data-tab="menu">See the menu</button>
       <button class="ghost" type="button" data-tab="garage">Open the garage</button>
+      <button class="ghost" type="button" data-tab="track">Track tools</button>
       <a class="ghost" href="https://blackflagtuning.com/diagnostics">Car diagnostic</a>
+      <a class="ghost" href="https://blackflagtuning.com/repair.html">Auto repair</a>
       ${STORE_BUILD ? "" : `<a class="ghost" href="https://blackflagtuning.com/desk/">Full desk in the browser</a>`}
     </div>
     <p class="sub" style="margin-top:16px">The phone does not flash an ECU. Keys and immobilizers are not part of this shop.</p>
@@ -299,16 +280,33 @@ function viewGauges() {
       <span class="pill">Not a controller</span>
     </div>
     <div class="speed"><b id="mph">0</b><div><span>mph · gear <span id="gear">1</span></span></div></div>
-    <div class="gauges">
-      <div class="gauge" id="g-rpm">${arc(0, 0, 1)}<div class="num" id="rpm">0</div><div class="unit">rpm</div></div>
-      <div class="gauge" id="g-boost">${arc(0, 0, 1)}<div class="num" id="boost">0</div><div class="unit">boost psi</div></div>
-      <div class="gauge" id="g-afr">${arc(0, 0, 1)}<div class="num" id="afr">—</div><div class="unit">afr</div></div>
-      <div class="gauge" id="g-load">${arc(0, 0, 1)}<div class="num" id="load">0</div><div class="unit">throttle</div></div>
+    <div class="gauges phone-gauges">
+      <div class="gauge" id="g-rpm">${premiumGauge("phone-rpm", "rpm", "#ff2d2d")}</div>
+      <div class="gauge" id="g-boost">${premiumGauge("phone-boost", "boost psi", "#ffb020")}</div>
+      <div class="gauge" id="g-afr">${premiumGauge("phone-afr", "afr", "#3ddc97")}</div>
+      <div class="gauge" id="g-load">${premiumGauge("phone-load", "throttle", "#c8102e")}</div>
     </div>
     <label class="slider field">Throttle
       <input id="throttle" type="range" min="0" max="100" value="${Math.round(sim.throttle * 100)}" aria-valuemin="0" aria-valuemax="100">
     </label>
     <p class="sub" style="margin-top:12px">Drag the slider. Numbers move from the garage estimate. An adapter still lives on the desk in the browser. This phone does not write the ECU.</p>
+    <p class="sub"><a href="https://blackflagtuning.com/gauges/">Open the custom gauge dash</a></p>
+  `;
+}
+
+function viewTrack() {
+  return `
+    <div class="eyebrow">Pay to play</div>
+    <h1>Track tools</h1>
+    <p class="lede">Demo mode works here. Live GPS and motion unlock with the existing $10 gauges plan.</p>
+    <p class="warn">Closed course only. Use these timers on a closed course or track. Obey traffic laws.</p>
+    <div class="stack">
+      <a class="btn" href="https://blackflagtuning.com/track/timer.html">0–60 timer</a>
+      <a class="ghost" href="https://blackflagtuning.com/track/braking.html">Braking test</a>
+      <a class="ghost" href="https://blackflagtuning.com/track/gforce.html">G-force meter</a>
+      <a class="ghost" href="https://blackflagtuning.com/repair.html">Auto repair</a>
+      <a class="ghost" href="https://blackflagtuning.com/track/">Upgrade / unlock</a>
+    </div>
   `;
 }
 
@@ -336,7 +334,7 @@ function render() {
   const keep = stickScroll ? screen.scrollTop : 0;
   const followChip = !stickScroll && state.tab === "garage";
   stickScroll = false;
-  const views = { home: viewHome, menu: viewMenu, garage: viewGarage, gauges: viewGauges, ask: viewAsk };
+  const views = { home: viewHome, menu: viewMenu, garage: viewGarage, gauges: viewGauges, track: viewTrack, ask: viewAsk };
   screen.innerHTML = (views[state.tab] || viewHome)();
   screen.scrollTop = keep;
   if (followChip) {
@@ -352,6 +350,7 @@ function render() {
   const title = document.getElementById("context");
   if (state.tab === "garage" || state.tab === "gauges") title.textContent = vehicle().name;
   else if (state.tab === "menu") title.textContent = "Menu";
+  else if (state.tab === "track") title.textContent = "Track";
   else if (state.tab === "ask") title.textContent = "Ask";
   else title.textContent = "Tuning";
   if (state.tab === "gauges") paintGauges();
@@ -364,14 +363,14 @@ function paintGauges() {
   const spec = compute(v);
   mph.textContent = String(Math.round(sim.speed));
   document.getElementById("gear").textContent = String(sim.gear);
-  document.getElementById("rpm").textContent = String(Math.round(sim.rpm));
-  document.getElementById("boost").textContent = sim.boost.toFixed(1);
-  document.getElementById("afr").textContent = sim.afr == null ? "—" : sim.afr.toFixed(1);
-  document.getElementById("load").textContent = Math.round(sim.throttle * 100) + "%";
-  document.getElementById("g-rpm").querySelector("svg").outerHTML = arc(sim.rpm, 0, spec.engine.redline);
-  document.getElementById("g-boost").querySelector("svg").outerHTML = arc(sim.boost, -8, Math.max(15, spec.boost + 2));
-  document.getElementById("g-afr").querySelector("svg").outerHTML = arc(sim.afr == null ? 14.7 : sim.afr, 10, 16);
-  document.getElementById("g-load").querySelector("svg").outerHTML = arc(sim.throttle, 0, 1);
+  phonePeaks.rpm = Math.max(phonePeaks.rpm, sim.rpm);
+  phonePeaks.boost = Math.max(phonePeaks.boost, sim.boost);
+  phonePeaks.afr = Math.max(phonePeaks.afr, sim.afr == null ? 0 : sim.afr);
+  phonePeaks.load = Math.max(phonePeaks.load, sim.throttle);
+  BFTPremium.set("phone-rpm", sim.rpm, 0, spec.engine.redline, phonePeaks.rpm);
+  BFTPremium.set("phone-boost", sim.boost, -8, Math.max(15, spec.boost + 2), phonePeaks.boost);
+  BFTPremium.set("phone-afr", sim.afr == null ? 14.7 : sim.afr, 10, 16, phonePeaks.afr);
+  BFTPremium.set("phone-load", sim.throttle * 100, 0, 100, phonePeaks.load * 100);
 }
 
 function setTab(tab) {
