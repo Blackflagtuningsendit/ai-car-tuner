@@ -10,9 +10,9 @@ Menu on the homepage:
 
 - Desk — $50
 - Log review — $175
-- Unlocks — American trucks. If they already own the tool, we write the tune for that tool. Unlocking is theirs. We have no part in it.
-- Compacts — a separate line, not a mode of Unlocks. If they already own the tool, we write the tune for it. v1 is the OBD-readable orphans. v2 is the locked bench families, which they unlock themselves.
-- [UNLOCKING.md](UNLOCKING.md) — the research notes: tool matrix, American families, sport compacts, what the tool has to do, and what this shop will not do. Research only. At their own risk.
+- Unlocks — American trucks. If the customer already owns the tool, we write the calibration for that tool. The customer unlocks the controller in their own tool. Black Flag Tuning does not perform unlocks.
+- Compacts — a separate service from Unlocks. If they already own the tool, we write the tune for it. v1 is the OBD-readable orphans. v2 is the locked bench families, which they unlock themselves.
+- [UNLOCKING.md](UNLOCKING.md) — the research notes: tool matrix, American families, sport compacts, what the tool has to do, and what this shop will not do. Research only. Customers use these notes at their own risk.
 - Street file — $495
 - Send It — $795
 - Extra revision — $125
@@ -39,4 +39,4 @@ The phone does not flash a controller and does not program keys. Estimates are a
 
 `muscle-scan/` is the adapter CLI. An STN2120 runs full mode. An ELM327 clone runs software framing and says so. An HC-05 mini dongle is rejected at probe.
 
-The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file. The Scan page is generic SAE J1979, read-only: stored, pending, and permanent codes. Mode 04, Mode 05, and Mode 08 stay behind a confirmation, and each one you confirm is written in the journal. Packs in `desk/packs/` are names and descriptions only. [diy.html](diy.html) is the steps for doing that scan yourself. [unlock-yourself.html](unlock-yourself.html) is how the customer unlocks a controller in the tool they already own. Tune steps are not on that page. If they damage the car, that is on them. We have no liability.
+The desk does not flash an ECU. Calibrations are written in licensed software from a saved stock file. The Scan page is generic SAE J1979, read-only: stored, pending, and permanent codes. Mode 04, Mode 05, and Mode 08 stay behind a confirmation, and each one you confirm is written in the journal. Packs in `desk/packs/` are names and descriptions only. [diy.html](diy.html) is the steps for doing that scan yourself. [unlock-yourself.html](unlock-yourself.html) explains how the customer unlocks a controller in the tool they already own. Black Flag Tuning does not perform unlocks. Tune steps are not included on that page. Disclaimer: Black Flag Tuning is not responsible for any damage to the car resulting from the unlock.
