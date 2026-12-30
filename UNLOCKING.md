@@ -1,8 +1,8 @@
 # Unlocking
 
-Research notes. Not a service we perform. The do-it-yourself version, with the tune steps left out, is [unlock-yourself.html](unlock-yourself.html). You unlock it. If you fuck it up, that is on you. We have no liability.
+These notes are for research only and do not describe a service we perform. See [unlock-yourself.html](unlock-yourself.html) for the customer unlock steps (tune steps are not included). You unlock your own controller; Black Flag Tuning does not perform unlocks. Disclaimer: Black Flag Tuning is not responsible for any damage or issues resulting from the unlock, including a dead module, a no-start, a failed inspection, a warranty denial, or engine damage.
 
-Black Flag writes the tune for the tool you already own. We have no part in unlocking the controller. If you use anything below, that unlock is yours, it is research, and it is at your own risk. A wrong unlock or a wrong file can take out a controller or an engine.
+Black Flag Tuning writes the calibration for the tool you already own. You unlock the controller yourself, in your own tool; Black Flag Tuning does not perform unlocks. If you use any information below, it is for research and you proceed at your own risk. An incorrect unlock or an incorrect file can damage a controller or an engine.
 
 The browser desk does not flash. This shop does not open a module, run a security unlock, compute a key, patch a checksum, or drive a harness. Nothing below is a procedure from us. The family tables are labels. The steps, if you take them, live in your own tool.
 
@@ -24,7 +24,7 @@ You keep a stock file before anything changes. Then you tell us the vehicle and 
 
 ## Tool matrix
 
-Honest list. Each name is that vendor's own site. Using one is research, and it is at your own risk. We do not run it.
+Each name links to that vendor's own site. This information is for research, and you use these tools at your own risk. Black Flag Tuning does not operate them.
 
 | Job | Tool |
 |---|---|
@@ -80,7 +80,7 @@ Checksums, the CVN a dealer reads, and the anti-tuning flag are the whole proble
 - GM Gen V and Ford MG1 do not treat the anti-tuning flag the same way. The tool's family policy decides. We do not clear or set it.
 - If a region you changed has no handler, do not write.
 
-The transmission controller is a separate surface. GM T43, T87, and T93, Ford 6R and 10R, Dodge 8HP, and the Allison behind a Cummins each have their own seed and their own way to brick. Never chain the engine and the transmission in one job. SKIM and PATS are adjacent to the flash. Warn every time. Record that the immobilizer was not touched.
+The transmission controller is handled separately. GM T43, T87, and T93, Ford 6R and 10R, Dodge 8HP, and the Allison behind a Cummins each have their own seed and their own risk of permanent controller damage. Never combine the engine and the transmission in one job. SKIM and PATS are adjacent to the flash. Warn every time. Record that the immobilizer was not touched.
 
 After a write, the truck will want a relearn. You do it in your tool, or at the dealer, at your own risk.
 
@@ -91,7 +91,7 @@ After a write, the truck will want a relearn. You do it in your tool, or at the 
 
 ## Sport compacts
 
-Research. This is the mirror image, and it is a separate line, not a mode of the truck work. These controllers are comparatively open, bench-readable, and community-documented. Read is the default, not a fallback. The library is recovery, not the way you source an original. The hard part moves from "where do I get a stock file" to driving a bench harness safely, and that harness is the tool's, not ours.
+Research. Sport compact tuning is a separate service from American truck tuning. These controllers are comparatively open, bench-readable, and community-documented. Read is the default, not a fallback. The library is recovery, not the way you source an original. The hard part moves from "where do I get a stock file" to driving a bench harness safely, and that harness is the tool's, not ours.
 
 COBB and EcuTek hold Subaru, Mazda, and Nissan. Hondata and KTuner hold Honda. MHD and Bootmod3 hold the German turbo cars. You will not beat them on their own platforms. The opening is breadth, harness quality in the tool you bought, and the families they ignore.
 
@@ -130,7 +130,7 @@ Immobilizers and the modules next door:
 - Honda. The immobilizer is usually separate from the ECU. A swap needs key registration or the car will not start. Warn on every swap. We do not register keys.
 - Nissan NATS. Same shape, and a 370Z also involves the body module. We do not program it.
 - VW MQB. Component protection ties modules to the VIN. A used ECU that needs the dealer online session is the loudest support problem in that world. We do not turn component protection off.
-- DSG and any other transmission controller. Separate job, separate brick risk. Never chain it with the engine.
+- DSG and any other transmission controller. Transmission tuning is a separate job from engine tuning and carries its own risk of permanent controller damage. Never combine it with the engine job.
 
 After a write, you do the relearn in your tool or at the dealer, at your own risk.
 
@@ -143,4 +143,4 @@ After a write, you do the relearn in your tool or at the dealer, at your own ris
 
 In the US, right-to-repair and Magnuson-Moss mean unlocking your own ECU is clean. The gray area is redistributing vendor definitions, and warranty denial. In the EU, the 2019 motor vehicle block exemption covers access to repair info. Nobody is getting prosecuted for flashing their own car or truck.
 
-That does not make a bad file safe. Research or not, the unlock and the write are at your own risk. We write the tune for the tool. We have no part in the unlock.
+That does not make a bad file safe. Research or not, the unlock and the write are at your own risk. We write the calibration for the customer's tool. Black Flag Tuning does not perform the unlock.

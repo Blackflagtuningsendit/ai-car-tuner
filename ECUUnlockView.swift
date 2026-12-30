@@ -5,7 +5,7 @@ struct ECUUnlockView: View {
         (
             "Credits",
             [("HP Tuners", "https://www.hptuners.com/"), ("EFI Live", "https://www.efilive.com/")],
-            "They have HP Tuners or EFI Live. They license the VIN themselves. We have no part in that unlock. They save the read, or on a virtual-read family they match the calibration or supply the original. We write the Street file or Send It for that software."
+            "They have HP Tuners or EFI Live. They license the VIN themselves. Black Flag Tuning does not perform that unlock. They save the read, or on a virtual-read family they match the calibration or supply the original. We write the Street file or Send It for that software."
         ),
         (
             "Bench unlock",
@@ -21,7 +21,7 @@ struct ECUUnlockView: View {
                 ("Hondata", "https://www.hondata.com/"),
                 ("EcuTek", "https://www.ecutek.com/")
             ],
-            "They have that tool and they hold the license. We have no part in the unlock. They back up the stock map. We write the custom file for that software."
+            "They have that tool and they hold the license. Black Flag Tuning does not perform that unlock. They back up the stock map. We write the custom file for that software."
         )
     ]
 
@@ -70,7 +70,7 @@ struct ECUUnlockView: View {
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
 
-                    Text("If they already own the tool, we write the tune for it. The unlock is theirs. We have no part in it. The research notes are research, and using them is at their own risk. This app does not flash the controller.")
+                    Text("If the customer already owns the tool, we write the calibration for that tool. The customer unlocks the controller in their own tool. Black Flag Tuning does not perform unlocks. The unlock notes are for research only, and using them is at the customer's own risk. This app does not flash the controller.")
                         .foregroundColor(.gray)
                     if let notes = URL(string: "https://blackflagtuning.com/UNLOCKING.md") {
                         Link("Research notes", destination: notes)
@@ -101,7 +101,7 @@ struct ECUUnlockView: View {
                     Text("Tool matrix")
                         .font(.title2.bold())
                         .foregroundColor(.white)
-                    Text("Honest version. Each name links to that tool. Using one to unlock is their research, and it is at their own risk. We write the tune for the tool. We do not run the unlock.")
+                    Text("Each name links to that tool. We write the calibration for the customer's tool. The customer performs any unlock in their own tool, at their own risk. Black Flag Tuning does not perform unlocks.")
                         .foregroundColor(.gray)
 
                     ForEach(matrix, id: \.job) { row in
@@ -194,7 +194,7 @@ struct ECUUnlockView: View {
                         .cornerRadius(12)
                     }
 
-                    Text("We write the tune for their tool. Unlocking is theirs, it is research, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine. If the editor refuses the write and asks for a security unlock, they handle that. We do not. Keys and immobilizers stay a locksmith or dealer job.")
+                    Text("We write the calibration for the customer's tool. The customer unlocks the controller in their own tool. Black Flag Tuning does not perform unlocks. These unlock notes are for research only. Disclaimer: The customer performs the unlock at their own risk. An incorrect unlock or an incorrect file can damage a controller or an engine. If the editor refuses the write and asks for a security unlock, the customer handles that in their own tool. Black Flag Tuning does not perform security unlocks. Keys and immobilizers stay a locksmith or dealer job.")
                         .font(.caption)
                         .foregroundColor(.gray)
 

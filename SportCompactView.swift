@@ -15,7 +15,7 @@ struct SportCompactView: View {
     private let lines: [(title: String, detail: String)] = [
         (
             "OBD line",
-            "Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. They unlock and read it in their tool and archive two copies. The library is only recovery. We write the tune for that tool. We have no part in the unlock."
+            "Subaru EJ, Evo VIII/IX, Honda K20/K24, and Nissan VQ. They unlock and read it in their tool and archive two copies. The library is only recovery. We write the tune for that tool. Black Flag Tuning does not perform that unlock."
         ),
         (
             "Bench line",
@@ -51,7 +51,7 @@ struct SportCompactView: View {
                     Text("Sport compacts")
                         .font(.largeTitle.bold())
                         .foregroundColor(.white)
-                    Text("Its own line, not a mode of the truck unlocks. If they already own the tool, we write the tune for it. The unlock is theirs. We have no part in it. The research notes are research, and using them is at their own risk. This app does not flash.")
+                    Text("Sport compact tuning is a separate service from American truck tuning. If the customer already owns the tool, we write the calibration for that tool. The customer unlocks the controller in their own tool. Black Flag Tuning does not perform unlocks. The unlock notes are for research only, and using them is at the customer's own risk. This app does not flash.")
                         .foregroundColor(.gray)
                     if let notes = URL(string: "https://blackflagtuning.com/UNLOCKING.md") {
                         Link("Research notes", destination: notes)
@@ -137,7 +137,7 @@ struct SportCompactView: View {
                         .cornerRadius(12)
                     }
 
-                    Text("We write the tune for their tool. Unlocking is theirs, it is research, and it is at their own risk. A wrong unlock or a wrong file can take out a controller or an engine. Honda, Nissan, and VW immobilizers stay a locksmith or dealer job.")
+                    Text("We write the calibration for the customer's tool. The customer unlocks the controller in their own tool. Black Flag Tuning does not perform unlocks. These unlock notes are for research only. Disclaimer: The customer performs the unlock at their own risk. An incorrect unlock or an incorrect file can damage a controller or an engine. Honda, Nissan, and VW immobilizers stay a locksmith or dealer job.")
                         .font(.caption)
                         .foregroundColor(.gray)
                 }
