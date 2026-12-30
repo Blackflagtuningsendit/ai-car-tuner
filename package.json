@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node scripts/migrate.mjs",
-    "test": "node scripts/test_gauges.js && node scripts/test_paid_gauges.js && node scripts/test_modules.js"
+    "test": "node scripts/test_gauges.js && node scripts/test_paid_gauges.js && node scripts/test_modules.js && node scripts/test_fitment.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",

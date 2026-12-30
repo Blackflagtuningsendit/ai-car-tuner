@@ -29,6 +29,12 @@ function num(v, fallback) {
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 function uid() { return Math.random().toString(36).slice(2, 9); }
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function catalogModelName(make, model) {
+  if (model === "F150") return "F-150";
+  if (make === "Ram" && model === "1500") return "Ram 1500";
+  if (model === "Golf/GTI") return "GTI";
+  return model;
+}
 function catalogLink(v) {
   const name = (v && v.name) || "";
   const rules = [
@@ -42,21 +48,195 @@ function catalogLink(v) {
   ];
   let href = "../parts/";
   let label = "Browse the parts catalog";
-  for (let i = 0; i < rules.length; i++) {
-    if (rules[i][0].test(name)) {
-      href = "../parts/?make=" + encodeURIComponent(rules[i][1]) + "&model=" + encodeURIComponent(rules[i][2]);
-      label = "Browse the parts catalog for " + rules[i][1] + " " + rules[i][2];
-      break;
+  if (v && v.make && v.model) {
+    const model = catalogModelName(v.make, v.model);
+    href = "../parts/?make=" + encodeURIComponent(v.make) + "&model=" + encodeURIComponent(model);
+    label = "Browse the parts catalog for " + v.make + " " + model;
+  } else {
+    for (let i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(name)) {
+        href = "../parts/?make=" + encodeURIComponent(rules[i][1]) + "&model=" + encodeURIComponent(rules[i][2]);
+        label = "Browse the parts catalog for " + rules[i][1] + " " + rules[i][2];
+        break;
+      }
     }
-  }
-  if (href === "../parts/" && name) {
-    href = "../parts/?q=" + encodeURIComponent(name);
-    label = "Search the parts catalog for this vehicle";
+    if (href === "../parts/" && name) {
+      href = "../parts/?q=" + encodeURIComponent(name);
+      label = "Search the parts catalog for this vehicle";
+    }
   }
   return `<a class="ghost" href="${esc(href)}">${esc(label)}</a>`;
 }
 function modById(id) { return DATA.mods.find((m) => m.id === id); }
-function engineOf(v) { return DATA.engines[v.engine]; }
+function engineOf(v) { return DATA.engines[v.engine] || DATA.engines[DATA.presets[0].engine]; }
+
+const fitmentUi = {
+  year: "",
+  make: "",
+  model: "",
+  engine: "",
+  status: "idle",
+  error: ""
+};
+
+function listedSpec(value) {
+  return (window.BFTFitment && BFTFitment.listed) ? BFTFitment.listed(value) : (String(value || "").trim() || "not listed");
+}
+
+function currentFitmentSelection() {
+  if (!fitmentUi.year || !fitmentUi.make || !fitmentUi.model || !window.BFTFitment) return null;
+  const make = BFTFitment.findMake(fitmentUi.year, fitmentUi.make);
+  const model = BFTFitment.findModel(fitmentUi.year, fitmentUi.make, fitmentUi.model);
+  if (!make || !model) return null;
+  return {
+    year: Number(fitmentUi.year),
+    make: make.name,
+    makeSlug: make.slug,
+    model: model.name,
+    modelSlug: model.slug,
+    engine: fitmentUi.engine || "",
+    cat: model.cat
+  };
+}
+
+function platformsForSelection(sel) {
+  if (!sel || !window.BFTFitment || !BFTFitment.platforms) return [];
+  return BFTFitment.matchPlatforms(BFTFitment.platforms, sel);
+}
+
+function platformsForVehicle(v) {
+  if (!v || !window.BFTFitment || !BFTFitment.platforms) return [];
+  if (v.fitment) return BFTFitment.matchPlatforms(BFTFitment.platforms, v.fitment);
+  return [];
+}
+
+function ensureFitmentLoaded() {
+  if (!window.BFTFitment) return;
+  if (fitmentUi.status === "ready" || fitmentUi.status === "loading") return;
+  fitmentUi.status = "loading";
+  BFTFitment.loadIndex()
+    .then((index) => BFTFitment.loadPlatforms().then(() => index))
+    .then((index) => {
+      if (!fitmentUi.year && index.years && index.years.length) fitmentUi.year = String(index.years[0]);
+      return fitmentUi.year ? BFTFitment.loadYear(fitmentUi.year) : null;
+    })
+    .then(() => {
+      fitmentUi.status = "ready";
+      fitmentUi.error = "";
+      if (state.view === "garage") render();
+    })
+    .catch((err) => {
+      fitmentUi.status = "error";
+      fitmentUi.error = err && err.message ? err.message : "Fitment data did not load.";
+      if (state.view === "garage") render();
+    });
+}
+
+function renderPlatformCards(rows) {
+  if (!rows.length) {
+    return `<p class="muted">No sourced platform generation is listed for this year, make, model, and engine.</p>`;
+  }
+  return rows.map((row) => {
+    const years = row.year_start === row.year_end ? String(row.year_start) : (row.year_start + "–" + row.year_end);
+    return `<div class="platform-card">
+      <b>${esc(row.make)} ${esc(row.model)}</b>
+      <span class="muted"> · ${esc(years)}${row.trims ? " · " + esc(row.trims) : ""}</span>
+      <dl class="platform-specs">
+        <dt>Engine code</dt><dd>${esc(listedSpec(row.engine_code))}</dd>
+        <dt>Displacement</dt><dd>${esc(listedSpec(row.displacement_l))}${row.displacement_l ? " L" : ""}</dd>
+        <dt>Induction</dt><dd>${esc(listedSpec(row.induction))}</dd>
+        <dt>Stock hp</dt><dd>${esc(listedSpec(row.stock_hp))}</dd>
+        <dt>Stock torque</dt><dd>${esc(listedSpec(row.stock_torque_lbft))}${row.stock_torque_lbft ? " lb-ft" : ""}</dd>
+        <dt>ECU / PCM</dt><dd>${esc(listedSpec(row.ecu_pcm))}</dd>
+        <dt>Tuning tools</dt><dd>${esc(listedSpec(row.tuning_software))}</dd>
+      </dl>
+      ${row.notes ? `<p class="muted" style="margin:8px 0 0">${esc(row.notes)}</p>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function optionHtml(value, label, selected) {
+  return `<option value="${esc(value)}" ${value === selected ? "selected" : ""}>${esc(label)}</option>`;
+}
+
+function renderFitmentPicker() {
+  if (!window.BFTFitment) return "";
+  if (fitmentUi.status === "idle" || fitmentUi.status === "loading") {
+    ensureFitmentLoaded();
+    return `<div class="card" style="margin-bottom:12px"><h2>Find a vehicle</h2><p class="muted">Loading the year, make, model, and engine list…</p></div>`;
+  }
+  if (fitmentUi.status === "error") {
+    return `<div class="card" style="margin-bottom:12px"><h2>Find a vehicle</h2><p class="note">${esc(fitmentUi.error)}</p></div>`;
+  }
+  const years = (BFTFitment.index && BFTFitment.index.years) || [];
+  const yearOpts = years.map((y) => optionHtml(String(y), String(y), fitmentUi.year)).join("");
+  const makes = fitmentUi.year ? BFTFitment.makesFor(fitmentUi.year) : [];
+  const makeOpts = `<option value="">Make</option>` + makes.map((m) =>
+    optionHtml(m.slug, m.name + (m.cat !== "other" ? " · " + BFTFitment.catLabel(m.cat) : ""), fitmentUi.make)
+  ).join("");
+  const models = fitmentUi.make ? BFTFitment.modelsFor(fitmentUi.year, fitmentUi.make) : [];
+  const modelOpts = `<option value="">Model</option>` + models.map((m) =>
+    optionHtml(m.slug, m.name + (m.cat !== "other" ? " · " + BFTFitment.catLabel(m.cat) : ""), fitmentUi.model)
+  ).join("");
+  const engines = fitmentUi.model ? BFTFitment.enginesFor(fitmentUi.year, fitmentUi.make, fitmentUi.model) : [];
+  const engineOpts = `<option value="">Engine</option>` + engines.map((e) => optionHtml(e, e, fitmentUi.engine)).join("");
+  const sel = currentFitmentSelection();
+  const ready = !!(sel && sel.engine);
+  const platforms = ready ? platformsForSelection(sel) : [];
+  return `<div class="card" style="margin-bottom:12px">
+    <h2>Find a vehicle</h2>
+    <p class="muted" style="margin:0 0 8px">US-market years 1996–2027 from EPA fuel-economy data. Makes and models are listed American muscle first, then sport compact, then Euro performance. Other vehicles stay selectable.</p>
+    <div class="fitment-grid">
+      <label class="field">Year<select data-act="pickFitmentYear" data-evt="change">${yearOpts}</select></label>
+      <label class="field">Make<select data-act="pickFitmentMake" data-evt="change">${makeOpts}</select></label>
+      <label class="field">Model<select data-act="pickFitmentModel" data-evt="change" ${fitmentUi.make ? "" : "disabled"}>${modelOpts}</select></label>
+      <label class="field">Engine<select data-act="pickFitmentEngine" data-evt="change" ${fitmentUi.model ? "" : "disabled"}>${engineOpts}</select></label>
+    </div>
+    ${ready ? `<div style="margin-top:12px"><h2>Matching platform</h2>${renderPlatformCards(platforms)}
+      <div class="row" style="margin-top:12px">
+        <button class="primary" type="button" data-act="addFitmentVehicle">Use this vehicle</button>
+        ${catalogLink({ make: sel.make, model: sel.model, name: sel.year + " " + sel.make + " " + sel.model })}
+      </div></div>` : `<p class="muted" style="margin:10px 0 0">Choose year, make, model, and engine.</p>`}
+  </div>`;
+}
+
+function compactKey(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function presetForFitment(sel) {
+  if (!sel) return null;
+  const year = Number(sel.year);
+  const model = compactKey(sel.model);
+  const engine = sel.engine || "";
+  const disp = BFTFitment.engineDisp(engine);
+  const induction = BFTFitment.engineInduction(engine);
+  const cands = DATA.presets.filter((p) => {
+    if (Number(p.year) !== year) return false;
+    const name = compactKey(p.name);
+    if (model === "f150") return name.indexOf("f150") !== -1;
+    if (model === "1500" || model === "ram1500") return name.indexOf("ram") !== -1 && name.indexOf("1500") !== -1;
+    if (model === "golfgti") return name.indexOf("gti") !== -1 || name.indexOf("golf") !== -1;
+    return name.indexOf(model) !== -1;
+  });
+  if (!cands.length) return null;
+  let best = null;
+  let bestScore = 0;
+  cands.forEach((p) => {
+    const eng = DATA.engines[p.engine];
+    let score = 0;
+    if (disp != null && eng && Math.abs(Number(eng.disp) - disp) < 0.06) score += 3;
+    if (induction === "supercharged" && /gt500|hellcat|zl1|trx|demon/i.test(p.name)) score += 2;
+    if (induction === "turbo" && /ecoboost|raptor|wrx|si|gti/i.test(p.name)) score += 2;
+    if (induction === "na" && disp != null && disp >= 4.6 && /\bgt\b|ss|stingray/i.test(p.name)) score += 1;
+    if (score > bestScore) {
+      bestScore = score;
+      best = p;
+    }
+  });
+  if (bestScore > 0) return best;
+  return cands.length === 1 ? cands[0] : null;
+}
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
@@ -88,6 +268,11 @@ function blankVehicle(p) {
     oilAt: p.oilAt,
     goal: p.goal,
     group: p.group || "",
+    make: p.make || "",
+    model: p.model || "",
+    engineLabel: p.engineLabel || "",
+    fitment: p.fitment || null,
+    simFromPrevious: !!p.simFromPrevious,
     mods: []
   };
 }
@@ -560,6 +745,81 @@ const actions = {
     toast("Added " + v.name);
     render();
   },
+  pickFitmentYear(el) {
+    fitmentUi.year = el.value;
+    fitmentUi.make = "";
+    fitmentUi.model = "";
+    fitmentUi.engine = "";
+    fitmentUi.status = "loading";
+    BFTFitment.loadYear(fitmentUi.year).then(() => {
+      fitmentUi.status = "ready";
+      render();
+    }).catch((err) => {
+      fitmentUi.status = "error";
+      fitmentUi.error = err && err.message ? err.message : "That model year did not load.";
+      render();
+    });
+  },
+  pickFitmentMake(el) {
+    fitmentUi.make = el.value;
+    fitmentUi.model = "";
+    fitmentUi.engine = "";
+    render();
+  },
+  pickFitmentModel(el) {
+    fitmentUi.model = el.value;
+    fitmentUi.engine = "";
+    render();
+  },
+  pickFitmentEngine(el) {
+    fitmentUi.engine = el.value;
+    render();
+  },
+  addFitmentVehicle() {
+    const sel = currentFitmentSelection();
+    if (!sel || !sel.engine) { toast("Choose year, make, model, and engine"); return; }
+    const preset = presetForFitment(sel);
+    let v;
+    if (preset) {
+      v = blankVehicle(preset);
+    } else {
+      const current = active();
+      v = blankVehicle({
+        name: sel.year + " " + sel.make + " " + sel.model,
+        engine: current.engine,
+        year: sel.year,
+        trans: current.trans,
+        driven: current.driven,
+        weight: current.weight,
+        traction: current.traction,
+        cda: current.cda,
+        tireW: current.tireW,
+        tireA: current.tireA,
+        tireR: current.tireR,
+        final: current.final,
+        box: current.box,
+        fuel: current.fuel,
+        miles: current.miles,
+        oilAt: current.oilAt,
+        goal: current.goal,
+        group: current.group || "",
+        simFromPrevious: true
+      });
+      v.gears = (current.gears || []).slice();
+    }
+    v.year = sel.year;
+    v.make = sel.make;
+    v.model = sel.model;
+    v.engineLabel = sel.engine;
+    v.fitment = sel;
+    v.name = sel.year + " " + sel.make + " " + sel.model;
+    if (preset) v.name = preset.name;
+    state.vehicles.push(v);
+    state.activeId = v.id;
+    save();
+    toast("Added " + v.name);
+    render();
+  },
   searchPlatforms(el) {
     state.platformQuery = el.value;
     render();
@@ -915,7 +1175,9 @@ function viewGarage(v, spec) {
   });
   const presets = filtered.map((p) => `<button type="button" class="preset" data-act="addPreset" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><br><span class="muted">${esc(DATA.engines[p.engine].name)} · ${p.weight} lb</span></button>`).join("")
     || `<p class="muted">No platforms match that search.</p>`;
+  const vehiclePlatforms = platformsForVehicle(v);
   return `<h1>Garage</h1><p class="sub">Cars and trucks across muscle, tuner, Euro, and diesel platforms. One vehicle drives the power estimate, the pass model, the tune sheet, and the log.</p>
+  ${renderFitmentPicker()}
   <div class="grid g4">
     <div class="card stat"><span>Wheel horsepower</span><b>${Math.round(spec.whp)}</b><span>from ${Math.round(spec.crank)} crank</span></div>
     <div class="card stat"><span>Model 0-60</span><b>${pass.t60 || "—"}s</b><span>quarter ${pass.et || "—"}s @ ${pass.trap}</span></div>
@@ -927,6 +1189,9 @@ function viewGarage(v, spec) {
     <form class="card">
       <h2>This vehicle</h2>
       <div class="field">Switch<select data-act="setActive" data-evt="change">${cars}</select></div>
+      ${v.fitment ? `<p class="muted">${esc(v.fitment.year)} ${esc(v.fitment.make)} ${esc(v.fitment.model)} · ${esc(v.fitment.engine)}</p>` : ""}
+      ${v.simFromPrevious ? `<p class="note">Power and chassis numbers below are still from the previous vehicle. Edit them if you have measured figures. Stock hp and torque appear only when the platform table lists them.</p>` : ""}
+      ${v.fitment ? `<div style="margin:8px 0 12px"><h2>Matching platform</h2>${renderPlatformCards(vehiclePlatforms)}</div>` : ""}
       <div class="grid g2">
         <label class="field">Name<input name="name" value="${esc(v.name)}"></label>
         <label class="field">Engine<select name="engine">${engines}</select></label>
