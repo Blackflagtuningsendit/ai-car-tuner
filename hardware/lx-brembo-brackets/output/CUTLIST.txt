@@ -1,0 +1,28 @@
+CUT LIST  LX-SRT-BREMBO  REV A
+
+Locating blank. Four per car: two front, two rear. Left and right match until the studs go in.
+Material: ASTM A572 Grade 50, 15.875 mm (5/8 in).
+Finished profile: 150 x 240 mm, corner radius 18 mm.
+Order size per plate: 7 x 10 in (178 x 254 mm).
+Approximate mass, square blank before the corner relief: 4.49 kg each, 17.95 kg for four.
+Knuckle holes are not in the file. Measure the two bracket-bolt centers and rerun.
+
+Hub template, one: 460 mm diameter, 3 mm 5052 or 6061. Bolt pattern 5 x 115 mm. Template bore 73 mm.
+Hub bore on the car is 71.5 mm.
+
+Primary caliper: 2015-2020 Charger, Challenger, or 300 SRT six-piston Brembo.
+Primary rotor: 390 x 34 mm, ten bolts in the hat, 5 x 115 mm. This rotor fits the hub.
+Do not buy the 400 mm twelve-bolt rotor. Same caliper, different knuckle offset.
+
+Alternate caliper: Jeep Grand Cherokee SRT or Durango SRT six-piston.
+Ear spacing used on the Ram package for that caliper: 139.7 mm. Confirm it on the caliper in hand.
+The Jeep rotor is 380 x 34 mm and 5 x 127 mm. It will not bolt on. Have a 380 x 34 mm rotor made on 5 x 115 mm with a 71.5 mm bore.
+
+Rear caliper, either donor: four-piston, 350 x 28 mm rotor, 5 x 115 mm if it is the Charger SRT rotor.
+The rear knuckle mount is not the front mount. Measure it separately. The parking-brake drum has to stay iron.
+
+Studs, after the mock-up: M12x1.75 class 10.9, four per axle, unless the ear hole measures about 15 mm. Then the stud is M14.
+Knuckle bolts: the stock bracket bolts. Bring the next longer length. The stack is thicker than stock.
+
+AWD and the 2024-and-later Charger are not this kit.
+

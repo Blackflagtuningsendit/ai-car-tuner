@@ -584,19 +584,23 @@ def _tri_area(a, b, c) -> float:
 
 
 def plate_mesh(width: float, height: float, radius: float, spacing: float, thickness: float, hole_d: float):
-    """Closed triangle mesh of the locating blank. Normals point outward."""
+    """Closed triangle mesh of the locating blank. Normals point outward.
+
+    hole_d of 0 builds the plate with no holes.
+    """
     outer = _dedupe_ring(rounded_rect(width, height, radius))
     if _ring_area(outer) < 0:
         outer.reverse()
-    half = spacing / 2
-    hole_r = hole_d / 2
     holes = []
-    for cy in (half, -half):
-        # Clockwise, so the bridge leaves material on the left.
-        holes.append([
-            (hole_r * math.cos(-2 * math.pi * i / 24), cy + hole_r * math.sin(-2 * math.pi * i / 24))
-            for i in range(24)
-        ])
+    if hole_d > 0:
+        half = spacing / 2
+        hole_r = hole_d / 2
+        for cy in (half, -half):
+            # Clockwise, so the bridge leaves material on the left.
+            holes.append([
+                (hole_r * math.cos(-2 * math.pi * i / 24), cy + hole_r * math.sin(-2 * math.pi * i / 24))
+                for i in range(24)
+            ])
     poly = outer
     for hole in holes:
         poly = _bridge_hole(poly, hole)
@@ -630,17 +634,17 @@ def mesh_volume(tris) -> float:
     return volume / 6.0
 
 
-def _step_id_block(thickness: float) -> str:
+def _step_id_block(thickness: float, part_id: str, file_name: str, description: str) -> str:
     return f"""ISO-10303-21;
 HEADER;
-FILE_DESCRIPTION(('2016 Ram 1500 front locating blank, stud holes not included'),'2;1');
-FILE_NAME('front-locating-blank.step','2026-12-12T06:00:00',('generate_brackets.py'),(''),'generate_brackets.py','','');
+FILE_DESCRIPTION(('{description}'),'2;1');
+FILE_NAME('{file_name}','2026-12-12T06:00:00',('generate_brackets.py'),(''),'generate_brackets.py','','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
 ENDSEC;
 DATA;
 #1=APPLICATION_CONTEXT('automotive design');
 #2=MECHANICAL_CONTEXT('',#1,'mechanical');
-#3=PRODUCT('RAM1500-SRT-BREMBO-FRONT-BLANK','Front locating blank, ASTM A572 Grade 50, {thickness:.3f} mm','',(#2));
+#3=PRODUCT('{part_id}','Front locating blank, ASTM A572 Grade 50, {thickness:.3f} mm','',(#2));
 #4=PRODUCT_DEFINITION_FORMATION('{DRAWING_REV}','',#3);
 #5=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
 #6=PRODUCT_DEFINITION('design','',#4,#5);
@@ -654,7 +658,14 @@ DATA;
 """
 
 
-def write_step(path: Path, tris, thickness: float) -> None:
+def write_step(
+    path: Path,
+    tris,
+    thickness: float,
+    part_id: str = "RAM1500-SRT-BREMBO-FRONT-BLANK",
+    file_name: str = "front-locating-blank.step",
+    description: str = "2016 Ram 1500 front locating blank, stud holes not included",
+) -> None:
     """Faceted STEP, millimetres. The DXF CUT layer is the profile the laser uses."""
     if mesh_volume(tris) < 0:
         tris = [(c, b, a) for a, b, c in tris]
@@ -672,7 +683,7 @@ def write_step(path: Path, tris, thickness: float) -> None:
     for tri in tris:
         faces.append(tuple(pid(p) for p in tri))
 
-    lines = [_step_id_block(thickness)]
+    lines = [_step_id_block(thickness, part_id, file_name, description)]
     # Point entities start at 100 so the header block stays stable.
     next_id = 100
     cart = {}
