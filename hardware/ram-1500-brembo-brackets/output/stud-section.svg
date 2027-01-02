@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+<style>text{font-family:Arial,sans-serif;font-size:11px;fill:#111} .s{fill:none;stroke:#111;stroke-width:1.2} .w{fill:#c9a227;stroke:#111} .p{fill:#c5ccd3;stroke:#111} .n{fill:#888;stroke:#111}</style>
+<text x="12" y="18">Stud section. Knuckle face is the left face of the plate. Weld stays below that face.</text>
+<rect class="p" x="90" y="65" width="47.6" height="110"/>
+<rect class="p" x="90" y="84.0" width="18.0" height="72.0" fill="#fff"/>
+<rect x="90" y="101.2" width="47.6" height="37.5" fill="#fff" stroke="#111"/>
+<rect class="w" x="94.5" y="87.0" width="13.5" height="66.0"/>
+<rect class="w" x="137.6" y="102.0" width="108.0" height="36.0"/>
+<rect class="n" x="209.6" y="84.0" width="9.0" height="72.0"/>
+<rect class="n" x="218.6" y="93.0" width="30.0" height="54.0"/>
+<text x="90" y="210">Plate 15.88 mm (5/8 in). Counterbore 24 mm x 6 mm. Head 22 x 4.5 sits 1.5 mm below the face.</text>
+<text x="12" y="40">M12x1.75 class 10.9, fully threaded. All-metal lock nut and a hardened washer. Not a nylock.</text>
+</svg>
